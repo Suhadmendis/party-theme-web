@@ -125,47 +125,29 @@ new Vue({
         const session = await getSellerSession();
         if (!session) { this.saveError = 'You must be logged in to save a quotation.'; return; }
 
-        const { data: reference, error: refErr } = await _supabase.rpc('next_quotation_reference');
-        if (refErr) throw new Error('Could not generate quotation reference: ' + refErr.message);
-
-        const insertData = {
-          seller_id: session.user.id,
-          reference: reference,
+        const payload = {
           customer_name: this.customerName || null,
           customer_email: this.customerEmail || null,
-          item_count: this.itemCount,
           subtotal: this.subtotal,
           grand_total: this.grandTotal,
-          status: 'saved',
+          items: this.QUOTATION_ITEMS.map(function (item) {
+            return {
+              asset_id:           item.asset_id || null,
+              item_name:          item.item_name || 'Unnamed Item',
+              original_item_name: item.original_item_name || null,
+              quantity:   parseFloat(item.quantity)   || 1,
+              unit_price: parseFloat(item.unit_price) || 0,
+              subtotal:   parseFloat(item.subtotal)   || 0,
+            };
+          }),
         };
         if (this.isClone && this.clonedFromReference) {
-          insertData.cloned_from = this.clonedFromReference;
+          payload.cloned_from = this.clonedFromReference;
         }
 
-        const { data: quot, error: quotErr } = await _supabase
-          .from('quotations')
-          .insert(insertData)
-          .select()
-          .single();
-        if (quotErr) throw new Error(quotErr.message);
+        const result = await createQuotation(payload);
 
-        const itemRows = this.QUOTATION_ITEMS.map(function (item, idx) {
-          return {
-            quotation_id:       quot.id,
-            asset_id:           item.asset_id || null,
-            item_name:          item.item_name || 'Unnamed Item',
-            original_item_name: item.original_item_name || null,
-            quantity:   parseFloat(item.quantity)   || 1,
-            unit_price: parseFloat(item.unit_price) || 0,
-            subtotal:   parseFloat(item.subtotal)   || 0,
-            sort_order: idx,
-          };
-        });
-
-        const { error: itemsErr } = await _supabase.from('quotation_items').insert(itemRows);
-        if (itemsErr) throw new Error(itemsErr.message);
-
-        this.savedReference = reference;
+        this.savedReference = result.reference;
         this.saveSuccess = true;
         this.QUOTATION_ITEMS = [];
         this.customerName = '';
@@ -198,13 +180,7 @@ new Vue({
       this.qtSearching = true;
       try {
         const q = this.qtSearchQuery.trim();
-        const { data, error } = await _supabase
-          .from('quotations')
-          .select('id, reference, customer_name, customer_email, grand_total, created_at, status, last_sent_at, last_sent_to')
-          .or('reference.ilike.%' + q + '%,customer_name.ilike.%' + q + '%,customer_email.ilike.%' + q + '%,created_at::text.ilike.%' + q + '%')
-          .order('created_at', { ascending: false })
-          .limit(10);
-        if (error) throw error;
+        const data = await searchQuotations(q);
         this.qtSearchResults = data || [];
         this.showQtResults = this.qtSearchResults.length > 0;
       } catch (e) {
@@ -234,15 +210,10 @@ new Vue({
       this.emailError = null;
 
       try {
-        const [quotRes, itemsRes, emailsRes] = await Promise.all([
-          _supabase.from('quotations').select('*').eq('id', id).single(),
-          _supabase.from('quotation_items').select('*').eq('quotation_id', id).order('sort_order'),
-          _supabase.from('quotation_emails').select('*').eq('quotation_id', id).order('sent_at', { ascending: false }),
-        ]);
-        if (quotRes.error) throw new Error(quotRes.error.message);
-        this.viewedQuotation = quotRes.data;
-        this.viewedItems = itemsRes.data || [];
-        this.emailHistory = emailsRes.data || [];
+        const result = await getQuotation(id);
+        this.viewedQuotation = result.quotation;
+        this.viewedItems = result.items || [];
+        this.emailHistory = result.emails || [];
       } catch (e) {
         this.viewedQuotation = null;
         this.pageMode = 'new';
@@ -269,28 +240,20 @@ new Vue({
       this.emailSuccess = false;
 
       try {
-        const { data, error } = await _supabase.functions.invoke('send-quotation', {
-          body: { quotation_id: this.viewedQuotation.id },
-        });
-        if (error) throw new Error(error.message);
-        if (data && data.error) throw new Error(data.error);
+        await sendQuotationEmail(this.viewedQuotation.id);
 
         this.emailSuccess = true;
         this.viewedQuotation.last_sent_at = new Date().toISOString();
         this.viewedQuotation.last_sent_to = this.viewedQuotation.customer_email;
         await this.loadEmailHistory(this.viewedQuotation.id);
       } catch (e) {
-        this.emailError = e.message || 'Email delivery failed. Ensure RESEND_API_KEY is configured in Supabase.';
+        this.emailError = e.message || 'Email delivery failed. Ensure RESEND_API_KEY is configured in server/config.php.';
       } finally {
         this.sendingEmail = false;
       }
     },
     loadEmailHistory: async function (quotation_id) {
-      const { data } = await _supabase
-        .from('quotation_emails')
-        .select('*')
-        .eq('quotation_id', quotation_id)
-        .order('sent_at', { ascending: false });
+      const data = await fetchQuotationEmails(quotation_id);
       this.emailHistory = data || [];
     },
 

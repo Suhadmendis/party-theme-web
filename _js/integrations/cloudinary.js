@@ -1,7 +1,7 @@
-// Cloudinary access via Supabase Edge Function proxy (avoids Admin API CORS restriction).
+// Cloudinary access via PHP proxy (avoids Admin API CORS restriction).
 // Falls back to STATIC_* constants from static-data.js if the proxy is unreachable.
 
-const CLOUDINARY_PROXY = 'https://kynpexaoiiozglwxizas.supabase.co/functions/v1/cloudinary-proxy';
+const CLOUDINARY_PROXY = '/server/cloudinary_proxy.php';
 
 function _normalizeResource(r) {
   const meta = r.metadata || {};

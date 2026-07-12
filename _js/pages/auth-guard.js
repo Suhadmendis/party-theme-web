@@ -37,9 +37,7 @@
 
   // Inject seller name + logout button when logged in
   if (isLoggedIn) {
-    var sellerName = (session.user.user_metadata && session.user.user_metadata.name)
-      ? session.user.user_metadata.name
-      : session.user.email;
+    var sellerName = session.user.name || session.user.email;
 
     var navbarCollapse = document.querySelector('.navbar-collapse');
     if (navbarCollapse) {

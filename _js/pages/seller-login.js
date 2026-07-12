@@ -27,16 +27,6 @@ new Vue({
       this.loading = true;
       try {
         await signInSeller(this.email.trim(), this.password);
-
-        // Update last_login_at in sellers table
-        const user = await getSellerUser();
-        if (user) {
-          await _supabase
-            .from('sellers')
-            .update({ last_login_at: new Date().toISOString() })
-            .eq('id', user.id);
-        }
-
         window.location.href = this.redirectTarget();
       } catch (e) {
         if (e.message && e.message.toLowerCase().includes('invalid')) {
