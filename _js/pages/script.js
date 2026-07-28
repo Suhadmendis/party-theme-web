@@ -3,14 +3,18 @@
 // The Cloudinary folder itself is not modified; this is a UI-only filter.
 const SHOP_EXCLUDED_FOLDERS = ['My Brand'];
 
+const SEARCH_DEBOUNCE_MS = 350;
+
 new Vue({
   el: "#app",
   data: {
-    fetchedData: [],
-    fetchedFilferdData: [],
-    SEARCH_QUERY: "",
     folderNames: [],
     selectedFolderName: "",
+    currentProducts: [],
+    productsByFolder: {}, // cache: folder name -> products already fetched
+    SEARCH_QUERY: "",
+    searchResults: [],
+    isSearching: false,
     pageVisibilityLock: true,
   },
   async created() {
@@ -22,46 +26,56 @@ new Vue({
       // Exclude internal/brand folders from customer-facing navigation
       const publicFolders = allFolders.filter(f => !SHOP_EXCLUDED_FOLDERS.includes(f.name));
       this.folderNames = publicFolders;
-      this.selectedFolderName = publicFolders.length > 0 ? publicFolders[0].name : '';
-      const products = await fetchAllProducts(publicFolders);
-      this.fetchedData = products;
-      this.fetchedFilferdData = products;
+      if (publicFolders.length > 0) {
+        await this.selectFolder(publicFolders[0].name);
+      }
       this.pageVisibilityLock = false;
-      this.selectUserFolder();
+    },
+    async selectFolder(name) {
+      this.selectedFolderName = name;
+
+      if (this.isSearching) {
+        this.currentProducts = this.searchResults.filter(p => p.asset_folder === name);
+        return;
+      }
+
+      if (this.productsByFolder[name]) {
+        this.currentProducts = this.productsByFolder[name];
+        return;
+      }
+
+      const products = await fetchProductsByFolder(name);
+      this.productsByFolder[name] = products;
+      this.currentProducts = products;
     },
     onSearchInput() {
-      this.getProducts();
+      clearTimeout(this._searchTimer);
+      this._searchTimer = setTimeout(() => this.performSearch(), SEARCH_DEBOUNCE_MS);
     },
-    getProducts() {
-      if (this.SEARCH_QUERY === '') {
-        this.fetchedFilferdData = this.fetchedData;
-      } else {
-        const q = this.SEARCH_QUERY.toLowerCase();
-        this.fetchedFilferdData = this.fetchedData.filter(p =>
-          (p.asset_folder + ' ' + p.description + ' ' + p.name).toLowerCase().includes(q)
-        );
+    async performSearch() {
+      const query = this.SEARCH_QUERY.trim();
+
+      if (query === '') {
+        this.isSearching = false;
+        this.searchResults = [];
+        await this.selectFolder(this.selectedFolderName || (this.folderNames[0] && this.folderNames[0].name));
+        return;
       }
-      this.selectUserFolder();
-    },
-    selectUserFolder() {
-      if (this.SEARCH_QUERY === '') {
-        if (this.folderNames.length > 0) this.selectFolder(this.folderNames[0].name);
-      } else {
-        let found = 0;
-        const result = Object.groupBy(this.fetchedFilferdData, ({ asset_folder }) => asset_folder);
-        this.folderNames.forEach(folder => {
-          if (result[folder.name] !== undefined && result[folder.name].length > 0 && found === 0) {
-            this.selectFolder(folder.name);
-            found = 1;
-          }
-        });
-      }
-    },
-    selectFolder(name) {
-      this.selectedFolderName = name;
+
+      this.isSearching = true;
+      this.searchResults = await searchProducts(query);
+
+      const folderWithResults = this.folderNames.find(f =>
+        this.searchResults.some(p => p.asset_folder === f.name)
+      );
+      this.selectedFolderName = folderWithResults ? folderWithResults.name : (this.folderNames[0] && this.folderNames[0].name) || "";
+      this.currentProducts = this.searchResults.filter(p => p.asset_folder === this.selectedFolderName);
     },
     getProductCountByFolder(name) {
-      return this.fetchedFilferdData.filter(p => p.asset_folder === name).length;
+      if (this.isSearching) {
+        return this.searchResults.filter(p => p.asset_folder === name).length;
+      }
+      return this.selectedFolderName === name ? this.currentProducts.length : null;
     },
     GoTo(navigate, asset_id) {
       if (navigate === "PRODUCT") {
