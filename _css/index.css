@@ -10,7 +10,7 @@
 
 /* Promotion / featured products section */
 .promotion-section {
-  height: 100vh;
+  min-height: 100vh;
   background-color: #FFF0F6 !important;
 }
 
