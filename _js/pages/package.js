@@ -52,7 +52,7 @@ if (typeof Vue !== 'undefined' && typeof document !== 'undefined' && document.ge
     // WhatsApp enquiry naming the package (same number as Book Now on products).
     enquiryUrl(pkg) {
       const text = 'Hello, I would like to ask about the ' + pkg.packageName + '.';
-      return 'https://wa.me/94778182596?text=' + encodeURIComponent(text);
+      return 'https://wa.me/94763755585?text=' + encodeURIComponent(text);
     },
   },
 });

@@ -1,9 +1,9 @@
 # Suhad Steps Development
 Created: 2027-01-01
 Last updated: 2027-01-01
-**Active items: 9**
+**Active items: 10**
 
-> Steps Claude cannot do alone. Grouped by what is needed. Decisions are in `suhad-questions-development.md`.
+> Steps Claude cannot do alone. Grouped by what is needed. Owner decisions of 2027-01-01 are in `../reports/2027-01-01-bug-fix-report.md`.
 
 ---
 
@@ -29,7 +29,7 @@ Last updated: 2027-01-01
 
 ## 4. Set up quotation email (quotation bug 5)
 **Added:** 2027-01-01
-**What:** Create a Resend API key, verify the sending domain, and set `RESEND_API_KEY`, `FROM_EMAIL`, `REPLY_TO_EMAIL` (a mailbox someone reads) and `CURRENCY_CODE` in `config.local.php`.
+**What:** Create a Resend API key, verify the sending domain, and set `RESEND_API_KEY`, `FROM_EMAIL`, `REPLY_TO_EMAIL` (a mailbox someone reads) and `CURRENCY_CODE` (`LKR`) in `config.local.php`.
 **Who:** Suhad (Resend account)
 **Status:** Pending
 
@@ -39,30 +39,36 @@ Last updated: 2027-01-01
 **Who:** Suhad (database access)
 **Status:** Pending
 
-## Needs a computer with internet access
-
-## 6. Add integrity hashes to CDN scripts and styles (security bug 11)
-**Added:** 2027-01-01
-**What:** This cloud session cannot reach the CDNs to compute the hashes. On the Mac, compute `sha384` for the Bootstrap bundle, Font Awesome, flatpickr and Google Fonts files and add `integrity` and `crossorigin` to each tag (or host the files locally).
-**Who:** Suhad's computer (or an agent on it)
-**Status:** Pending
-
-## 7. Replace the Vue development build (performance bug 5)
-**Added:** 2027-01-01
-**What:** Download `vue.min.js` 2.7.16 and replace `_js/vendor/vue.js` (the tests compile templates with it; keep a copy of the full build for the tests or point them at the new file).
-**Who:** Suhad's computer (or an agent on it)
-**Status:** Pending
-
 ## Needs a browser on the live site (Claude in Chrome)
 
-## 8. Check the Cloudinary replies and layout after deploying (website bugs 6 and 13)
+## 6. Check the layout after deploying (website bug 13)
 **Added:** 2027-01-01
-**What:** After deploying dev, open a product page and the shop to confirm names and descriptions come back from Cloudinary, and look for layout problems from the Bootstrap 4 markup on the Bootstrap 5.3 stylesheet.
+**What:** After deploying dev, look for layout problems from the Bootstrap 4 markup on the Bootstrap 5.3 stylesheet.
 **Who:** Claude in Chrome
 **Status:** Pending
 
-## 9. Switch the content security policy to enforcing (security bug 13)
+## 7. Switch the content security policy to enforcing (security bug 13)
 **Added:** 2027-01-01
-**What:** Browse the live site with the console open. If the report-only policy in `.htaccess` reports nothing, rename the header to `Content-Security-Policy`.
+**What:** No violations were seen locally on 2027-01-01 (home, shop, product, packages, login; not the seller pages). Browse the live site with the console open. If the report-only policy in `.htaccess` reports nothing, rename the header to `Content-Security-Policy`.
 **Who:** Claude in Chrome
+**Status:** Pending
+
+## Content from Suhad
+
+## 8. Update the company row in the live database
+**Added:** 2027-01-01
+**What:** Run `database/update-company-2027-01-01.sql` in phpMyAdmin. Until then the live footer still shows the old New York details. Do the same on the local database.
+**Who:** Suhad (database access)
+**Status:** Pending
+
+## 9. Send real customer reviews (website bug 14)
+**Added:** 2027-01-01
+**What:** Send real customer messages and the names they allow. Claude puts them in place of the "Client One" to "Client Five" entries.
+**Who:** Suhad
+**Status:** Pending
+
+## 10. Check package and product prices are in rupees
+**Added:** 2027-01-01
+**What:** Confirm the package prices in `_js/pages/package.js` and the Cloudinary `amount` values are correct LKR amounts.
+**Who:** Suhad
 **Status:** Pending

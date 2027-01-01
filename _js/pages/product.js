@@ -1,7 +1,7 @@
 // Single product page: shows one product, lets the visitor pick an event
 // date, book on WhatsApp, share the page, and see related products.
 
-const BOOKING_WHATSAPP_NUMBER = '94778182596';
+const BOOKING_WHATSAPP_NUMBER = '94763755585';
 const SITE_ORIGIN = 'https://partytheme.lk';
 const MAX_RELATED = 12;
 
@@ -94,9 +94,9 @@ if (typeof Vue !== 'undefined' && typeof document !== 'undefined' && document.ge
     },
     updatePageMeta(product) {
       const name = (product.metadata && product.metadata.name) || 'Party Decor';
-      const desc = (product.metadata && product.metadata.description) || 'Party decor rental from Chasing Dreams Events, Westchester County NY.';
+      const desc = (product.metadata && product.metadata.description) || 'Party decor rental from Party Theme, Colombo.';
       const url = productPageUrl(product.asset_id);
-      const title = name + ' | Chasing Dreams Events';
+      const title = name + ' | Party Theme';
       document.title = title;
       setMeta('meta[name="description"]', 'content', desc.slice(0, 155));
       setMeta('link[rel="canonical"]', 'href', url);

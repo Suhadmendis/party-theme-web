@@ -6,20 +6,20 @@ const API_TIMEOUT_MS = 15000;
 const SESSION_KEY = 'pt_session'; // { token, user }
 
 // Shown only when the company details cannot be loaded from the server.
-// It holds no street address or phone, so nothing wrong is ever shown.
+// It holds no street address: only the area is shown.
 const COMPANY_FALLBACK = {
-  company_name:  'Chasing Dreams Events',
+  company_name:  'Party Theme',
   tagline:       'Make Your Parties Pop!',
-  description:   'We provide luxury balloon decor for birthdays, bridal and baby showers, gender reveals, corporate events, and more. Serving Westchester County and surrounding areas.',
-  about_text:    'Chasing Dreams is a balloon decor specialist based in Ardsley, New York (Westchester County). We use high-quality, 100% biodegradable, natural latex balloons to construct beautiful garlands.',
+  description:   'We provide luxury balloon decor for birthdays, bridal and baby showers, gender reveals, corporate events, and more. Serving Colombo and surrounding areas.',
+  about_text:    'Party Theme is a balloon decor specialist based in Havelock Town, Colombo. We construct beautiful balloon garlands.',
   address_line1: null,
-  city:          'Ardsley',
-  state:         'NY',
-  country:       'US',
-  phone:         null,
+  city:          'Havelock Town, Colombo',
+  state:         null,
+  country:       'LK',
+  phone:         '076 3755 585',
   email:         null,
   website:       'https://partytheme.lk',
-  service_area:  'Westchester County, NY and surrounding areas',
+  service_area:  'Colombo and surrounding areas',
   logo_url:      'images/logo_result.webp'
 };
 

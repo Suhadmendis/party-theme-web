@@ -6,10 +6,10 @@ Each page has a unique title and meta description optimized for party decor / ba
 
 | Page | Title Focus | Keywords |
 |------|-------------|----------|
-| index.html | Balloon Decor & Party Rentals, Westchester County | balloon arch rental, balloon decor Ardsley NY, party rentals Westchester |
+| index.html | Balloon Decor & Party Rentals, Colombo | balloon arch rental, balloon decor Colombo, party rentals Sri Lanka |
 | shop.html | Shop Party Decor Rentals | balloon arch rental, backdrop rental NY, light up numbers, props |
 | packages.html | Event Decor Packages | balloon arch packages, birthday/wedding/baby shower decor |
-| quotation.html | Request a Quote | party decor quote, event rental quote Westchester |
+| quotation.html | Request a Quote | party decor quote, event rental quote Colombo |
 | product.html | Dynamic per product (updated via Vue) | set from product name + description |
 | cloudinary-structure.html | noindex — internal tool | — |
 
@@ -25,8 +25,8 @@ The `og:image` defaults to `https://partytheme.lk/images/logo_result.webp`. On `
 
 Two JSON-LD blocks are embedded:
 
-1. **LocalBusiness** — company name, address (Ardsley, NY), service area (Westchester County), offer catalog (balloon arch, garland, backdrop, centerpiece, event packages).
-2. **FAQPage** — four Q&A pairs covering service area, event types, booking process, and eco-friendly balloons.
+1. **LocalBusiness** — company name, address (Havelock Town, Colombo), service area (Colombo), offer catalog (balloon arch, garland, backdrop, centerpiece, event packages).
+2. **FAQPage** — three Q&A pairs covering service area, event types and booking process.
 
 ## Canonical URLs
 

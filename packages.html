@@ -13,24 +13,24 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Event Decor Packages | Chasing Dreams Events</title>
-  <meta name="description" content="Curated event decor packages with balloon arches, styling and add-ons for birthdays, weddings, baby showers and corporate events in Westchester, NY.">
-  <meta name="keywords" content="event decor packages, balloon arch packages Westchester, birthday party packages NY, wedding decor package, baby shower decor package, corporate event decor">
+  <title>Event Decor Packages | Party Theme</title>
+  <meta name="description" content="Curated event decor packages with balloon arches, styling and add-ons for birthdays, weddings, baby showers and corporate events in Colombo.">
+  <meta name="keywords" content="event decor packages, balloon arch packages Colombo, birthday party packages Sri Lanka, wedding decor package, baby shower decor package, corporate event decor">
   <meta name="theme-color" content="black">
   <link rel="canonical" href="https://partytheme.lk/packages.html">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://partytheme.lk/packages.html">
-  <meta property="og:title" content="Event Decor Packages — Balloon Arches &amp; Full Event Styling | Chasing Dreams Events">
-  <meta property="og:description" content="Curated event decor packages with balloon arches, full event styling, and customizable add-ons for Westchester County, NY events.">
+  <meta property="og:title" content="Event Decor Packages — Balloon Arches &amp; Full Event Styling | Party Theme">
+  <meta property="og:description" content="Curated event decor packages with balloon arches, full event styling, and customizable add-ons for events in Colombo.">
   <meta property="og:image" content="https://partytheme.lk/images/logo_result.webp">
-  <meta property="og:site_name" content="Chasing Dreams Events">
+  <meta property="og:site_name" content="Party Theme">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Event Decor Packages — Balloon Arches &amp; Full Event Styling | Chasing Dreams Events">
-  <meta name="twitter:description" content="Curated event decor packages with balloon arches, full event styling, and customizable add-ons for Westchester County, NY events.">
+  <meta name="twitter:title" content="Event Decor Packages — Balloon Arches &amp; Full Event Styling | Party Theme">
+  <meta name="twitter:description" content="Curated event decor packages with balloon arches, full event styling, and customizable add-ons for events in Colombo.">
   <meta name="twitter:image" content="https://partytheme.lk/images/logo_result.webp">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,9 +41,9 @@
 
   <script defer src="_js/vendor/slim.min.js"></script>
   <link rel="stylesheet" href="_css/bootstrap.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
 
-  <script defer src="_js/vendor/vue.js"></script>
+  <script defer src="_js/vendor/vue.min.js"></script>
 
   <link rel="stylesheet" href="_css/test.css" />
   <link rel="stylesheet" href="_css/header.css" />
@@ -114,7 +114,7 @@
           </div>
         </div>
       </div>
-      <div class="product-price">LKR {{ package.amount }}.00</div>
+      <div class="product-price">LKR {{ isNaN(package.amount) ? package.amount : Number(package.amount).toLocaleString('en-US') }}.00</div>
       <a class="package-enquire-btn" :href="enquiryUrl(package)" target="_blank" rel="noopener">
         Enquire on WhatsApp <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
       </a>
@@ -127,7 +127,7 @@
   <footer id="footer-app" class="footer" v-cloak>
     <div class="footer-columns">
       <div class="footer-column footer-logo">
-        <img src="images/logo_result.webp" alt="Chasing Dreams Events logo" />
+        <img src="images/logo_result.webp" alt="Party Theme logo" />
         <p>{{ company.description }}</p>
       </div>
       <div class="footer-column footer-center">
@@ -171,7 +171,7 @@
   <script defer src="_js/pages/auth-guard.js"></script>
 
   <!-- Bootstrap 4 script with its matching Popper 1 built in (uses the jQuery loaded above). -->
-  <script defer src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+  <script defer src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js" integrity="sha384-LtrjvnR4Twt/qOuYxE721u19sVFLVSA4hf/rRt6PrZTmiPltdZcI7q7PXQBYTKyf" crossorigin="anonymous"></script>
 
 </body>
 </html>

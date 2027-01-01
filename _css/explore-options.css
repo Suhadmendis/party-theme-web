@@ -53,3 +53,8 @@
   height: 20rem;
   object-fit: cover;
 }
+
+/* Cut-out artwork: show all of it instead of cropping. */
+.service-card-img-top.service-card-img-contain {
+  object-fit: contain;
+}

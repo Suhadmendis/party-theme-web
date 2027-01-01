@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Party decor rental website for "Chasing Dreams Events" (Westchester County, NY), served at `partytheme.lk`. Static HTML pages with Vue 2, plus a small PHP + MySQL backend in `server/`. There is no build step: files are served directly by Apache (cPanel in production, MAMP or XAMPP locally).
+Party decor rental website for "Party Theme" (Havelock Town, Colombo, Sri Lanka; prices in LKR), served at `partytheme.lk`. Static HTML pages with Vue 2, plus a small PHP + MySQL backend in `server/`. There is no build step: files are served directly by Apache (cPanel in production, MAMP or XAMPP locally).
 
 ## Running Locally
 
