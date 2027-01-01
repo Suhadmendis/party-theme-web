@@ -55,6 +55,11 @@ if (typeof Vue !== 'undefined' && typeof document !== 'undefined' && document.ge
       }
       return this._pending[name];
     },
+    // A tab the visitor clicked (selectFolder also runs on its own).
+    chooseCategory(name) {
+      if (typeof trackEvent === 'function') trackEvent('select_category', { category: name });
+      return this.selectFolder(name);
+    },
     async selectFolder(name) {
       if (!name) return;
       this.selectedFolderName = name;
@@ -114,6 +119,13 @@ if (typeof Vue !== 'undefined' && typeof document !== 'undefined' && document.ge
       this.loadingProducts = false;
       this.searchFailed = failed;
       this.searchResults = results;
+      // Wait until typing has stopped, so half-typed words are not counted.
+      clearTimeout(this._trackTimer);
+      if (!failed) {
+        this._trackTimer = setTimeout(() => {
+          if (typeof trackEvent === 'function') trackEvent('search', { search_term: query, results: results.length });
+        }, 1500);
+      }
 
       const folderWithResults = this.folderNames.find(f =>
         results.some(p => p.asset_folder === f.name)

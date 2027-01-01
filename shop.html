@@ -3,12 +3,14 @@
 
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZBWWYY3GW"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GWWDEJLHQ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
+    // Local testing is not counted.
+    if (['localhost', '127.0.0.1', '[::1]'].indexOf(location.hostname) > -1) window['ga-disable-G-9GWWDEJLHQ'] = true;
     gtag('js', new Date());
-    gtag('config', 'G-0ZBWWYY3GW');
+    gtag('config', 'G-9GWWDEJLHQ');
   </script>
 
   <meta charset="UTF-8" />
@@ -115,7 +117,7 @@
           <button type="button" v-for="name in folderNames" :key="name.name" role="tab"
             :aria-selected="selectedFolderName == name.name ? 'true' : 'false'"
             :class="selectedFolderName == name.name ? 'folder-name folder-name-active' : 'folder-name'"
-            @click="selectFolder(name.name)">
+            @click="chooseCategory(name.name)">
             <span :class="selectedFolderName == name.name ? 'folder-name-text folder-name-text-active' : 'folder-name-text'">
               {{ name.name }} <template v-if="getProductCountByFolder(name.name) !== null">{{ getProductCountByFolder(name.name) }}</template></span>
           </button>
@@ -194,6 +196,7 @@
   </footer>
 
   <script defer src="_js/integrations/api.js"></script>
+  <script defer src="_js/integrations/tracking.js"></script>
   <script defer src="_js/pages/footer.js"></script>
   <script defer src="_js/pages/auth-guard.js"></script>
 
