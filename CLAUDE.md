@@ -56,3 +56,15 @@ Products are stored in two places:
 - `_css/` — shared component styles (header, footer, hero, testimonial, etc.)
 - `product.css`, `package.css` — page-level styles at root
 - `test.css` — loaded globally in `header.php`; used for active development overrides
+
+## development-instructions Folder
+
+`development-instructions/` holds five subfolders. Read each folder's `README.md` for its file format and lifecycle before adding to it. Standing rules are in `development-instructions/rules/project-rules.md`.
+
+| Folder | Purpose |
+|--------|---------|
+| `development/` | Pending development tasks. Delete finished entries; delete empty files. |
+| `bugs/` | Known bugs with an active count. Delete fixed entries; delete empty files. |
+| `rules/` | Standing architecture and process rules. Delete only when superseded. |
+| `reviews/` | Review checklists. Never deleted. |
+| `reports/` | Dated work and test reports. Kept as history. |
