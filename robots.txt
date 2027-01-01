@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
-Disallow: /cloudinary-structure.html
 Disallow: /docs/
+Disallow: /development-instructions/
+Disallow: /tests/
 
 Sitemap: https://partytheme.lk/sitemap.xml
+Sitemap: https://partytheme.lk/server/sitemap_products.php

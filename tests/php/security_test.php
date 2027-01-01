@@ -42,3 +42,14 @@ test('customer name and items are escaped in the quotation email', function () {
     assert_true(strpos($html, '&lt;a href=&quot;http://x&quot;&gt;Win&lt;/a&gt;') !== false, 'escaped name shown');
     assert_true(strpos($html, '<script>') === false, 'item script must be escaped');
 });
+
+test('product sitemap lists product pages and skips brand files and bad ids', function () {
+    $urls = sitemap_product_urls('https://partytheme.lk/', [
+        ['asset_id' => 'abc123', 'asset_folder' => 'Arches'],
+        ['asset_id' => 'abc123', 'asset_folder' => 'Arches'],
+        ['asset_id' => 'logo1', 'asset_folder' => 'My Brand'],
+        ['asset_id' => '<x>', 'asset_folder' => 'Arches'],
+    ]);
+    assert_same(['https://partytheme.lk/product.html?asset_id=abc123'], $urls);
+    assert_true(strpos(sitemap_xml($urls), '<loc>https://partytheme.lk/product.html?asset_id=abc123</loc>') !== false);
+});

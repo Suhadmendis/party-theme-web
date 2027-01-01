@@ -385,3 +385,19 @@
 
 
 
+
+/* ── Added 2027-01-01: shop page fixes ─────────────────────────────────── */
+.shop-heading { font-size: 1.75rem; margin-bottom: 1rem; }
+.shop-search-form { display: flex; justify-content: center; margin-bottom: 2rem; }
+#shop-search {
+  width: 100%;
+  max-width: 600px;
+  height: 50px;
+  border: none;
+  border-radius: 0.7rem;
+  box-shadow: 0 0 15px 3px rgba(0, 0, 0, 0.08);
+}
+#shop-search:focus { outline: 3px solid #1a1a2e; outline-offset: 2px; }
+button.folder-name { font: inherit; }
+button.folder-name:focus-visible { outline: 3px solid #1a1a2e; outline-offset: 2px; }
+.shop-status { margin: 1rem 0; color: #444; }

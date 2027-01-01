@@ -1,7 +1,7 @@
 # UI and Responsiveness Bugs
 Created: 2026-12-31
 Last updated: 2027-01-01
-**Active bugs: 11**
+**Active bugs: 7**
 
 ---
 
@@ -26,39 +26,11 @@ Last updated: 2027-01-01
 **Effect:** Links sit higher than on other pages.
 **Status:** Open
 
-## 6. Calendar overflows on small phones
-**Found:** 2026-12-31
-**Where:** `_css/product.css`
-**What:** Fixed-width calendar in a padded panel.
-**Effect:** Sideways scroll at 320px.
-**Status:** Open
-
-## 7. Share buttons touch when stacked
-**Found:** 2026-12-31
-**Where:** `_css/product.css`
-**What:** No vertical gap.
-**Effect:** Buttons look joined.
-**Status:** Open
-
-## 8. Empty pink bar on product page
-**Found:** 2026-12-31
-**Where:** `product.html`
-**What:** Delivery bar renders with no text (result of the Maps bug).
-**Effect:** Looks broken.
-**Status:** Open
-
 ## 9. Login page always scrolls
 **Found:** 2026-12-31
 **Where:** `_css/seller-login.css`
 **What:** `100vh` added under the navbar.
 **Effect:** Card sits low.
-**Status:** Open
-
-## 10. Shop search box off centre
-**Found:** 2026-12-31
-**Where:** `_css/index.css`, `shop.html`
-**What:** 600px box is left aligned.
-**Effect:** Unbalanced layout.
 **Status:** Open
 
 ## 11. Blank band under featured products

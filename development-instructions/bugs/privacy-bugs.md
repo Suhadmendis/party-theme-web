@@ -1,7 +1,7 @@
 # Privacy and Legal Bugs
 Created: 2026-12-31
-Last updated: 2026-12-31
-**Active bugs: 5**
+Last updated: 2027-01-01
+**Active bugs: 4**
 
 ---
 
@@ -10,13 +10,6 @@ Last updated: 2026-12-31
 **Where:** all pages with gtag, including seller pages
 **What:** No policy or consent. Legal requirement depends on visitor location (judgement).
 **Effect:** Undisclosed tracking.
-**Status:** Open
-
-## 2. Facebook SDK tracks visitors for no feature
-**Found:** 2026-12-31
-**Where:** `product.html`
-**What:** Loaded but unused.
-**Effect:** Visitor data sent to Meta.
 **Status:** Open
 
 ## 3. No retention or deletion of customer data

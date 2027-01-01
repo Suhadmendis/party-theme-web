@@ -98,7 +98,9 @@ async function fetchProductsByFolder(folderName) {
     return (data.resources || []).map(_normalizeResource);
   } catch (e) {
     console.warn('[Cloudinary] fetchProductsByFolder failed, using sample data.', e.message);
-    return STATIC_PRODUCTS.filter(function (p) { return p.asset_folder === folderName; });
+    const sample = STATIC_PRODUCTS.filter(function (p) { return p.asset_folder === folderName; });
+    sample.isFallback = true; // callers should not keep this in a cache
+    return sample;
   }
 }
 

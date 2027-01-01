@@ -31,3 +31,6 @@
 .navbar-toggler-icon::after {
     top: 8px; /* Adjust the spacing between lines */
 }
+
+/* Hide Vue markup until Vue has filled it in, so {{ }} never shows. */
+[v-cloak] { display: none !important; }

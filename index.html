@@ -17,11 +17,11 @@
   <meta name="description" content="Chasing Dreams Events offers luxury balloon decor and party rentals in Ardsley, NY and Westchester County. Balloon arches, garlands, backdrops, and full event decor for birthdays, weddings, corporate events, and more.">
   <meta name="keywords" content="balloon decor Westchester County, party rentals NY, balloon arch rental, party decor Ardsley NY, birthday balloon decor, wedding balloon decor, baby shower decor, corporate event decor, balloon garland">
   <meta name="theme-color" content="black">
-  <link rel="canonical" href="https://partytheme.lk/index.html">
+  <link rel="canonical" href="https://partytheme.lk/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://partytheme.lk/index.html">
+  <meta property="og:url" content="https://partytheme.lk/">
   <meta property="og:title" content="Balloon Decor &amp; Party Rentals in Westchester County | Chasing Dreams Events">
   <meta property="og:description" content="Luxury balloon decor and party rentals in Ardsley, NY. Balloon arches, garlands, backdrops, and full event decor for birthdays, weddings, corporate events, and more.">
   <meta property="og:image" content="https://partytheme.lk/images/logo_result.webp">
@@ -36,7 +36,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="images/logo_result.webp">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/webp" href="images/logo_result.webp">
 
   <script type="application/ld+json">
   {
@@ -45,7 +46,7 @@
     "name": "Chasing Dreams Events",
     "alternateName": "Party Theme",
     "description": "Luxury balloon decor specialist offering party rentals, balloon arches, garlands, backdrops, and full event decor in Ardsley, NY and Westchester County.",
-    "url": "https://partytheme.lk",
+    "url": "https://partytheme.lk/",
     "logo": "https://partytheme.lk/images/logo_result.webp",
     "image": "https://partytheme.lk/images/logo_result.webp",
     "address": {
@@ -108,13 +109,13 @@
   }
   </script>
 
-  <script src="_js/vendor/slim.min.js"></script>
+  <script defer src="_js/vendor/slim.min.js"></script>
   <link rel="stylesheet" href="_css/bootstrap.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <script src="_js/vendor/axios.min.js"></script>
-  <script src="_js/vendor/vue.js"></script>
-  <script src="_js/data/static-data.js"></script>
+  <script defer src="_js/vendor/axios.min.js"></script>
+  <script defer src="_js/vendor/vue.js"></script>
+  <script defer src="_js/data/static-data.js"></script>
 
   <link rel="stylesheet" href="_css/test.css" />
   <link rel="stylesheet" href="_css/header.css" />
@@ -159,9 +160,9 @@
           <a class="nav-link" href="cloudinary-structure.html">Cloudinary Folder Structure</a>
         </li>
       </ul>
-      <form class="form-inline justify-content-end">
-        <input id="search-bar" class="form-control custom-width" type="search" placeholder="Search"
-          aria-label="Search" />
+      <form class="form-inline justify-content-end" action="shop.html" method="get" role="search">
+        <label for="search-bar" class="sr-only">Search products</label>
+        <input id="search-bar" name="q" class="form-control custom-width" type="search" placeholder="Search" />
       </form>
     </div>
   </nav>
@@ -294,20 +295,20 @@
       <div class="container">
         <h2 class="mb-4">{{ offer_title }}</h2>
         <div v-if="fetchedData.length" class="row">
-          <div v-for="(product, index) in fetchedData" :key="product.asset_id" class="col-md-4 mb-4">
-            <div class="card border-0 shadow" id="productCard">
-              <img :src="product.url" class="card-img-top" :alt="product.metadata ? product.metadata.name + ' — party decor rental' : 'Party decor rental item'" loading="lazy" />
+          <div v-for="product in fetchedData" :key="product.asset_id" class="col-md-4 mb-4">
+            <div class="card border-0 shadow product-card">
+              <a :href="productUrl(product.asset_id)" class="product-card-link">
+                <img :src="product.thumb_url || product.url" class="card-img-top" :alt="product.name || 'Party decor rental item'" loading="lazy" />
+              </a>
               <div class="card-body">
-                <h5 class="card-title" v-if="product.metadata">{{ product.metadata.name }}</h5>
-                <h5 class="card-title" v-else>Party Decor Item</h5>
-                <p class="card-text" v-if="product.metadata">
-                  {{ product.metadata.description.substring(0, 60) }}{{ product.metadata.description.length > 60 ? '...' : '' }}
-                </p>
-                <p class="card-text" v-else>Available for rental at your next event.</p>
+                <h3 class="card-title h5">
+                  <a :href="productUrl(product.asset_id)" class="product-card-title-link">{{ product.name || 'Party Decor Item' }}</a>
+                </h3>
+                <p class="card-text">{{ shortDescription(product) }}</p>
                 <div class="product-view-button-area">
-                  <button class="product-view-button" @click="GoTo('PRODUCT', product.asset_id)">
-                    <i class="fa-solid fa-eye" id="product-view-button-icon"></i>
-                  </button>
+                  <a class="product-view-button" :href="productUrl(product.asset_id)" :aria-label="'View ' + (product.name || 'this item')">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                  </a>
                 </div>
               </div>
             </div>
@@ -366,12 +367,12 @@
 
   </div>
 
-  <script src="_js/seasonal/seasonal.js"></script>
-  <script src="_js/integrations/cloudinary.js"></script>
-  <script src="_js/pages/index.js"></script>
+  <script defer src="_js/seasonal/seasonal.js"></script>
+  <script defer src="_js/integrations/cloudinary.js"></script>
+  <script defer src="_js/pages/index.js"></script>
 
   <!-- Footer -->
-  <footer id="footer-app" class="footer">
+  <footer id="footer-app" class="footer" v-cloak>
     <div class="footer-columns">
       <div class="footer-column footer-logo">
         <img src="images/logo_result.webp" alt="Chasing Dreams Events logo" />
@@ -414,13 +415,12 @@
     </div>
   </footer>
 
-  <script src="_js/integrations/api.js"></script>
-  <script src="_js/pages/footer.js"></script>
-  <script src="_js/pages/auth-guard.js"></script>
+  <script defer src="_js/integrations/api.js"></script>
+  <script defer src="_js/pages/footer.js"></script>
+  <script defer src="_js/pages/auth-guard.js"></script>
 
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <!-- Bootstrap 4 script with its matching Popper 1 built in (uses the jQuery loaded above). -->
+  <script defer src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

@@ -1,7 +1,7 @@
 new Vue({
   el: "#app",
   data: {
-    offer_title: "Special Offers Just for You!",
+    offer_title: "Featured Decor",
     fetchedData: [],
     SELECTED_TESTIMONIALS: null,
     TESTIMONIALS: [
@@ -85,10 +85,12 @@ new Vue({
       const folders = await fetchFolders();
       this.fetchedData = await fetchFirstProducts(folders, 6);
     },
-    GoTo(navigate, asset_id) {
-      if (navigate === "PRODUCT") {
-        window.location.href = `product.html?asset_id=${asset_id}`;
-      }
+    productUrl(asset_id) {
+      return 'product.html?asset_id=' + encodeURIComponent(asset_id);
+    },
+    shortDescription(product) {
+      const d = (product.metadata && product.metadata.description) || product.description || '';
+      return d.length > 60 ? d.substring(0, 60) + '…' : d;
     }
   }
 });

@@ -1,7 +1,7 @@
 # Security Bugs
 Created: 2026-12-31
 Last updated: 2027-01-01
-**Active bugs: 6**
+**Active bugs: 4**
 
 ---
 
@@ -26,23 +26,9 @@ Last updated: 2027-01-01
 **Effect:** A tampered CDN file could read the password and session token.
 **Status:** Open
 
-## 12. Flatpickr version not pinned
-**Found:** 2026-12-31
-**Where:** `product.html`
-**What:** Loads whatever release is latest.
-**Effect:** A bad release reaches the site with no code change.
-**Status:** Open
-
 ## 13. No security headers or content security policy
 **Found:** 2026-12-31
 **Where:** repository has no server header config
-**What:** No CSP, frame protection, HSTS, nosniff or no-store on API replies. The host may add some (unconfirmed).
+**What:** Added on 2027-01-01: `.htaccess` now sets frame protection, HSTS, nosniff and referrer policy, API replies send no-store, and a content security policy runs in report-only mode. Still open: switch the policy to enforcing once the live site shows no reports (needs a browser check on the live site).
 **Effect:** No second defence against script injection; framing and caching risks.
-**Status:** Open
-
-## 16. Maps API key in page source (restriction unconfirmed)
-**Found:** 2026-12-31
-**Where:** `product.html`
-**What:** Key is public; its referrer and API limits cannot be checked from here.
-**Effect:** If unrestricted, others can run up charges.
 **Status:** Open

@@ -36,15 +36,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="images/logo_result.webp">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/webp" href="images/logo_result.webp">
 
-  <script src="_js/vendor/slim.min.js"></script>
+  <script defer src="_js/vendor/slim.min.js"></script>
   <link rel="stylesheet" href="_css/bootstrap.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <script src="_js/vendor/axios.min.js"></script>
-  <script src="_js/vendor/vue.js"></script>
-  <script src="_js/data/static-data.js"></script>
+  <script defer src="_js/vendor/vue.js"></script>
 
   <link rel="stylesheet" href="_css/test.css" />
   <link rel="stylesheet" href="_css/header.css" />
@@ -83,9 +82,9 @@
           <a class="nav-link" href="cloudinary-structure.html">Cloudinary Folder Structure</a>
         </li>
       </ul>
-      <form class="form-inline justify-content-end">
-        <input id="search-bar" class="form-control custom-width" type="search" placeholder="Search"
-          aria-label="Search" />
+      <form class="form-inline justify-content-end" action="shop.html" method="get" role="search">
+        <label for="search-bar" class="sr-only">Search products</label>
+        <input id="search-bar" name="q" class="form-control custom-width" type="search" placeholder="Search" />
       </form>
     </div>
   </nav>
@@ -120,11 +119,10 @@
     </div>
   </div>
 
-  <script src="_js/integrations/cloudinary.js"></script>
-  <script src="_js/pages/package.js"></script>
+  <script defer src="_js/pages/package.js"></script>
 
   <!-- Footer -->
-  <footer id="footer-app" class="footer">
+  <footer id="footer-app" class="footer" v-cloak>
     <div class="footer-columns">
       <div class="footer-column footer-logo">
         <img src="images/logo_result.webp" alt="Chasing Dreams Events logo" />
@@ -167,13 +165,12 @@
     </div>
   </footer>
 
-  <script src="_js/integrations/api.js"></script>
-  <script src="_js/pages/footer.js"></script>
-  <script src="_js/pages/auth-guard.js"></script>
+  <script defer src="_js/integrations/api.js"></script>
+  <script defer src="_js/pages/footer.js"></script>
+  <script defer src="_js/pages/auth-guard.js"></script>
 
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <!-- Bootstrap 4 script with its matching Popper 1 built in (uses the jQuery loaded above). -->
+  <script defer src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

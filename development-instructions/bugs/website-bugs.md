@@ -1,7 +1,7 @@
 # Website Bugs
 Created: 2026-12-31
 Last updated: 2027-01-01
-**Active bugs: 18**
+**Active bugs: 7**
 
 ---
 
@@ -26,41 +26,6 @@ Last updated: 2027-01-01
 **Effect:** Missing names and descriptions, or the sample product.
 **Status:** Open
 
-## 7. Google Maps callback missing
-**Found:** 2026-12-31
-**Where:** `product.html`, `_js/pages/product.js`
-**What:** `initMap` is a Vue method, not a global, and there is no `#map` element.
-**Effect:** Console error; delivery fee text never appears.
-**Status:** Open
-
-## 8. Copy Link does nothing
-**Found:** 2026-12-31
-**Where:** `product.html`
-**What:** No handler. Facebook share sends the image URL, not the page.
-**Effect:** Share buttons do not work as expected.
-**Status:** Open
-
-## 9. Search boxes dead or reload the page
-**Found:** 2026-12-31
-**Where:** all navbars, `shop.html`
-**What:** Navbar search has no handler; forms lack `@submit.prevent`.
-**Effect:** Pressing Enter clears the shop search.
-**Status:** Open
-
-## 10. Folder switching race
-**Found:** 2026-12-31
-**Where:** `_js/pages/script.js`
-**What:** A slow earlier reply is not discarded.
-**Effect:** Products shown under the wrong category tab.
-**Status:** Open
-
-## 12. Past event dates allowed
-**Found:** 2026-12-31
-**Where:** `_js/pages/product.js`
-**What:** Date picker has no minimum.
-**Effect:** Bookings can be requested for past dates.
-**Status:** Open
-
 ## 13. Bootstrap version mismatch
 **Found:** 2026-12-31
 **Where:** all pages
@@ -82,51 +47,9 @@ Last updated: 2027-01-01
 **Effect:** Links go nowhere.
 **Status:** Open
 
-## 16. Product pages share one canonical URL
-**Found:** 2026-12-31
-**Where:** `product.html`, `_js/pages/product.js`, `sitemap.xml`
-**What:** Canonical is not updated per product; sitemap lists bare `product.html`.
-**Effect:** Search engines treat products as duplicates.
-**Status:** Open
-
 ## 17. Packages page has no way to book or enquire
 **Found:** 2026-12-31
 **Where:** `packages.html`
 **What:** No button or link on any package; `GoTo` is unused.
 **Effect:** Customer reaches a dead end.
-**Status:** Open
-
-## 18. Book Now message does not name the product
-**Found:** 2026-12-31
-**Where:** `product.html`
-**What:** Sends only an image URL and date, partly encoded.
-**Effect:** Business must identify the item from a photo.
-**Status:** Open
-
-## 19. Shop search limited to 10 results
-**Found:** 2026-12-31
-**Where:** `server/cloudinary_proxy.php` `search`, `_js/pages/script.js`
-**What:** Same cap as autocomplete; tab counts use these 10.
-**Effect:** Matches are missing and counts are wrong.
-**Status:** Open
-
-## 20. Old shop search reply can overwrite the view
-**Found:** 2026-12-31
-**Where:** `_js/pages/script.js` `performSearch`
-**What:** No stale-reply guard. Reproduced.
-**Effect:** Old results stay under an empty or new search.
-**Status:** Open
-
-## 21. No empty or loading state in the shop
-**Found:** 2026-12-31
-**Where:** `shop.html`, `_js/pages/script.js`
-**What:** No "no results"; old products stay while a new folder loads.
-**Effect:** Blank or misleading grid.
-**Status:** Open
-
-## 23. Related products repeated and slow to appear
-**Found:** 2026-12-31
-**Where:** `_js/pages/product.js` `maximizeProducts`, `_css/index.css`
-**What:** Items repeat to fill 20 slots; animation starts off screen (delay calculated, not timed).
-**Effect:** Duplicates and a blank strip.
 **Status:** Open

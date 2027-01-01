@@ -1,7 +1,7 @@
 # Content and Data Bugs
 Created: 2026-12-31
-Last updated: 2026-12-31
-**Active bugs: 8**
+Last updated: 2027-01-01
+**Active bugs: 6**
 
 ---
 
@@ -17,13 +17,6 @@ Last updated: 2026-12-31
 **Where:** `product.html`
 **What:** WhatsApp links use a +94 number.
 **Effect:** Enquiries may go to the wrong place.
-**Status:** Open
-
-## 3. Delivery fee based in Sri Lanka
-**Found:** 2026-12-31
-**Where:** `_js/pages/product.js`
-**What:** Origin and rates are Sri Lankan; code is inactive now.
-**Effect:** Wrong fees once the map works.
 **Status:** Open
 
 ## 4. Packages describe other services (owner to confirm)
@@ -45,13 +38,6 @@ Last updated: 2026-12-31
 **Where:** `_js/data/static-data.js`
 **What:** For example "Zeebra".
 **Effect:** Visible typos.
-**Status:** Open
-
-## 7. "Special Offers" has no offers
-**Found:** 2026-12-31
-**Where:** `index.html`, `_js/pages/index.js`
-**What:** Just the first six products.
-**Effect:** Misleading heading.
 **Status:** Open
 
 ## 8. Two brand names (owner to confirm)

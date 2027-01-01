@@ -1,0 +1,44 @@
+# Apache settings for the live site (cPanel). Every block is wrapped in
+# <IfModule> so a missing module never breaks the site.
+
+Options -Indexes
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Some CGI/FastCGI setups drop the Authorization header; pass it to PHP.
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # Internal files are never served: notes, docs, tests, tooling, git and
+  # the per-server settings file with passwords.
+  RewriteRule ^(\.git|\.netlify|docs|development-instructions|supabase|tests)(/|$) - [R=404,L]
+  RewriteRule (^|/)[^/]+\.md$ - [R=404,L]
+  RewriteRule ^server/(config\.local(\.example)?\.php|lib/) - [R=404,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Browsers only honour HSTS over HTTPS. No includeSubDomains, in case a
+  # subdomain is not on HTTPS yet.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # Content Security Policy in report-only mode: browsers report what would
+  # be blocked without blocking it. Switch the header name to
+  # Content-Security-Policy once the live site shows no reports.
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://stackpath.bootstrapcdn.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://res.cloudinary.com https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+</IfModule>

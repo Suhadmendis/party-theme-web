@@ -1,6 +1,8 @@
 .hero-section {
   position: relative;
   background-image: url("../images/hero-bg.jpg");
+  background-image: image-set(url("../images/hero-bg_result5.webp") type("image/webp"), url("../images/hero-bg.jpg") type("image/jpeg"));
+  background-image: -webkit-image-set(url("../images/hero-bg_result5.webp") 1x);
   background-size: cover;
   background-position: center top;
   height: 65vh;

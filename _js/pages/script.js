@@ -1,37 +1,62 @@
-// Folders excluded from the customer-facing shop UI.
-// "My Brand" contains internal branding assets — not for public browsing.
-// The Cloudinary folder itself is not modified; this is a UI-only filter.
-const SHOP_EXCLUDED_FOLDERS = ['My Brand'];
+// Shop page: category tabs, product grid and search.
+// Brand folders are hidden by fetchFolders() in _js/integrations/cloudinary.js.
 
 const SEARCH_DEBOUNCE_MS = 350;
+const SHOP_SEARCH_LIMIT = 100;
 
-new Vue({
+if (typeof Vue !== 'undefined' && typeof document !== 'undefined' && document.getElementById('app')) new Vue({
   el: "#app",
   data: {
     folderNames: [],
     selectedFolderName: "",
     currentProducts: [],
-    productsByFolder: {}, // cache: folder name -> products already fetched
+    productsByFolder: {}, // folder name -> products already loaded
     SEARCH_QUERY: "",
     searchResults: [],
     isSearching: false,
+    searchFailed: false,
+    loadingProducts: false,
     pageVisibilityLock: true,
   },
   async created() {
+    this._pending = {}; // folder name -> request in progress
+    const q = new URLSearchParams(window.location.search).get('q');
+    if (q) this.SEARCH_QUERY = q;
     await this.loadFolders();
+    if (this.SEARCH_QUERY.trim()) await this.performSearch();
+  },
+  computed: {
+    statusMessage() {
+      if (this.loadingProducts) return 'Loading products…';
+      if (this.isSearching && this.searchFailed) return 'Search is not available right now. Please try again shortly.';
+      if (this.isSearching && !this.searchResults.length) return 'No products match "' + this.SEARCH_QUERY.trim() + '".';
+      if (!this.currentProducts.length && this.selectedFolderName) return 'No products in this category yet.';
+      return '';
+    },
   },
   methods: {
     async loadFolders() {
-      const allFolders = await fetchFolders();
-      // Exclude internal/brand folders from customer-facing navigation
-      const publicFolders = allFolders.filter(f => !SHOP_EXCLUDED_FOLDERS.includes(f.name));
-      this.folderNames = publicFolders;
-      if (publicFolders.length > 0) {
-        await this.selectFolder(publicFolders[0].name);
+      this.folderNames = await fetchFolders();
+      if (this.folderNames.length > 0 && !this.SEARCH_QUERY.trim()) {
+        await this.selectFolder(this.folderNames[0].name);
       }
       this.pageVisibilityLock = false;
     },
+    // One request per folder at a time; later calls share it.
+    loadFolderProducts(name) {
+      if (this.productsByFolder[name]) return Promise.resolve(this.productsByFolder[name]);
+      if (!this._pending[name]) {
+        this._pending[name] = fetchProductsByFolder(name).then((products) => {
+          delete this._pending[name];
+          // Sample data shown after a failure is not cached, so the next visit retries.
+          if (!products.isFallback) this.$set(this.productsByFolder, name, products);
+          return products;
+        });
+      }
+      return this._pending[name];
+    },
     async selectFolder(name) {
+      if (!name) return;
       this.selectedFolderName = name;
 
       if (this.isSearching) {
@@ -44,47 +69,73 @@ new Vue({
         return;
       }
 
-      const products = await fetchProductsByFolder(name);
-      this.productsByFolder[name] = products;
+      // Clear the grid so old products are not shown under the new tab.
+      this.currentProducts = [];
+      this.loadingProducts = true;
+      const products = await this.loadFolderProducts(name);
+      // Ignore the reply if the visitor has moved to another tab or a search.
+      if (this.selectedFolderName !== name || this.isSearching) return;
+      this.loadingProducts = false;
       this.currentProducts = products;
     },
     onSearchInput() {
       clearTimeout(this._searchTimer);
       this._searchTimer = setTimeout(() => this.performSearch(), SEARCH_DEBOUNCE_MS);
     },
+    submitSearch() {
+      clearTimeout(this._searchTimer);
+      this.performSearch();
+    },
     async performSearch() {
       const query = this.SEARCH_QUERY.trim();
+      const requestNo = (this._searchNo || 0) + 1;
+      this._searchNo = requestNo;
 
       if (query === '') {
         this.isSearching = false;
+        this.searchFailed = false;
         this.searchResults = [];
+        this.loadingProducts = false;
         await this.selectFolder(this.selectedFolderName || (this.folderNames[0] && this.folderNames[0].name));
         return;
       }
 
       this.isSearching = true;
+      this.loadingProducts = true;
+      let results = [];
+      let failed = false;
       try {
-        this.searchResults = await searchProducts(query, 100);
+        results = await searchProducts(query, SHOP_SEARCH_LIMIT);
       } catch (e) {
-        this.searchResults = [];
+        failed = true;
       }
+      // A slower, older reply must not overwrite a newer search.
+      if (requestNo !== this._searchNo) return;
+      this.loadingProducts = false;
+      this.searchFailed = failed;
+      this.searchResults = results;
 
       const folderWithResults = this.folderNames.find(f =>
-        this.searchResults.some(p => p.asset_folder === f.name)
+        results.some(p => p.asset_folder === f.name)
       );
       this.selectedFolderName = folderWithResults ? folderWithResults.name : (this.folderNames[0] && this.folderNames[0].name) || "";
-      this.currentProducts = this.searchResults.filter(p => p.asset_folder === this.selectedFolderName);
+      this.currentProducts = results.filter(p => p.asset_folder === this.selectedFolderName);
     },
     getProductCountByFolder(name) {
       if (this.isSearching) {
         return this.searchResults.filter(p => p.asset_folder === name).length;
       }
-      return this.selectedFolderName === name ? this.currentProducts.length : null;
+      return this.productsByFolder[name] ? this.productsByFolder[name].length : null;
     },
-    GoTo(navigate, asset_id) {
-      if (navigate === "PRODUCT") {
-        window.location.href = `product.html?asset_id=${asset_id}`;
-      }
+    productUrl(asset_id) {
+      return 'product.html?asset_id=' + encodeURIComponent(asset_id);
+    },
+    productTitle(product) {
+      return product.name || (product.asset_folder || 'Party decor').replace(/_/g, ' ');
+    },
+    shortDescription(product) {
+      const d = (product.metadata && product.metadata.description) || product.description || '';
+      return d.length > 40 ? d.substring(0, 40) + '…' : d;
     },
   },
 });
