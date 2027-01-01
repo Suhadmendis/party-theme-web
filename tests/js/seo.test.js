@@ -30,3 +30,17 @@ test('fixed images on the home page declare their size', () => {
         assert.match(img, /\sheight="\d+"/, img);
     }
 });
+
+const services = ['balloon-arches.html', 'backdrops.html', 'light-up-numbers.html'];
+
+test('each service page is in the sitemap, linked from the home page and self-canonical', () => {
+    for (const page of services) {
+        const url = 'https://partytheme.lk/' + page;
+        const html = read(page);
+        assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc>`), page);
+        assert.ok(read('index.html').includes(`href="${page}"`), page);
+        assert.ok(html.includes(`<link rel="canonical" href="${url}">`), page);
+        assert.strictEqual(html.match(/<h1[\s>]/g).length, 1, page);
+        JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    }
+});

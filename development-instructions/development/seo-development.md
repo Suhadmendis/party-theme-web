@@ -31,8 +31,8 @@ Findings are in `../reports/2027-01-01-seo-analysis-report.md`. The missing live
 **Why:** Mobile LCP is 4.6 s; the target is 2.5 s.
 **Status:** In progress: hero preload and smaller images written 2027-01-02, not deployed. Re-run PageSpeed after deploy; render-blocking CSS and unused code remain
 
-## 6. Add service pages
+## 6. Finish the service pages
 **Added:** 2027-01-01
-**What:** A page each for balloon arches, backdrops and light-up numbers, with real photos and rupee prices; update the sitemap and `docs/seo.md`.
+**What:** `balloon-arches.html`, `backdrops.html` and `light-up-numbers.html` were written on 2027-01-02 with existing site images and no prices. Owner to check the wording, send real photos and rupee prices, then deploy, request indexing and update `docs/seo.md`.
 **Why:** The site ranks for none of these searches.
-**Status:** Pending
+**Status:** In progress

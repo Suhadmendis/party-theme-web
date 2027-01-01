@@ -10,6 +10,7 @@ Google was asked to re-read the three indexed pages, `whatsapp_click` is now a k
 - Analytics: Search Console property `partytheme.lk` linked to the "Party Theme website" stream.
 - `.htaccess`: `http` and `www` redirect to `https://partytheme.lk`. Tried on a local Apache.
 - Home page: hero image preloaded, package and rentals images and a small logo reduced in size, image sizes declared.
-- Tests: 45 frontend and 16 backend pass.
+- Added three service pages with structured data, footer links and sitemap entries; home card headings corrected; cache times set for two more file types. Previewed locally at phone width.
+- Tests: 52 frontend and 17 backend pass.
 - Not measured: PageSpeed after the change (needs a deploy).
-- Not done: service pages (need real photos and prices), product sitemap (still needs the live settings file).
+- Not done: product sitemap (still needs the live settings file).
