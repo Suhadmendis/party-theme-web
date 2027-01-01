@@ -40,6 +40,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#cloudinary-structure">Skip to main content</a>
 
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-light bg-light custom-navbar">
@@ -77,7 +78,7 @@
 
   <div id="auth-banner"></div>
 
-  <div id="cloudinary-structure" v-cloak>
+  <div id="cloudinary-structure" v-cloak role="main" tabindex="-1">
     <div class="container">
 
       <!-- ── FOLDER LIST VIEW ── -->
@@ -110,7 +111,10 @@
             :key="folder.name"
             class="cs-folder-card"
             @click="selectFolder(folder)"
+            @keydown.enter.prevent="selectFolder(folder)"
+            @keydown.space.prevent="selectFolder(folder)"
             role="button"
+            tabindex="0"
             :aria-label="'Open folder ' + folder.name"
           >
             <div class="cs-folder-card-icon">
@@ -266,7 +270,6 @@
           <li><a href="index.html#about" class="footer-link">About</a></li>
           <li><a href="shop.html" class="footer-link">Shop</a></li>
           <li><a href="packages.html" class="footer-link">Packages</a></li>
-          <li><a href="quotation.html" class="footer-link">Quotation</a></li>
         </ul>
       </div>
       <div class="footer-column">

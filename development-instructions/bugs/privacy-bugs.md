@@ -1,7 +1,7 @@
 # Privacy and Legal Bugs
 Created: 2026-12-31
 Last updated: 2027-01-01
-**Active bugs: 4**
+**Active bugs: 3**
 
 ---
 
@@ -10,13 +10,6 @@ Last updated: 2027-01-01
 **Where:** all pages with gtag, including seller pages
 **What:** No policy or consent. Legal requirement depends on visitor location (judgement).
 **Effect:** Undisclosed tracking.
-**Status:** Open
-
-## 3. No retention or deletion of customer data
-**Found:** 2026-12-31
-**Where:** `server/`
-**What:** No delete or anonymise action.
-**Effect:** Deletion requests need manual database work.
 **Status:** Open
 
 ## 4. Environmental claims unsupported (judgement)

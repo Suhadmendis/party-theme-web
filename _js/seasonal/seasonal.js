@@ -7,22 +7,36 @@
 // Snow effect — active only in December (month index 11)
 Vue.component('snow-effect', {
   data: function () {
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var stopped = false;
+    try { stopped = localStorage.getItem('pt_snow_off') === '1'; } catch (e) {}
     return {
-      active: new Date().getMonth() === 11,
+      active: new Date().getMonth() === 11 && !reduceMotion && !stopped,
+      styleReady: false, // flakes appear only once their stylesheet has loaded (no layout jump)
       flakes: ['❄', '❅', '❆', '❄', '❅', '❆']
     };
   },
   created: function () {
-    if (this.active) {
-      var link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = '_css/snowflakes.css';
-      document.head.appendChild(link);
+    if (!this.active) return;
+    var self = this;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '_css/snowflakes.css';
+    link.onload = function () { self.styleReady = true; };
+    document.head.appendChild(link);
+  },
+  methods: {
+    stop: function () {
+      this.active = false;
+      try { localStorage.setItem('pt_snow_off', '1'); } catch (e) {}
     }
   },
   template: `
-    <div v-if="active" class="snowflakes" aria-hidden="true">
-      <div v-for="flake in flakes" class="snowflake">{{ flake }}</div>
+    <div v-if="active && styleReady">
+      <div class="snowflakes" aria-hidden="true">
+        <div v-for="flake in flakes" class="snowflake">{{ flake }}</div>
+      </div>
+      <button type="button" class="snow-stop-btn" @click="stop">Stop snow</button>
     </div>
   `
 });

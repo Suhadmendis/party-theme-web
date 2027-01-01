@@ -14,9 +14,9 @@ ErrorDocument 404 /404.html
 
   # Internal files are never served: notes, docs, tests, tooling, git and
   # the per-server settings file with passwords.
-  RewriteRule ^(\.git|\.netlify|docs|development-instructions|supabase|tests)(/|$) - [R=404,L]
+  RewriteRule ^(\.git|\.netlify|database|docs|development-instructions|supabase|tests)(/|$) - [R=404,L]
   RewriteRule (^|/)[^/]+\.md$ - [R=404,L]
-  RewriteRule ^server/(config\.local(\.example)?\.php|lib/) - [R=404,L]
+  RewriteRule ^server/(config\.local(\.example)?\.php|lib/|tools/) - [R=404,L]
 </IfModule>
 
 <IfModule mod_headers.c>

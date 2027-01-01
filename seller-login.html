@@ -27,6 +27,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#seller-login-app">Skip to main content</a>
 
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-light bg-light custom-navbar">
@@ -59,13 +60,13 @@
   </nav>
 
   <!-- Login Card -->
-  <div id="seller-login-app" class="seller-login-page" v-cloak>
+  <div id="seller-login-app" class="seller-login-page" v-cloak role="main" tabindex="-1">
     <div class="seller-login-card">
       <img src="images/logo_result.webp" alt="Chasing Dreams Events" class="seller-login-logo" />
       <h1 class="seller-login-title">Seller Login</h1>
       <p class="seller-login-subtitle">Internal access only &mdash; credentials provided by the business</p>
 
-      <div class="seller-login-error" v-if="error">
+      <div class="seller-login-error" v-if="error" role="alert">
         <i class="fa-solid fa-circle-exclamation"></i>
         {{ error }}
       </div>

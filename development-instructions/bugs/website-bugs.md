@@ -1,23 +1,9 @@
 # Website Bugs
 Created: 2026-12-31
 Last updated: 2027-01-01
-**Active bugs: 7**
+**Active bugs: 4**
 
 ---
-
-## 1. Public buttons lead to a seller-only page
-**Found:** 2026-12-31
-**Where:** `index.html`, `_js/pages/auth-guard.js`, `sitemap.xml`
-**What:** "Inquire Now" and "Quotation" point to `quotation.html`, which redirects visitors home.
-**Effect:** Customers cannot send an enquiry from these buttons.
-**Status:** Open
-
-## 2. Package descriptions invisible
-**Found:** 2026-12-31
-**Where:** `packages.html`, `_css/package.css`
-**What:** Card has `text-white` and a white background.
-**Effect:** Description text cannot be seen (from code, not checked visually).
-**Status:** Open
 
 ## 6. Single product request may be wrong (unconfirmed)
 **Found:** 2026-12-31
@@ -45,11 +31,4 @@ Last updated: 2027-01-01
 **Where:** all footers
 **What:** `href="#"`.
 **Effect:** Links go nowhere.
-**Status:** Open
-
-## 17. Packages page has no way to book or enquire
-**Found:** 2026-12-31
-**Where:** `packages.html`
-**What:** No button or link on any package; `GoTo` is unused.
-**Effect:** Customer reaches a dead end.
 **Status:** Open

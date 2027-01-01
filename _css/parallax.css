@@ -73,3 +73,7 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+
+/* Added 2027-01-01: the button is a link; keep it looking like a button. */
+.parallax-button, .parallax-button:hover, .parallax-button:focus { text-decoration: none; color: #fff; }
+.parallax-button-text { display: block; }

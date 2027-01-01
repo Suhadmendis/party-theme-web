@@ -13,8 +13,8 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Event Decor Packages — Balloon Arches &amp; Full Event Styling | Chasing Dreams Events</title>
-  <meta name="description" content="Choose from our curated event decor packages. Balloon arches, full event styling, and customizable add-ons for birthdays, weddings, baby showers, and corporate events in Westchester County, NY.">
+  <title>Event Decor Packages | Chasing Dreams Events</title>
+  <meta name="description" content="Curated event decor packages with balloon arches, styling and add-ons for birthdays, weddings, baby showers and corporate events in Westchester, NY.">
   <meta name="keywords" content="event decor packages, balloon arch packages Westchester, birthday party packages NY, wedding decor package, baby shower decor package, corporate event decor">
   <meta name="theme-color" content="black">
   <link rel="canonical" href="https://partytheme.lk/packages.html">
@@ -28,7 +28,7 @@
   <meta property="og:site_name" content="Chasing Dreams Events">
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Event Decor Packages — Balloon Arches &amp; Full Event Styling | Chasing Dreams Events">
   <meta name="twitter:description" content="Curated event decor packages with balloon arches, full event styling, and customizable add-ons for Westchester County, NY events.">
   <meta name="twitter:image" content="https://partytheme.lk/images/logo_result.webp">
@@ -54,6 +54,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#package-section">Skip to main content</a>
 
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-light bg-light custom-navbar">
@@ -90,11 +91,10 @@
   </nav>
 
   
-  <div id="package-section">
-    <br><br>
-    <div class="container text-white" v-for="package in PACKAGES">
-      <br><br>
-      <div class="premium-title">{{ package.packageName }}</div>
+  <div id="package-section" role="main" tabindex="-1">
+    <h1 class="packages-heading">Event Decor Packages</h1>
+    <div class="container package-card" v-for="package in PACKAGES" :key="package.packageName">
+      <h2 class="premium-title">{{ package.packageName }}</h2>
 
       <div class="row">
         <div class="col-lg-7 order-lg-1 order-2">
@@ -110,12 +110,14 @@
         </div>
         <div class="offset-lg-1 col-lg-4 order-lg-2 order-1 position-relative">
           <div class="balloon-arch">
-            <img id="package-image" :src="package.imageUrl" :alt="package.packageName ? package.packageName + ' — event decor package' : 'Balloon arch event decor package'" loading="lazy">
+            <img class="package-image" :src="package.imageUrl" :alt="package.packageName ? package.packageName + ' — event decor package' : 'Balloon arch event decor package'" loading="lazy">
           </div>
         </div>
       </div>
       <div class="product-price">LKR {{ package.amount }}.00</div>
-      <br>
+      <a class="package-enquire-btn" :href="enquiryUrl(package)" target="_blank" rel="noopener">
+        Enquire on WhatsApp <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      </a>
     </div>
   </div>
 
@@ -135,7 +137,6 @@
           <li><a href="index.html#about" class="footer-link">About</a></li>
           <li><a href="shop.html" class="footer-link">Shop</a></li>
           <li><a href="packages.html" class="footer-link">Packages</a></li>
-          <li><a href="quotation.html" class="footer-link">Quotation</a></li>
         </ul>
       </div>
       <div class="footer-column">

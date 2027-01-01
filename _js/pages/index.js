@@ -52,7 +52,7 @@ new Vue({
       {
         id: 3,
         question: "How do I book a balloon arch or event decor package?",
-        answer: "Browse our <a href=\"shop.html\">Shop</a> or <a href=\"packages.html\">Packages</a> page, select the items you want, and contact us via WhatsApp or our <a href=\"quotation.html\">Quotation</a> page to confirm your booking.",
+        answer: "Browse our <a href=\"shop.html\">Shop</a> or <a href=\"packages.html\">Packages</a> page, select the items you want, and contact us on WhatsApp to confirm your booking.",
         open: false
       },
       {

@@ -34,3 +34,47 @@
 
 /* Hide Vue markup until Vue has filled it in, so {{ }} never shows. */
 [v-cloak] { display: none !important; }
+
+/* ── Added 2027-01-01: accessibility ─────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 10000;
+  padding: 10px 16px;
+  background: #1a1a2e;
+  color: #fff;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus { top: 8px; color: #fff; outline: 3px solid #F72585; }
+[role="main"]:focus, main:focus { outline: none; }
+
+/* A clear focus ring for keyboard users on every link, button and field. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #1a1a2e !important;
+  outline-offset: 2px;
+}
+.navbar-toggler:focus-visible { outline: 3px solid #1a1a2e !important; }
+
+/* Respect the "reduce motion" setting. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .snowflakes { display: none !important; }
+}
+
+/* Readable contrast (4.5:1) for white text on pink buttons. */
+.hero-btn, .parallax-button, .folder-name-active, .product-view-button { background-color: #C2185B !important; }
+.hero-btn:hover, .parallax-button:hover, .folder-name:hover, .product-view-button:hover { background-color: #9E1249 !important; border-color: #9E1249 !important; }
+.folder-name-active { border-color: #C2185B !important; }

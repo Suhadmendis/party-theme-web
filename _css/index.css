@@ -401,3 +401,6 @@
 button.folder-name { font: inherit; }
 button.folder-name:focus-visible { outline: 3px solid #1a1a2e; outline-offset: 2px; }
 .shop-status { margin: 1rem 0; color: #444; }
+
+/* Home page featured products: only as tall as its content. */
+.promotion-section.promotion-section-auto { min-height: 0; }

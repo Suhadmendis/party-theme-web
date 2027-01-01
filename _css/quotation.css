@@ -117,7 +117,7 @@
 }
 
 .qt-card-heading i {
-  color: #4ECDC4;
+  color: #1B7F79;
   font-size: 14px;
 }
 
@@ -247,7 +247,7 @@
 }
 
 .qt-dropdown-add {
-  color: #4ECDC4;
+  color: #1B7F79;
   font-size: 15px;
   flex-shrink: 0;
 }
@@ -470,7 +470,7 @@
 }
 
 .qt-save-btn {
-  background: #4ECDC4;
+  background: #1B7F79;
   color: #fff;
   border: none;
   border-radius: 10px;
@@ -514,7 +514,7 @@
 .qt-find-spinner {
   position: absolute;
   right: 14px;
-  color: #4ECDC4;
+  color: #1B7F79;
   font-size: 14px;
   pointer-events: none;
 }
@@ -643,7 +643,7 @@
 
 .qt-loading-state i {
   margin-right: 8px;
-  color: #4ECDC4;
+  color: #1B7F79;
 }
 
 /* ── View mode: reference card ── */
@@ -727,7 +727,7 @@
 }
 
 .qt-resend-btn {
-  background: #4ECDC4;
+  background: #1B7F79;
   color: #fff;
   border: none;
   border-radius: 10px;

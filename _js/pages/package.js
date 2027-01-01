@@ -41,7 +41,7 @@ const rentalPackages = [
   }
 ];
 
-new Vue({
+if (typeof Vue !== 'undefined' && typeof document !== 'undefined' && document.getElementById('package-section')) new Vue({
   el: "#package-section",
   data: {
     PACKAGES: rentalPackages,
@@ -49,16 +49,11 @@ new Vue({
   created() {
   },
   methods: {
-    fetchCloudinaryData(FLAG) {},
-    GoTo(navigate, asset_id) {
-      if (navigate == "PRODUCT") {
-        window.location.href = `product.html?asset_id=${asset_id}`;
-      }
-      if (navigate == "SHOP") {
-        window.location.href = `shop.html`;
-      }
+    // WhatsApp enquiry naming the package (same number as Book Now on products).
+    enquiryUrl(pkg) {
+      const text = 'Hello, I would like to ask about the ' + pkg.packageName + '.';
+      return 'https://wa.me/94778182596?text=' + encodeURIComponent(text);
     },
-
   },
 });
 

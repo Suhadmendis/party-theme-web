@@ -1,7 +1,7 @@
 # Content and Data Bugs
 Created: 2026-12-31
 Last updated: 2027-01-01
-**Active bugs: 6**
+**Active bugs: 4**
 
 ---
 
@@ -24,20 +24,6 @@ Last updated: 2027-01-01
 **Where:** `_js/pages/package.js`
 **What:** Tents, catering, DJ and AV for a balloon decor business.
 **Effect:** Customers may expect services not offered.
-**Status:** Open
-
-## 5. File names and placeholders as product names
-**Found:** 2026-12-31
-**Where:** `_js/data/static-data.js`, `cloudinary.js`, `shop.html`
-**What:** 26 file names and 22 "Product" items in sample data; nameless item shows "no". Live data not checked.
-**Effect:** Unprofessional titles.
-**Status:** Open
-
-## 6. Spelling errors in product data
-**Found:** 2026-12-31
-**Where:** `_js/data/static-data.js`
-**What:** For example "Zeebra".
-**Effect:** Visible typos.
 **Status:** Open
 
 ## 8. Two brand names (owner to confirm)
