@@ -1,20 +1,13 @@
 # Suhad Steps Development
 Created: 2027-01-01
 Last updated: 2027-01-02
-**Active items: 11**
+**Active items: 10**
 
 > Steps Claude cannot do alone. Grouped by what is needed. Owner decisions of 2027-01-01 are in `../reports/2027-01-01-bug-fix-report.md`.
 
 ---
 
 ## Needs Suhad (server and accounts)
-
-## 1. Create server/config.local.php on the live server before the next deploy
-**Added:** 2027-01-01
-**Urgent (checked 2027-01-01 after deploy):** the file is missing, so the live catalogue and product sitemap return 503 and the shop shows sample data. cPanel has no database; Suhad chose to leave that for now, so only the Cloudinary values are needed.
-**What:** Database, Cloudinary and Resend settings are no longer in `server/config.php`. Copy `server/config.local.example.php` to `server/config.local.php` on the server and fill in the real values. Without it the live site cannot reach the database or Cloudinary.
-**Who:** Suhad (server access)
-**Status:** Pending
 
 ## 2. Change the database password (security bug 1)
 **Added:** 2027-01-01
