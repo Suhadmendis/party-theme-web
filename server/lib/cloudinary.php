@@ -10,9 +10,16 @@ function cloudinary_escape_term(string $text): string
     return preg_replace('/([\\\\!(){}\[\]*^~?:=&<>"\'\s\/+\-|])/u', '\\\\$1', $text);
 }
 
+// Drops a plural "s" from each word. The search matches word beginnings, so
+// "backdrop" then finds both "backdrop" and "backdrops".
+function singular_words(string $text): string
+{
+    return preg_replace('/(?<=\pL{2}[^sS\s])[sS](?=\s|$)/u', '', trim($text));
+}
+
 function cloudinary_search_expression(string $query): string
 {
-    $term = cloudinary_escape_term($query);
+    $term = cloudinary_escape_term(singular_words($query));
     return "resource_type:image AND (metadata.name:{$term}* OR metadata.description:{$term}*)";
 }
 

@@ -15,17 +15,27 @@ if (typeof Vue !== 'undefined' && typeof document !== 'undefined' && document.ge
     searchResults: [],
     isSearching: false,
     searchFailed: false,
+    missingItem: false,
     loadingProducts: false,
     pageVisibilityLock: true,
   },
   async created() {
     this._pending = {}; // folder name -> request in progress
-    const q = new URLSearchParams(window.location.search).get('q');
+    const params = new URLSearchParams(window.location.search);
+    this.missingItem = params.get('missing') === '1';
+    const q = params.get('q');
     if (q) this.SEARCH_QUERY = q;
     await this.loadFolders();
     if (this.SEARCH_QUERY.trim()) await this.performSearch();
   },
   computed: {
+    // Categories known to be empty are not offered.
+    visibleFolders() {
+      return this.folderNames.filter(f => {
+        const loaded = this.productsByFolder[f.name];
+        return !loaded || loaded.length > 0;
+      });
+    },
     statusMessage() {
       if (this.loadingProducts) return 'Loading products…';
       if (this.isSearching && this.searchFailed) return 'Search is not available right now. Please try again shortly.';
@@ -41,6 +51,11 @@ if (typeof Vue !== 'undefined' && typeof document !== 'undefined' && document.ge
         await this.selectFolder(this.folderNames[0].name);
       }
       this.pageVisibilityLock = false;
+      this.loadRemainingFolders();
+    },
+    // Loads the other categories quietly, so every tab shows its count.
+    async loadRemainingFolders() {
+      for (const f of this.folderNames) await this.loadFolderProducts(f.name);
     },
     // One request per folder at a time; later calls share it.
     loadFolderProducts(name) {
