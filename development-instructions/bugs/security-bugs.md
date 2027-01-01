@@ -1,7 +1,7 @@
 # Security Bugs
 Created: 2026-12-31
 Last updated: 2027-01-01
-**Active bugs: 4**
+**Active bugs: 3**
 
 ---
 
@@ -17,13 +17,6 @@ Last updated: 2027-01-01
 **Where:** `server/config.php`, `docs/backend-docs.md`, git history
 **What:** Removed from the current files on 2027-01-01, but still in older commits. Regenerate the secret in Cloudinary and put it only in `config.local.php` on the server.
 **Effect:** Anyone can get full Admin API access, including deleting assets.
-**Status:** Open
-
-## 11. CDN scripts load without integrity checks
-**Found:** 2026-12-31
-**Where:** all `*.html`, including login and quotation
-**What:** No `integrity` on jQuery, Popper, Bootstrap or Font Awesome.
-**Effect:** A tampered CDN file could read the password and session token.
 **Status:** Open
 
 ## 13. No security headers or content security policy

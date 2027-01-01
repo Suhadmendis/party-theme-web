@@ -17,7 +17,7 @@ global.document = global.document || {
     };
   },
 };
-const Vue = require(path.join(root, '_js/vendor/vue.js'));
+const Vue = require(path.join(root, 'tests/vendor/vue.js'));
 Vue.config.productionTip = false;
 Vue.config.devtools = false;
 

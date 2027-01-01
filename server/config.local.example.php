@@ -10,10 +10,10 @@ return [
     'DB_PASS' => '',
 
     'RESEND_API_KEY' => '',
-    'FROM_EMAIL' => 'quotes@chasingdreamsevents.com',
-    'FROM_NAME' => 'Chasing Dreams Events',
+    'FROM_EMAIL' => 'quotes@partytheme.lk',
+    'FROM_NAME' => 'Party Theme',
     'REPLY_TO_EMAIL' => '',
-    'CURRENCY_CODE' => 'USD',
+    'CURRENCY_CODE' => 'LKR',
 
     'CLOUDINARY_CLOUD_NAME' => '',
     'CLOUDINARY_API_KEY' => '',

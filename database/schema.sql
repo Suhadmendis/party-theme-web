@@ -98,4 +98,4 @@ CREATE TABLE IF NOT EXISTS quotation_emails (
 
 -- One company row is required (quotation numbers are counted on it).
 INSERT IGNORE INTO company (id, company_name, state, country, latest_quotation_number)
-VALUES (1, 'Chasing Dreams Events', 'NY', 'US', 0);
+VALUES (1, 'Party Theme', NULL, 'LK', 0);

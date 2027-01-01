@@ -153,8 +153,8 @@ function build_quotation_email_html(array $q, array $items, string $currency, st
       <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
 
         <tr><td style="background:#1a1a2e;padding:32px 40px;text-align:center;">
-          <div style="font-size:22px;font-weight:700;color:#fff;">Chasing Dreams Events</div>
-          <div style="font-size:13px;color:#4ECDC4;margin-top:4px;">Westchester County, NY</div>
+          <div style="font-size:22px;font-weight:700;color:#fff;">Party Theme</div>
+          <div style="font-size:13px;color:#4ECDC4;margin-top:4px;">Havelock Town, Colombo</div>
         </td></tr>
 
         <tr><td style="padding:32px 40px 0;">
@@ -208,7 +208,7 @@ function build_quotation_email_html(array $q, array $items, string $currency, st
         </td></tr>
 
         <tr><td style="padding:32px 40px;text-align:center;border-top:1px solid #f1f3f5;">
-          <div style="font-size:13px;color:#6c757d;">Thank you for considering Chasing Dreams Events.</div>
+          <div style="font-size:13px;color:#6c757d;">Thank you for considering Party Theme.</div>
           <div style="font-size:13px;color:#6c757d;margin-top:4px;">{$replyLine}</div>
         </td></tr>
 

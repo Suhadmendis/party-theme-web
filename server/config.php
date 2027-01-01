@@ -29,12 +29,12 @@ define('DB_PASS', (string)config_value('DB_PASS', ''));
 
 // Resend (email delivery). Quotation emails fail with a clear error until set.
 define('RESEND_API_KEY', (string)config_value('RESEND_API_KEY', ''));
-define('FROM_EMAIL', (string)config_value('FROM_EMAIL', 'quotes@chasingdreamsevents.com'));
-define('FROM_NAME', (string)config_value('FROM_NAME', 'Chasing Dreams Events'));
+define('FROM_EMAIL', (string)config_value('FROM_EMAIL', 'quotes@partytheme.lk'));
+define('FROM_NAME', (string)config_value('FROM_NAME', 'Party Theme'));
 // Where customer replies to a quotation email go. Empty = same as FROM_EMAIL.
 define('REPLY_TO_EMAIL', (string)config_value('REPLY_TO_EMAIL', ''));
 // Currency shown on quotations and emails.
-define('CURRENCY_CODE', (string)config_value('CURRENCY_CODE', 'USD'));
+define('CURRENCY_CODE', (string)config_value('CURRENCY_CODE', 'LKR'));
 
 // Cloudinary (product images and metadata).
 define('CLOUDINARY_CLOUD_NAME', (string)config_value('CLOUDINARY_CLOUD_NAME', ''));
@@ -153,6 +153,5 @@ function http_request(string $url, array $options = []): array
     $body = curl_exec($ch);
     $status = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
     $error = $body === false ? curl_error($ch) : '';
-    curl_close($ch);
     return [$body === false ? '' : (string)$body, $status, $error];
 }

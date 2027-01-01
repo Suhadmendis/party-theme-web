@@ -41,3 +41,27 @@ Create `server/config.local.php` on the server (step 1 in `suhad-steps-developme
 - `node --test tests/js/*.test.js`: 34 frontend tests pass, including a Vue template compile check of every page.
 - Endpoints were run with PHP's built-in server without a database, to check error replies and type checks. Nothing ran against the live database, Cloudinary or Resend, and layout was not checked in a browser from this session. MySQL syntax in `database/schema.sql` was not run.
 - Colour changes for contrast: teal backgrounds and text, the WhatsApp green and white-on-pink buttons are darker. Suhad can revert them in `_css/test.css` and the page CSS files.
+
+## Follow-up: pending steps done on the Mac
+
+- Integrity hashes added to Bootstrap, Font Awesome and flatpickr (security bug 11). Each file matched on two CDNs before hashing. Google Tag Manager and Google Fonts have none: they send different files per request or browser.
+- Pages now load `vue.min.js` 2.7.16; the tests use the full build in `tests/vendor/` (performance bug 5).
+- Removed `curl_close()`: on PHP 8.5 its deprecation warning was printed before the JSON and broke the local catalogue.
+- Website bug 6 checked locally against the Cloudinary account: product names and descriptions come back.
+- Checked in Chrome with the security policy enforced locally: home, shop, product, packages and login, no violations. Seller pages and phone width were not checked.
+
+## Owner decisions (2027-01-01) and what was done
+
+1. Currency is LKR. Defaults changed; product and package prices have thousands separators.
+2. The business is in Havelock Town, Colombo, not New York. Text, SEO tags, structured data, company fallback and quotation email changed. "Colombo and surrounding areas" as the coverage was Claude's wording.
+3. WhatsApp number is 076 3755 585.
+4. Brand name is Party Theme everywhere.
+5. Packages are kept as they are (tents, catering, DJ and AV are offered).
+6. Reviews: real ones to be sent; the section is unchanged until then. Invented reviews were not written.
+7. The "biodegradable" and eco-friendly wording and its FAQ entry are removed.
+8. Privacy Policy and Terms links are left as they are, by owner decision.
+9. Analytics removed from seller pages.
+10. Netlify is not used; the local `.netlify/` link was removed. The Netlify site was not touched.
+11. No prerender build step for now.
+12. Only the area is shown, no street address.
+13. `images/image-decor.jpg` removed and replaced by `images/package_image.webp`. It remains in git history.

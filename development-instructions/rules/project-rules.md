@@ -6,7 +6,7 @@ Last updated: 2026-12-31
 
 ## Scope
 
-- This repository is the party decor rental website for Chasing Dreams Events.
+- This repository is the party decor rental website for Party Theme.
 
 ## Structure
 

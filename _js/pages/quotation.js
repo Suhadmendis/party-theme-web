@@ -2,7 +2,7 @@
 // view, send by email and clone.
 
 const QT_SEARCH_DEBOUNCE_MS = 300;
-const QT_DEFAULT_CURRENCY = 'USD';
+const QT_DEFAULT_CURRENCY = 'LKR';
 
 function qtRoundMoney(value) {
   const n = parseFloat(value);

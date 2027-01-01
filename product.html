@@ -13,24 +13,24 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Party Decor Rental | Chasing Dreams Events</title>
-  <meta name="description" content="View and book party decor rentals from Chasing Dreams Events: balloon arches, backdrops and props for events in Westchester County, NY.">
-  <meta name="keywords" content="party decor rental, balloon arch rental, backdrop rental, event decor Westchester County, party props NY">
+  <title>Party Decor Rental | Party Theme</title>
+  <meta name="description" content="View and book party decor rentals from Party Theme: balloon arches, backdrops and props for events in Colombo.">
+  <meta name="keywords" content="party decor rental, balloon arch rental, backdrop rental, event decor Colombo, party props Sri Lanka">
   <meta name="theme-color" content="black">
   <link rel="canonical" href="https://partytheme.lk/product.html">
 
   <!-- Open Graph (updated dynamically by Vue) -->
   <meta property="og:type" content="product">
   <meta property="og:url" content="https://partytheme.lk/product.html">
-  <meta property="og:title" content="Party Decor Rental | Chasing Dreams Events">
-  <meta property="og:description" content="View and book party decor rentals from Chasing Dreams Events. Available for events in Westchester County, NY.">
+  <meta property="og:title" content="Party Decor Rental | Party Theme">
+  <meta property="og:description" content="View and book party decor rentals from Party Theme. Available for events in Colombo.">
   <meta property="og:image" content="https://partytheme.lk/images/logo_result.webp">
-  <meta property="og:site_name" content="Chasing Dreams Events">
+  <meta property="og:site_name" content="Party Theme">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Party Decor Rental | Chasing Dreams Events">
-  <meta name="twitter:description" content="View and book party decor rentals from Chasing Dreams Events. Available for events in Westchester County, NY.">
+  <meta name="twitter:title" content="Party Decor Rental | Party Theme">
+  <meta name="twitter:description" content="View and book party decor rentals from Party Theme. Available for events in Colombo.">
   <meta name="twitter:image" content="https://partytheme.lk/images/logo_result.webp">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,15 +39,15 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/webp" href="images/logo_result.webp">
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css" integrity="sha384-RkASv+6KfBMW9eknReJIJ6b3UnjKOKC5bOUaNgIY778NFbQ8MtWq9Lr/khUgqtTt" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js" integrity="sha384-5JqMv4L/Xa0hfvtF06qboNdhvuYXUku9ZrhZh3bSk8VXF0A/RuSLHpLsSV9Zqhl6" crossorigin="anonymous"></script>
 
   <script defer src="_js/vendor/slim.min.js"></script>
   <link rel="stylesheet" href="_css/bootstrap.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous">
 
   <script defer src="_js/vendor/axios.min.js"></script>
-  <script defer src="_js/vendor/vue.js"></script>
+  <script defer src="_js/vendor/vue.min.js"></script>
   <script defer src="_js/data/static-data.js"></script>
 
   <link rel="stylesheet" href="_css/test.css" />
@@ -133,7 +133,7 @@
 
                   <br>
 
-                  <div class="price" v-if="PRODUCT.data.amount">LKR {{ PRODUCT.data.amount }}.00</div>
+                  <div class="price" v-if="PRODUCT.data.amount">LKR {{ isNaN(PRODUCT.data.amount) ? PRODUCT.data.amount : Number(PRODUCT.data.amount).toLocaleString('en-US') }}.00</div>
 
                   <p class="date-text">Communicate with the team</p>
 
@@ -190,7 +190,7 @@
   <footer id="footer-app" class="footer" v-cloak>
     <div class="footer-columns">
       <div class="footer-column footer-logo">
-        <img src="images/logo_result.webp" alt="Chasing Dreams Events logo" />
+        <img src="images/logo_result.webp" alt="Party Theme logo" />
         <p>{{ company.description }}</p>
       </div>
       <div class="footer-column footer-center">
@@ -234,7 +234,7 @@
   <script defer src="_js/pages/auth-guard.js"></script>
 
   <!-- Bootstrap 4 script with its matching Popper 1 built in (uses the jQuery loaded above). -->
-  <script defer src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+  <script defer src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js" integrity="sha384-LtrjvnR4Twt/qOuYxE721u19sVFLVSA4hf/rRt6PrZTmiPltdZcI7q7PXQBYTKyf" crossorigin="anonymous"></script>
 
 </body>
 </html>

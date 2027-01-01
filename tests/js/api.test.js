@@ -48,11 +48,11 @@ test('a reply that is not JSON is treated as a failure', async () => {
   const s = withFetch(() => reply(200, undefined));
   await assert.rejects(() => s.apiRequest('/company.php'));
   const company = await s.fetchCompanyInfo();
-  assert.strictEqual(company.company_name, 'Chasing Dreams Events', 'fallback used');
+  assert.strictEqual(company.company_name, 'Party Theme', 'fallback used');
 });
 
-test('company fallback has no street address or phone from another country', () => {
+test('company fallback is the Sri Lankan business with no street address', () => {
   const s = withFetch(() => reply(200, {}));
   assert.strictEqual(s.__get('COMPANY_FALLBACK').address_line1, null);
-  assert.strictEqual(s.__get('COMPANY_FALLBACK').phone, null);
+  assert.strictEqual(s.__get('COMPANY_FALLBACK').phone, '076 3755 585');
 });

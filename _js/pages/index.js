@@ -8,7 +8,7 @@ new Vue({
       {
         id: 1,
         rating: 5,
-        testimonial: "Chasing Dreams made our daughter's birthday unforgettable! The balloon arch was stunning and exactly what we envisioned. Setup was seamless and the team was so professional.",
+        testimonial: "Party Theme made our daughter's birthday unforgettable! The balloon arch was stunning and exactly what we envisioned. Setup was seamless and the team was so professional.",
         name: "Client One"
       },
       {
@@ -40,7 +40,7 @@ new Vue({
       {
         id: 1,
         question: "What areas do you serve for balloon decor and party rentals?",
-        answer: "We are based in Ardsley, NY and serve Westchester County and surrounding areas. Contact us to confirm availability for your specific location.",
+        answer: "We are based in Havelock Town, Colombo and serve Colombo and surrounding areas. Contact us to confirm availability for your specific location.",
         open: true
       },
       {
@@ -53,12 +53,6 @@ new Vue({
         id: 3,
         question: "How do I book a balloon arch or event decor package?",
         answer: "Browse our <a href=\"shop.html\">Shop</a> or <a href=\"packages.html\">Packages</a> page, select the items you want, and contact us on WhatsApp to confirm your booking.",
-        open: false
-      },
-      {
-        id: 4,
-        question: "Are your balloons eco-friendly?",
-        answer: "Yes! We use 100% biodegradable, natural latex balloons to construct all our balloon garlands and arches.",
         open: false
       }
     ]
