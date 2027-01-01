@@ -1,120 +1,15 @@
 # Quotation and Login Bugs
 Created: 2026-12-31
 Last updated: 2027-01-01
-**Active bugs: 17**
+**Active bugs: 2**
 
 ---
-
-## 1. Catalogue items get unit price 0
-**Found:** 2026-12-31
-**Where:** `_js/pages/quotation.js` `pickItem`
-**What:** Reads `item.amount`; the product object holds `item.metadata.amount`.
-**Effect:** Price is never filled in; a quotation can be saved or sent at 0.00.
-**Status:** Open
-
-## 3. Quantity 0 saved as 1
-**Found:** 2026-12-31
-**Where:** `_js/pages/quotation.js`
-**What:** Subtotal is calculated with 0, but the saved quantity becomes 1.
-**Effect:** Quotation shows quantity 1 with subtotal 0.
-**Status:** Open
 
 ## 5. Quotation email not configured
 **Found:** 2026-12-31
 **Where:** `server/config.php`, `server/send_quotation.php`
 **What:** Resend API key is empty.
 **Effect:** Every send fails, unless the deployed copy differs.
-**Status:** Open
-
-## 7. Search has no debounce or stale-response guard
-**Found:** 2026-12-31
-**Where:** `_js/pages/quotation.js`
-**What:** One request per keystroke; older replies can overwrite newer ones.
-**Effect:** Wrong or reopened result list.
-**Status:** Open
-
-## 8. Errors hidden or confusing
-**Found:** 2026-12-31
-**Where:** `_js/pages/quotation.js`, `_js/pages/seller-login.js`
-**What:** A failed quotation load is silent; "account is inactive" is replaced by a generic message.
-**Effect:** Seller cannot tell what went wrong.
-**Status:** Open
-
-## 10. "Sent successfully" can show on the wrong quotation
-**Found:** 2026-12-31
-**Where:** `_js/pages/quotation.js` `sendQuotation`
-**What:** Writes to whichever quotation is viewed after the send returns. Reproduced with a fake backend.
-**Effect:** Seller may think another quotation was sent and skip it.
-**Status:** Open
-
-## 11. A sent email can look failed
-**Found:** 2026-12-31
-**Where:** `server/send_quotation.php`, `_js/pages/quotation.js`
-**What:** A database or history reload error after sending shows an error.
-**Effect:** Seller may send the same email twice.
-**Status:** Open
-
-## 12. Cannot send straight after saving
-**Found:** 2026-12-31
-**Where:** `quotation.html` success banner
-**What:** Only the reference is shown, no View or Send.
-**Effect:** Seller must search for it again.
-**Status:** Open
-
-## 13. Cannot add a missing customer email
-**Found:** 2026-12-31
-**Where:** `quotation.html` view mode
-**What:** Warning says to add one, but the view is read-only.
-**Effect:** Only route is Clone, which makes a second reference.
-**Status:** Open
-
-## 14. Clone overwrites the unsaved draft
-**Found:** 2026-12-31
-**Where:** `_js/pages/quotation.js` `cloneQuotation`
-**What:** No confirmation. Reproduced.
-**Effect:** Work in progress is lost.
-**Status:** Open
-
-## 15. Edits made during saving are discarded
-**Found:** 2026-12-31
-**Where:** `_js/pages/quotation.js` `saveQuotation`
-**What:** Form stays editable, then is cleared after the reply.
-**Effect:** Items typed during a slow save are lost.
-**Status:** Open
-
-## 16. Retry can create a duplicate quotation
-**Found:** 2026-12-31
-**Where:** `server/quotations.php` `create`
-**What:** No idempotency key.
-**Effect:** Two quotations for one job after a lost reply.
-**Status:** Open
-
-## 18. Product list feedback and closing
-**Found:** 2026-12-31
-**Where:** `quotation.html`, `_js/pages/quotation.js`
-**What:** No "no results" or spinner; outside click does not close; picking an added item does nothing.
-**Effect:** Search looks broken.
-**Status:** Open
-
-## 19. Blank manual items can be saved
-**Found:** 2026-12-31
-**Where:** `_js/pages/quotation.js` `addManualItem`
-**What:** Empty name becomes "Unnamed Item" at price 0.
-**Effect:** Blank lines can be emailed.
-**Status:** Open
-
-## 21. Amounts not rounded to cents
-**Found:** 2026-12-31
-**Where:** `_js/pages/quotation.js`, `server/quotations.php`
-**What:** Raw floating point values are sent.
-**Effect:** Lines may not add up to the total.
-**Status:** Open
-
-## 22. No currency on quotations or emails
-**Found:** 2026-12-31
-**Where:** `quotation.html`, `server/send_quotation.php`
-**What:** Amounts are bare numbers.
-**Effect:** Customer cannot tell the currency.
 **Status:** Open
 
 ## 25. Quotation dates may be off (unconfirmed)

@@ -900,3 +900,77 @@
     max-width: 100%;
   }
 }
+
+/* ── Added 2027-01-01: bug fixes ───────────────────────────────────────── */
+.qt-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.qt-fieldset:disabled { opacity: 0.7; }
+
+/* Result rows are buttons so they work with the keyboard. */
+button.qt-find-result,
+button.qt-dropdown-item {
+  width: 100%;
+  background: #fff;
+  border: 0;
+  border-bottom: 1px solid #f1f3f5;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+button.qt-find-result:focus-visible,
+button.qt-dropdown-item:focus-visible {
+  outline: 3px solid #1a1a2e;
+  outline-offset: -3px;
+}
+.qt-dropdown-item-added { opacity: 0.6; }
+.qt-dropdown-added { font-size: 12px; font-weight: 600; color: #495057; }
+.qt-dropdown-status,
+.qt-find-empty { margin: 0; padding: 12px 16px; font-size: 14px; color: #495057; }
+.qt-pick-message { margin: 8px 0 0; font-size: 14px; color: #495057; }
+
+.qt-saved-view-btn,
+.qt-add-email-btn {
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #1a1a2e;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.qt-add-email { margin-top: 12px; }
+.qt-add-email-row { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+.qt-add-email-row .qt-input { flex: 1 1 200px; }
+.qt-add-email-btn { margin-top: 0; }
+.qt-field-error { margin: 6px 0 0; font-size: 13px; color: #b02a37; }
+
+/* Long email addresses wrap instead of overflowing on phones. */
+.qt-break { overflow-wrap: anywhere; word-break: break-word; }
+.qt-find-result-left { flex: 1 1 auto; }
+
+/* Phones: each quotation line becomes a small card so nothing is off screen. */
+@media (max-width: 640px) {
+  .qt-table-wrap .qt-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .qt-table-wrap .qt-table,
+  .qt-table-wrap .qt-table tbody { display: block; }
+  .qt-table-wrap .qt-table tr.qt-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 6px 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f3f5;
+  }
+  .qt-table-wrap .qt-table td { display: block; padding: 0; border: 0; }
+  .qt-table-wrap .qt-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #6c757d;
+    text-transform: uppercase;
+  }
+  .qt-table-wrap .qt-table td.qt-cell-name { grid-column: 1 / -1; }
+  .qt-table-wrap .qt-table .qt-num-input { width: 100%; }
+  .qt-find-result { flex-direction: column; align-items: flex-start; }
+}

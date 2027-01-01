@@ -12,3 +12,9 @@ test('login redirect only allows pages of this site', () => {
   assert.strictEqual(s.safeRedirectTarget('/\\evil.example'), 'index.html');
   assert.strictEqual(s.safeRedirectTarget(null), 'index.html');
 });
+
+test('login page shows the real reason for inactive or locked accounts', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '../../_js/pages/seller-login.js'), 'utf8');
+  assert.match(src, /e\.status === 403/);
+  assert.match(src, /e\.status === 429/);
+});

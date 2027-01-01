@@ -116,7 +116,9 @@
         </h2>
         <div class="qt-find-wrap">
           <div class="qt-find-input-row">
+            <label for="qt-find-input" class="sr-only">Find a quotation</label>
             <input
+              id="qt-find-input"
               class="qt-input qt-find-input"
               type="search"
               v-model="qtSearchQuery"
@@ -126,26 +128,30 @@
               placeholder="Search by reference, customer name, email or date…"
               autocomplete="off"
             />
-            <i class="fa-solid fa-circle-notch fa-spin qt-find-spinner" v-if="qtSearching"></i>
+            <i class="fa-solid fa-circle-notch fa-spin qt-find-spinner" v-if="qtSearching" aria-hidden="true"></i>
           </div>
-          <div class="qt-find-results" v-if="showQtResults && qtSearchResults.length">
-            <div
+          <div class="qt-find-results" v-if="showQtResults && (qtSearchResults.length || qtSearchDone)" role="listbox" aria-label="Matching quotations">
+            <p class="qt-find-empty" v-if="qtSearchError" role="alert">{{ qtSearchError }}</p>
+            <p class="qt-find-empty" v-else-if="qtSearchDone && !qtSearchResults.length">No quotations match "{{ qtSearchQuery.trim() }}".</p>
+            <button
+              type="button"
               class="qt-find-result"
               v-for="result in qtSearchResults"
               :key="result.id"
               @mousedown.prevent="selectQuotation(result)"
+              @keydown.enter.prevent="selectQuotation(result)"
             >
               <div class="qt-find-result-left">
                 <span class="qt-find-ref">{{ result.reference }}</span>
                 <span class="qt-find-customer" v-if="result.customer_name">{{ result.customer_name }}</span>
-                <span class="qt-find-email" v-if="result.customer_email">{{ result.customer_email }}</span>
+                <span class="qt-find-email qt-break" v-if="result.customer_email">{{ result.customer_email }}</span>
               </div>
               <div class="qt-find-result-right">
-                <span class="qt-find-total">{{ formatAmount(result.grand_total) }}</span>
+                <span class="qt-find-total">{{ formatMoney(result.grand_total) }}</span>
                 <span class="qt-find-date">{{ formatDate(result.created_at) }}</span>
-                <span class="qt-view-result-btn"><i class="fa-solid fa-eye"></i> View Quotation</span>
+                <span class="qt-view-result-btn"><i class="fa-solid fa-eye" aria-hidden="true"></i> View Quotation</span>
               </div>
-            </div>
+            </button>
           </div>
         </div>
       </div>
@@ -158,25 +164,29 @@
           <i class="fa-solid fa-copy"></i>
           Cloned from <span class="qt-clone-source-ref">{{ clonedFromReference }}</span>
           — modify as needed, then save to create a new quotation.
-          <button class="qt-clone-banner-dismiss" @click="isClone = false; clonedFromReference = null" title="Dismiss">
+          <button class="qt-clone-banner-dismiss" @click="isClone = false; clonedFromReference = null" title="Dismiss" aria-label="Dismiss">
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
 
         <!-- Save Success Banner -->
-        <div class="qt-saved-banner" v-if="saveSuccess">
+        <div class="qt-saved-banner" v-if="saveSuccess" role="status">
           <div class="qt-saved-banner-inner">
             <i class="fa-solid fa-circle-check qt-saved-icon"></i>
             <div class="qt-saved-body">
               <div class="qt-saved-ref">{{ savedReference }}</div>
               <p class="qt-saved-msg">Quotation saved successfully. Start below to create a new one.</p>
+              <button type="button" class="qt-saved-view-btn" v-if="savedId" @click="viewSaved">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> View and send
+              </button>
             </div>
           </div>
-          <button class="qt-dismiss-btn" @click="dismissSuccess" title="Dismiss">
+          <button class="qt-dismiss-btn" @click="dismissSuccess" title="Dismiss" aria-label="Dismiss">
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
 
+        <fieldset class="qt-fieldset" :disabled="saving">
         <!-- Customer Information -->
         <section class="qt-card">
           <h2 class="qt-card-heading">
@@ -184,12 +194,12 @@
           </h2>
           <div class="qt-customer-grid">
             <div class="qt-field-group">
-              <label class="qt-label">Customer Name <span class="qt-optional">(optional)</span></label>
-              <input type="text" class="qt-input" v-model="customerName" placeholder="Full name" autocomplete="off" />
+              <label class="qt-label" for="qt-customer-name">Customer Name <span class="qt-optional">(optional)</span></label>
+              <input id="qt-customer-name" type="text" class="qt-input" v-model="customerName" placeholder="Full name" autocomplete="off" maxlength="255" />
             </div>
             <div class="qt-field-group">
-              <label class="qt-label">Customer Email <span class="qt-optional">(optional)</span></label>
-              <input type="email" class="qt-input" v-model="customerEmail" placeholder="email@example.com" autocomplete="off" />
+              <label class="qt-label" for="qt-customer-email">Customer Email <span class="qt-optional">(optional)</span></label>
+              <input id="qt-customer-email" type="email" class="qt-input" v-model="customerEmail" placeholder="email@example.com" autocomplete="off" maxlength="254" />
             </div>
           </div>
         </section>
@@ -200,23 +210,29 @@
             <i class="fa-solid fa-magnifying-glass"></i> Add Items
           </h2>
           <div class="qt-search-wrap">
+            <label for="qt-product-search" class="sr-only">Search products</label>
             <input
-              id="search-bar-product"
+              id="qt-product-search"
               class="qt-input"
               type="search"
               v-model="SEARCH_QUERY"
               @input="onSearchInput()"
+              @focus="showProductResults = filteredResults.length > 0 || productSearchDone"
+              @keydown.esc="showProductResults = false"
               placeholder="Search products by name or description…"
-              aria-label="Search products"
               autocomplete="off"
             />
-            <div class="qt-dropdown" v-if="filteredResults.length">
-              <div
+            <div class="qt-dropdown" v-if="showProductResults && (productSearching || productSearchDone)" aria-live="polite">
+              <p class="qt-dropdown-status" v-if="productSearching"><i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> Searching…</p>
+              <p class="qt-dropdown-status" v-else-if="productSearchError" role="alert">{{ productSearchError }}</p>
+              <p class="qt-dropdown-status" v-else-if="!filteredResults.length">No products match "{{ SEARCH_QUERY.trim() }}". You can add it manually below.</p>
+              <button
+                type="button"
                 class="qt-dropdown-item"
                 v-for="item in filteredResults"
                 :key="item.asset_id"
+                :class="{ 'qt-dropdown-item-added': isDuplicated(item.asset_id) }"
                 @click="pickItem(item)"
-                role="button"
               >
                 <div class="qt-dropdown-thumb">
                   <img v-if="item.secure_url" :src="item.secure_url" :alt="item.name || 'Product'" loading="lazy" />
@@ -227,10 +243,12 @@
                   <p class="qt-dropdown-desc">{{ getTruncatedDescription(item.description) }}</p>
                   <p class="qt-dropdown-folder">{{ item.asset_folder }}</p>
                 </div>
-                <i class="fa-solid fa-plus qt-dropdown-add"></i>
-              </div>
+                <span class="qt-dropdown-added" v-if="isDuplicated(item.asset_id)">Added</span>
+                <i class="fa-solid fa-plus qt-dropdown-add" v-else aria-hidden="true"></i>
+              </button>
             </div>
           </div>
+          <p class="qt-pick-message" v-if="pickMessage" role="status">{{ pickMessage }}</p>
           <div class="qt-manual-add-row">
             <button type="button" class="qt-add-manual-btn" @click="addManualItem">
               <i class="fa-solid fa-plus"></i> Add item manually
@@ -250,25 +268,25 @@
                 <tr>
                   <th class="qt-col-name">Item Name</th>
                   <th class="qt-col-qty">Qty</th>
-                  <th class="qt-col-price">Unit Price</th>
-                  <th class="qt-col-sub">Subtotal</th>
-                  <th class="qt-col-action"></th>
+                  <th class="qt-col-price">Unit Price ({{ currency }})</th>
+                  <th class="qt-col-sub">Subtotal ({{ currency }})</th>
+                  <th class="qt-col-action"><span class="sr-only">Remove</span></th>
                 </tr>
               </thead>
               <tbody>
                 <tr v-for="(item, index) in QUOTATION_ITEMS" :key="index" class="qt-row">
-                  <td>
-                    <input type="text" class="qt-input qt-name-input" v-model="item.item_name" placeholder="Enter item name" title="Rename this item for the quotation — does not affect the original product" />
+                  <td class="qt-cell-name" data-label="Item">
+                    <input type="text" class="qt-input qt-name-input" v-model="item.item_name" placeholder="Enter item name" maxlength="255" :aria-label="'Item ' + (index + 1) + ' name'" title="Rename this item for the quotation — does not affect the original product" />
                   </td>
-                  <td>
-                    <input type="number" class="qt-input qt-num-input" v-model.number="item.quantity" @input="updateSubtotal(item)" min="1" step="1" />
+                  <td data-label="Qty">
+                    <input type="number" class="qt-input qt-num-input" v-model.number="item.quantity" @input="updateSubtotal(item)" min="1" step="1" :aria-label="'Item ' + (index + 1) + ' quantity'" />
                   </td>
-                  <td>
-                    <input type="number" class="qt-input qt-num-input" v-model.number="item.unit_price" @input="updateSubtotal(item)" min="0" step="0.01" />
+                  <td data-label="Unit price">
+                    <input type="number" class="qt-input qt-num-input" v-model.number="item.unit_price" @input="updateSubtotal(item)" min="0" step="0.01" :aria-label="'Item ' + (index + 1) + ' unit price'" />
                   </td>
-                  <td class="qt-subtotal-cell">{{ formatAmount(item.subtotal) }}</td>
+                  <td class="qt-subtotal-cell" data-label="Subtotal">{{ formatAmount(item.subtotal) }}</td>
                   <td class="qt-action-cell">
-                    <button class="qt-remove-btn" @click="removeItem(index)" title="Remove item">
+                    <button type="button" class="qt-remove-btn" @click="removeItem(index)" title="Remove item" :aria-label="'Remove item ' + (index + 1)">
                       <i class="fa-solid fa-xmark"></i>
                     </button>
                   </td>
@@ -293,15 +311,15 @@
             </div>
             <div class="qt-totals-row">
               <span class="qt-totals-label">Subtotal</span>
-              <span class="qt-totals-value">{{ formatAmount(subtotal) }}</span>
+              <span class="qt-totals-value">{{ formatMoney(subtotal) }}</span>
             </div>
             <div class="qt-totals-row qt-totals-grand">
               <span class="qt-totals-label">Grand Total</span>
-              <span class="qt-totals-value">{{ formatAmount(grandTotal) }}</span>
+              <span class="qt-totals-value">{{ formatMoney(grandTotal) }}</span>
             </div>
           </div>
           <div class="qt-save-area">
-            <div class="qt-alert qt-alert-error" v-if="saveError">
+            <div class="qt-alert qt-alert-error" v-if="saveError" role="alert">
               <i class="fa-solid fa-circle-exclamation"></i> {{ saveError }}
             </div>
             <button class="qt-save-btn" @click="saveQuotation" :disabled="saving">
@@ -310,6 +328,7 @@
             </button>
           </div>
         </div>
+        </fieldset>
 
       </div><!-- /pageMode === 'new' -->
 
@@ -317,8 +336,11 @@
       <div v-if="pageMode === 'view'">
 
         <!-- Loading -->
-        <div class="qt-loading-state" v-if="loadingQuotation">
-          <i class="fa-solid fa-circle-notch fa-spin"></i> Loading quotation…
+        <div class="qt-loading-state" v-if="loadingQuotation" role="status">
+          <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> Loading quotation…
+        </div>
+        <div class="qt-alert qt-alert-error" v-if="!loadingQuotation && loadError" role="alert">
+          <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> {{ loadError }}
         </div>
 
         <div v-if="!loadingQuotation && viewedQuotation">
@@ -348,7 +370,15 @@
               </div>
               <div>
                 <div class="qt-view-label">Customer Email</div>
-                <div class="qt-view-value">{{ viewedQuotation.customer_email || '—' }}</div>
+                <div class="qt-view-value qt-break">{{ viewedQuotation.customer_email || '—' }}</div>
+                <form class="qt-add-email" v-if="!viewedQuotation.customer_email" @submit.prevent="saveCustomerEmail">
+                  <label for="qt-add-email-input" class="qt-label">Add customer email</label>
+                  <div class="qt-add-email-row">
+                    <input id="qt-add-email-input" type="email" class="qt-input" v-model="newCustomerEmail" placeholder="email@example.com" maxlength="254" :disabled="savingEmail" />
+                    <button type="submit" class="qt-add-email-btn" :disabled="savingEmail">{{ savingEmail ? 'Saving…' : 'Save email' }}</button>
+                  </div>
+                  <p class="qt-field-error" v-if="emailEditError" role="alert">{{ emailEditError }}</p>
+                </form>
               </div>
             </div>
           </section>
@@ -364,14 +394,14 @@
                   <tr>
                     <th class="qt-col-name">Item Name</th>
                     <th class="qt-col-qty">Qty</th>
-                    <th class="qt-col-price">Unit Price</th>
-                    <th class="qt-col-sub">Subtotal</th>
+                    <th class="qt-col-price">Unit Price ({{ currency }})</th>
+                    <th class="qt-col-sub">Subtotal ({{ currency }})</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr v-for="item in viewedItems" :key="item.id" class="qt-row">
                     <td class="qt-view-cell">{{ item.item_name }}</td>
-                    <td class="qt-view-cell qt-cell-center">{{ item.quantity }}</td>
+                    <td class="qt-view-cell qt-cell-center">{{ formatQty(item.quantity) }}</td>
                     <td class="qt-view-cell qt-cell-right">{{ formatAmount(item.unit_price) }}</td>
                     <td class="qt-subtotal-cell qt-cell-right">{{ formatAmount(item.subtotal) }}</td>
                   </tr>
@@ -389,30 +419,30 @@
               </div>
               <div class="qt-totals-row">
                 <span class="qt-totals-label">Subtotal</span>
-                <span class="qt-totals-value">{{ formatAmount(viewedQuotation.subtotal) }}</span>
+                <span class="qt-totals-value">{{ formatMoney(viewedQuotation.subtotal) }}</span>
               </div>
               <div class="qt-totals-row qt-totals-grand">
                 <span class="qt-totals-label">Grand Total</span>
-                <span class="qt-totals-value">{{ formatAmount(viewedQuotation.grand_total) }}</span>
+                <span class="qt-totals-value">{{ formatMoney(viewedQuotation.grand_total) }}</span>
               </div>
             </div>
             <div class="qt-save-area">
-              <div class="qt-alert qt-alert-success" v-if="emailSuccess">
-                <i class="fa-solid fa-circle-check"></i> Quotation sent successfully.
+              <div class="qt-alert qt-alert-success" v-if="emailSuccess && emailSuccessRef === viewedQuotation.reference" role="status">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i> {{ viewedQuotation.reference }} sent to {{ viewedQuotation.last_sent_to }}.
               </div>
-              <div class="qt-alert qt-alert-error" v-if="emailError">
+              <div class="qt-alert qt-alert-error" v-if="emailError" role="alert">
                 <i class="fa-solid fa-circle-exclamation"></i> {{ emailError }}
               </div>
               <p class="qt-no-email-warning" v-if="!viewedQuotation.customer_email">
-                <i class="fa-solid fa-triangle-exclamation"></i> No customer email — add one to send this quotation.
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> No customer email. Add one above to send this quotation.
               </p>
               <div class="qt-view-action-btns">
-                <button class="qt-resend-btn" @click="sendQuotation" :disabled="sendingEmail || !viewedQuotation.customer_email">
+                <button type="button" class="qt-resend-btn" @click="sendQuotation" :disabled="sendingEmail || !viewedQuotation.customer_email">
                   <span v-if="!sendingEmail && viewedQuotation.last_sent_at"><i class="fa-solid fa-paper-plane"></i> Resend Quotation</span>
                   <span v-else-if="!sendingEmail"><i class="fa-solid fa-paper-plane"></i> Send Quotation</span>
                   <span v-else><i class="fa-solid fa-circle-notch fa-spin"></i> Sending…</span>
                 </button>
-                <button class="qt-clone-btn" @click="cloneQuotation">
+                <button type="button" class="qt-clone-btn" @click="cloneQuotation">
                   <i class="fa-solid fa-copy"></i> Clone Quotation
                 </button>
               </div>
@@ -437,7 +467,7 @@
                   <i class="fa-solid fa-circle-xmark" v-else></i>
                   {{ log.status === 'sent' ? 'Sent' : 'Failed' }}
                 </span>
-                <span class="qt-log-meta">to {{ log.sent_to }} · {{ formatDate(log.sent_at) }}</span>
+                <span class="qt-log-meta qt-break">to {{ log.sent_to }} · {{ formatDate(log.sent_at) }}</span>
               </div>
             </div>
           </section>

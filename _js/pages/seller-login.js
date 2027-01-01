@@ -40,8 +40,14 @@ if (typeof Vue !== 'undefined' && document.getElementById('seller-login-app')) n
         await signInSeller(this.email.trim(), this.password);
         window.location.href = this.redirectTarget();
       } catch (e) {
-        if (e.message && e.message.toLowerCase().includes('invalid')) {
+        if (e.status === 401) {
           this.error = 'Invalid email or password. Please try again.';
+        } else if (e.status === 403) {
+          this.error = 'This account is inactive. Please contact the business owner.';
+        } else if (e.status === 429) {
+          this.error = e.message;
+        } else if (e.status === 0) {
+          this.error = 'Could not reach the server. Check your connection and try again.';
         } else {
           this.error = 'Login failed. Please try again later.';
         }

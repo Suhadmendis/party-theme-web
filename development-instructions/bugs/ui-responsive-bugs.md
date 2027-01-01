@@ -1,23 +1,9 @@
 # UI and Responsiveness Bugs
 Created: 2026-12-31
-Last updated: 2026-12-31
-**Active bugs: 14**
+Last updated: 2027-01-01
+**Active bugs: 11**
 
 ---
-
-## 1. Quotation product search overflows on phones
-**Found:** 2026-12-31
-**Where:** `_css/index.css` `#search-bar-product`, `quotation.html`
-**What:** Shop rule forces 600px wide on the same ID. Seen at 375px in a no-script render.
-**Effect:** Page scrolls sideways.
-**Status:** Open
-
-## 2. Quotation items table cramped on phones
-**Found:** 2026-12-31
-**Where:** `_css/quotation.css`
-**What:** 619px table in a 279px box.
-**Effect:** Price, subtotal and remove are off screen.
-**Status:** Open
 
 ## 3. Package images ignore size rules
 **Found:** 2026-12-31
@@ -94,11 +80,4 @@ Last updated: 2026-12-31
 **Where:** `_js/seasonal/seasonal.js`
 **What:** Flakes render before their stylesheet arrives.
 **Effect:** Brief layout jump in December.
-**Status:** Open
-
-## 14. Long emails may overflow quotation results (unconfirmed)
-**Found:** 2026-12-31
-**Where:** `_css/quotation.css`
-**What:** No word breaking.
-**Effect:** Overflow on phones.
 **Status:** Open
