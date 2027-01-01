@@ -40,6 +40,7 @@ Every page also loads `_js/integrations/api.js`, `_js/pages/footer.js` and `_js/
 ### Frontend integrations
 
 - `_js/integrations/api.js`: calls `server/*.php` with the seller token; 15 second timeout; only a 401 or 403 ends a session.
+- `_js/integrations/tracking.js`: public pages only. Analytics events (WhatsApp, phone, share, product view, search, category, event date) and Microsoft Clarity once `CLARITY_PROJECT_ID` is set. `localhost` visits are not counted.
 - `_js/integrations/cloudinary.js`: catalogue through `server/cloudinary_proxy.php`. Browsing falls back to sample data in `_js/data/static-data.js` when the server is unreachable; search and single products never do. The `My Brand` folder is hidden from customers.
 
 ### Backend (`server/`)

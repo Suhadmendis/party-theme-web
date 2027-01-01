@@ -1,7 +1,7 @@
 # Suhad Steps Development
 Created: 2027-01-01
 Last updated: 2027-01-01
-**Active items: 10**
+**Active items: 12**
 
 > Steps Claude cannot do alone. Grouped by what is needed. Owner decisions of 2027-01-01 are in `../reports/2027-01-01-bug-fix-report.md`.
 
@@ -71,4 +71,18 @@ Last updated: 2027-01-01
 **Added:** 2027-01-01
 **What:** Confirm the package prices in `_js/pages/package.js` and the Cloudinary `amount` values are correct LKR amounts.
 **Who:** Suhad
+**Status:** Pending
+
+## Monitoring
+
+## 11. Verify partytheme.lk in Google Search Console
+**Added:** 2027-01-01
+**What:** In cPanel (Zone Editor) add a TXT record on `partytheme.lk` with the value `google-site-verification=Gol0nFewcOMJaZMQK2cMvrqek5W0OhI1iebWKlGvivg`, then press Verify in Search Console and submit `sitemap.xml` and `server/sitemap_products.php`.
+**Who:** Suhad (cPanel), then Claude in Chrome
+**Status:** Pending
+
+## 12. Microsoft Clarity and key events
+**Added:** 2027-01-01
+**What:** Sign in to Clarity and create a project; its ID goes in `CLARITY_PROJECT_ID` in `_js/integrations/tracking.js`. Add a short privacy page first, as Clarity records visits. After deploy, mark `whatsapp_click` as a key event in Analytics (property `party-theme`, `G-9GWWDEJLHQ`).
+**Who:** Suhad (sign-in), then Claude
 **Status:** Pending

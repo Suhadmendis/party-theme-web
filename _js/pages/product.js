@@ -80,7 +80,10 @@ if (typeof Vue !== 'undefined' && typeof document !== 'undefined' && document.ge
         inline: true,
         dateFormat: 'Y-m-d',
         minDate: todayIso(), // no bookings for past dates
-        onChange: (selected, dateStr) => { this.selectedDate = dateStr; },
+        onChange: (selected, dateStr) => {
+          this.selectedDate = dateStr;
+          if (typeof trackEvent === 'function') trackEvent('select_event_date', { item_name: this.PRODUCT.data.name });
+        },
       });
     },
     async fetchCloudinaryData() {
@@ -88,6 +91,9 @@ if (typeof Vue !== 'undefined' && typeof document !== 'undefined' && document.ge
       if (!product) { window.location.replace('shop.html'); return; }
       this.PRODUCT = this.refactorProduct(product);
       this.loading = false;
+      if (typeof trackEvent === 'function') trackEvent('view_item', {
+        items: [{ item_id: this.PRODUCT.asset_id, item_name: this.PRODUCT.data.name, item_category: this.PRODUCT.categoryName }],
+      });
       this.updatePageMeta(product);
       this.getRelatedProducts(product.asset_folder);
       this.$nextTick(() => this.initCalendar());
@@ -144,6 +150,7 @@ if (typeof Vue !== 'undefined' && typeof document !== 'undefined' && document.ge
           document.body.removeChild(input);
         }
         this.copyStatus = 'Link copied.';
+        if (typeof trackEvent === 'function') trackEvent('share', { method: 'copy_link' });
       } catch (e) {
         this.copyStatus = 'Could not copy. The link is: ' + url;
       }

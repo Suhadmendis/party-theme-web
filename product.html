@@ -3,12 +3,14 @@
 
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZBWWYY3GW"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GWWDEJLHQ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
+    // Local testing is not counted.
+    if (['localhost', '127.0.0.1', '[::1]'].indexOf(location.hostname) > -1) window['ga-disable-G-9GWWDEJLHQ'] = true;
     gtag('js', new Date());
-    gtag('config', 'G-0ZBWWYY3GW');
+    gtag('config', 'G-9GWWDEJLHQ');
   </script>
 
   <meta charset="UTF-8" />
@@ -138,7 +140,7 @@
                   <p class="date-text">Communicate with the team</p>
 
                   <div class="actions">
-                    <a class="buy-now action-btn" :href="bookingHref" target="_blank" rel="noopener">
+                    <a data-track="book_now" :data-track-item="PRODUCT.data.name" class="buy-now action-btn" :href="bookingHref" target="_blank" rel="noopener">
                       Book Now <i class="fa-brands fa-whatsapp fa-lg" aria-hidden="true"></i>
                     </a>
                   </div>
@@ -230,6 +232,7 @@
   </footer>
 
   <script defer src="_js/integrations/api.js"></script>
+  <script defer src="_js/integrations/tracking.js"></script>
   <script defer src="_js/pages/footer.js"></script>
   <script defer src="_js/pages/auth-guard.js"></script>
 
