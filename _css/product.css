@@ -457,12 +457,43 @@
 .product-top-space { height: 4.5rem; }
 h1.title-text { margin-top: 0; font-size: 2rem; }
 
-/* The calendar never makes a small phone scroll sideways. */
-.calendar-wrap { max-width: 100%; overflow-x: auto; }
-.calendar-wrap .flatpickr-calendar.inline { max-width: 100%; }
+/* The booking calendar fits any phone width. flatpickr gives its day grid a
+   fixed 307.875px width and each day a fixed 39px maximum, so on narrow
+   screens the grid was wider than the calendar box and the Saturday column
+   was cut off. Here the calendar and every inner container take the full
+   width available (up to flatpickr's normal size), and each day is one
+   seventh of the row. */
+.calendar-wrap { width: 100%; max-width: 100%; }
+.calendar-wrap .flatpickr-calendar.inline {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 308px;
+}
+.calendar-wrap .flatpickr-innerContainer,
+.calendar-wrap .flatpickr-rContainer,
+.calendar-wrap .flatpickr-weekdays,
+.calendar-wrap .flatpickr-days,
+.calendar-wrap .dayContainer {
+  box-sizing: border-box;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.calendar-wrap .flatpickr-weekdaycontainer { width: 100%; }
+.calendar-wrap .flatpickr-day {
+  box-sizing: border-box;
+  flex-basis: 14.2857%;
+  width: 14.2857%;
+  max-width: 14.2857%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  line-height: normal;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
 @media (max-width: 360px) {
   .info-pallet-box, .container-box { padding-left: 8px; padding-right: 8px; }
-  .calendar-wrap .flatpickr-calendar.inline { transform: scale(0.92); transform-origin: left top; }
 }
 .selected-date-text, .copy-status { margin-top: 8px; font-size: 0.9rem; color: #333; }
 

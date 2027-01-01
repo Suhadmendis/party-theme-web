@@ -1,234 +1,57 @@
-# Backend & Database Documentation
+# Backend Documentation
 
-Recorded here for restoration after the temporary static-data phase.
+Updated 2027-01-01 to match the code. The backend is PHP 7.4+ with MySQL, in `server/`. Every endpoint returns JSON (`{"error": "..."}` with an HTTP error status on failure).
 
----
+## Settings
 
-## MySQL Database
+`server/config.php` reads each setting from an environment variable, then from `server/config.local.php` (ignored by git; copy `server/config.local.example.php`). No real values are kept in the repository.
 
-**Local DB name:** `party_theme_db`  
-**Production DB name:** `partythe_me_db`  
-**Config file:** `config/db.php` (switches credentials based on `$_SERVER['HTTP_HOST']`)
+| Setting | Use |
+|---------|-----|
+| `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS` | MySQL connection |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Cloudinary Admin API |
+| `RESEND_API_KEY`, `FROM_EMAIL`, `FROM_NAME`, `REPLY_TO_EMAIL` | Quotation emails through Resend |
+| `CURRENCY_CODE` | Currency shown on quotations and emails (default `USD`) |
+| `ALLOWED_ORIGINS` | Other sites allowed to call the API from a browser |
 
-### Table: `m_products`
+## Database
 
-| Column | Description |
-|--------|-------------|
-| `asset_id` | Cloudinary asset ID — primary product identifier |
-| `asset_folder` | Product category (matches Cloudinary folder name) |
-| `name` | Product display name |
-| `description` | Product description |
-| `url` | Cloudinary HTTP image URL |
-| `secure_url` | Cloudinary HTTPS image URL |
+Six tables: `company`, `sellers`, `seller_tokens`, `quotations`, `quotation_items`, `quotation_emails`. See `database/schema.sql` (written from the code; compare with the live database before relying on it there).
 
-Search is done with a `LIKE '%query%'` on `CONCAT(asset_folder, ' ', description, ' ', name)`, sorted descending by `match_count` (substring occurrence count). Default limit 1000; `&OPERATION=QUOTATION` limits to 10.
+- `seller_tokens.token` holds the SHA-256 hash of the login token. Expired tokens are deleted at each login.
+- `company.latest_quotation_number` is the quotation counter. It is never sent to the browser.
 
----
+## Endpoints
 
-## PHP API Endpoints (`server/`)
+### `auth.php`
+- `POST ?action=login` body `{email, password}`: returns `{token, expires_at, user}`. Five failed attempts per email or network address lock login for 15 minutes (429). Inactive sellers get 403.
+- `POST ?action=logout`: deletes the token.
+- `GET ?action=session`: `{user}` or `{user: null}`. Only active sellers count.
 
-### `GENERAL.php?COMMAND=ALL_FOLDERS`
+### `quotations.php` (seller login required)
+- `POST ?action=create` body `{request_id, customer_name, customer_email, cloned_from, items: [{asset_id, item_name, original_item_name, quantity, unit_price}]}`. The server checks every value and works out line subtotals and totals (rounded to cents). A repeated `request_id` returns the first result instead of a second quotation.
+- `GET ?action=get&id=`: quotation, items, email history and currency.
+- `POST ?action=set_email` body `{id, customer_email}`: adds or changes the customer email.
+- `GET ?action=search&q=`: own quotations by reference, name, email or date (for example `Dec 31, 2026` or `2026-12-31`).
+- `GET ?action=emails&quotation_id=`: email history.
 
-Fetches all Cloudinary asset folders via REST API.
+### `send_quotation.php` (seller login required)
+- `POST` body `{quotation_id}`: emails the quotation through Resend with a reply-to address. The send is recorded in `quotation_emails`; a problem saving that history does not turn a sent email into an error.
 
-**Response:**
-```json
-{
-  "folders": [
-    { "name": "Animals", "external_id": "...", "path": "Animals" }
-  ]
-}
-```
+### `company.php`
+- `GET`: public company fields only (name, description, address, phone, email, website, logo and similar).
 
-**Used in:** `_js/script.js` — populates the category tab bar on `shop.php`. Triggers `getProducts()` after folders load.
+### `cloudinary_proxy.php`
+- `?action=folders`, `?action=products&folder=`, `?action=product&asset_id=`, `?action=search&query=&limit=` (up to 100): public, cached for 5 minutes. Folder listings follow Cloudinary's `next_cursor` (up to 1,000 items). Search text is escaped before it goes into the Cloudinary expression.
+- `?action=raw_assets&folder=`: seller login required.
 
----
-
-### `PRODUCTS.php?COMMAND=GET_PRODUCTS&FOLDER_NAME=<name>`
-
-Fetches up to 50 products from a specific Cloudinary asset folder.
-
-**Response:** array of Cloudinary resource objects
-```json
-[
-  {
-    "asset_id": "abc123",
-    "asset_folder": "Animals",
-    "url": "http://res.cloudinary.com/...",
-    "secure_url": "https://res.cloudinary.com/...",
-    "metadata": {
-      "name": "Product Name",
-      "description": "Product description text",
-      "amount": "15000"
-    }
-  }
-]
-```
-
-**Used in:**
-- `_js/index.js` — homepage featured products (hardcoded to `Animals` folder)
-- `_js/product.js` — related products horizontal slider (fetches same folder as current product)
-
----
-
-### `PRODUCTS.php?COMMAND=DB_PRODUCT_SEARCH&QUERY=<term>`
-
-Searches the `m_products` MySQL table. Returns rows sorted by relevance.
-
-**Response:** array of `m_products` rows
-```json
-[
-  {
-    "asset_id": "abc123",
-    "asset_folder": "Animals",
-    "name": "Product Name",
-    "description": "Product description",
-    "url": "http://...",
-    "secure_url": "https://...",
-    "match_count": "2"
-  }
-]
-```
-
-**Used in:**
-- `_js/script.js` — shop page search (primary product source; `resType = "DB"`)
-- `_js/quotation.js` — quotation builder autocomplete search (with `&OPERATION=QUOTATION` for limit 10)
-
----
-
-### `PRODUCTS.php?COMMAND=GET_PRODUCT&ASSET_ID=<id>`
-
-Fetches a single product from Cloudinary by asset ID.
-
-**Response:** single Cloudinary resource object
-```json
-{
-  "asset_id": "abc123",
-  "asset_folder": "Animals",
-  "url": "http://...",
-  "secure_url": "https://...",
-  "metadata": {
-    "name": "Product Name",
-    "description": "Product description",
-    "amount": "15000"
-  },
-  "last_updated": { "update_at": "2024-01-01T00:00:00Z" },
-  "created_at": "2024-01-01T00:00:00Z"
-}
-```
-
-**Used in:** `_js/product.js` — product detail page. Asset ID is read from `?asset_id=` URL param.
-
----
-
-### `PRODUCTS.php?COMMAND=PRODUCT_SEARCH&QUERY=<term>`
-
-Searches via Cloudinary metadata API (deprecated — replaced by `DB_PRODUCT_SEARCH` in all active code).
-
----
-
-### `enternames.php` (no COMMAND param)
-
-Admin utility. Returns products from `m_products` where `name` or `description` is blank, `'Product'`, or `'no'`. Used to identify items needing metadata.
-
----
+### `sitemap_products.php`
+- XML sitemap of every public product page, cached for an hour. Listed in `robots.txt`.
 
 ## Cloudinary
 
-**Cloud name:** `dic13326d`  
-**API key:** set in `server/config.local.php` (not in git)  
-**API secret:** set in `server/config.local.php` (not in git)  
-**API base URL:** `https://api.cloudinary.com/v1_1/dic13326d/`  
-**Authentication:** HTTP Basic Auth — base64 encode `API_KEY:API_SECRET` and send as `Authorization: Basic <token>`
+Products are Cloudinary images grouped in asset folders (one folder per category). Structured metadata fields: `name`, `description`, `amount` (price), `availability`. The `My Brand` folder holds logos and is never shown as products. The browser adds resize options (`f_auto,q_auto,w_…`) to image addresses.
 
-Products are stored as Cloudinary assets organised into asset folders (one folder = one category). Metadata fields (`name`, `description`, `amount`, `availability`) are Cloudinary structured metadata attached to each asset. The DB (`m_products`) is a synced copy used for faster full-text search.
+## Tools
 
-### Cloudinary API endpoints used
-
-| Endpoint | Purpose |
-|----------|---------|
-| `GET /folders` | List all asset folders (product categories) |
-| `GET /resources/by_asset_folder?asset_folder=<name>&max_results=50` | Get products in a folder |
-| `GET /resources/by_asset_ids` (POST body with `asset_ids` array) | Get a single product by asset ID |
-| `GET /resources/search?expression=metadata.name:<query>*&with_field=metadata` | Search products by metadata name |
-
-### DB sync utility (`server/akila596.php`)
-
-This script synced all Cloudinary assets into the `m_products` MySQL table. It:
-1. Called `GET /folders` to get all folders
-2. For each folder, called `GET /resources/by_asset_folder?max_results=500` to get all assets
-3. Cleared the entire `m_products` table (`DELETE FROM m_products`)
-4. Re-inserted every asset with columns: `asset_id`, `public_id`, `bytes`, `width`, `height`, `asset_folder`, `display_name`, `url`, `secure_url`, `description`, `name`, `availability`
-
-Run this script manually whenever Cloudinary content changes to keep the DB in sync.
-
-### Structured metadata fields on Cloudinary assets
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `name` | string | Product display name |
-| `description` | string | Product description text |
-| `amount` | string | Price in LKR (e.g. `"15000"`) |
-| `availability` | integer | Stock flag (1 = available) |
-
----
-
-## Database credentials
-
-| Environment | Host | Username | Password | DB name |
-|-------------|------|----------|----------|---------|
-| MAMP local (`localhost:8888`) | localhost | root | root | party_theme_db |
-| XAMPP local (`localhost`) | localhost | root | *(empty)* | party_theme_db |
-| LAN (`192.168.1.70`) | localhost | root | *(empty)* | party_theme_db |
-| Production | set in `server/config.local.php` on the server (not in git) | | | |
-
----
-
-## What was replaced (static phase)
-
-| Original | Replaced with |
-|----------|---------------|
-| `server/` PHP files (not deleted) | Not called — axios calls removed |
-| `config/db.php` | Not called |
-| All `axios.get(server/...)` calls | Static data from `_js/static-data.js` |
-| Folder list from Cloudinary | `STATIC_FOLDERS` constant |
-| Product data from DB/Cloudinary | `STATIC_PRODUCTS` constant |
-
----
-
-## Frontend Cloudinary Integration (`_js/cloudinary.js`)
-
-After the static phase, a frontend-only Cloudinary wrapper was added at `_js/cloudinary.js`. It calls the Cloudinary Admin API directly from the browser with HTTP Basic Auth, and falls back to `STATIC_*` constants when the API is unreachable (e.g., CORS blocks the request — the Admin API is server-intended).
-
-### Exported functions
-
-| Function | Cloudinary endpoint | Fallback |
-|----------|-------------------|---------|
-| `fetchFolders()` | `GET /folders` | `STATIC_FOLDERS` |
-| `fetchAllProducts(folders)` | `GET /resources/by_asset_folder` × N (parallel) | `STATIC_PRODUCTS` |
-| `fetchProductsByFolder(name)` | `GET /resources/by_asset_folder` | filtered `STATIC_PRODUCTS` |
-| `fetchProductById(assetId)` | `POST /resources/by_asset_ids` | matching `STATIC_PRODUCTS` entry |
-| `searchProducts(query)` | `GET /resources/search` | filtered `STATIC_PRODUCTS` |
-
-### Usage per page
-
-| Page | Functions used |
-|------|---------------|
-| `index.html` / `_js/index.js` | `fetchFolders`, `fetchAllProducts` |
-| `shop.html` / `_js/script.js` | `fetchFolders`, `fetchAllProducts` (on load); client-side filter for search |
-| `product.html` / `_js/product.js` | `fetchProductById`, `fetchProductsByFolder` |
-| `quotation.html` / `_js/quotation.js` | `searchProducts` |
-
-### CORS limitation
-
-The Cloudinary Admin API (`api.cloudinary.com`) does not include CORS headers for browser requests. Calls will be blocked with a network error in the browser console. All functions handle this transparently — the `catch` block logs a warning and returns static data, so the site works identically with or without live Cloudinary access.
-
-**To restore live data:** deploy a backend proxy (PHP, Node.js, etc.) that forwards requests to the Cloudinary Admin API and adds CORS headers, then point the `baseUrl` in `CLOUDINARY_CONFIG` to the proxy.
-
-### Restoring the PHP backend
-
-When the PHP backend is restored:
-1. Revert `_js/script.js`, `_js/index.js`, `_js/product.js`, `_js/quotation.js` to `axios.get('server/...')` calls.
-2. Remove `_js/cloudinary.js` from HTML pages.
-3. Restore `server/` and `config/` PHP files from git history.
-4. Ensure `party_theme_db` MySQL database is running and `m_products` is populated (run `server/akila596.php` to sync from Cloudinary).
+`php server/tools/anonymise_customer.php customer@example.com [--apply]` removes a customer's name and email from quotations and the email history, for a deletion request. It only shows what would change unless `--apply` is given.
