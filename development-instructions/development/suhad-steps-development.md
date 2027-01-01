@@ -1,7 +1,7 @@
 # Suhad Steps Development
 Created: 2027-01-01
 Last updated: 2027-01-01
-**Active items: 12**
+**Active items: 11**
 
 > Steps Claude cannot do alone. Grouped by what is needed. Owner decisions of 2027-01-01 are in `../reports/2027-01-01-bug-fix-report.md`.
 
@@ -11,6 +11,7 @@ Last updated: 2027-01-01
 
 ## 1. Create server/config.local.php on the live server before the next deploy
 **Added:** 2027-01-01
+**Urgent (checked 2027-01-01 after deploy):** the file is missing, so the live catalogue and product sitemap return 503 and the shop shows sample data. cPanel has no database; Suhad chose to leave that for now, so only the Cloudinary values are needed.
 **What:** Database, Cloudinary and Resend settings are no longer in `server/config.php`. Copy `server/config.local.example.php` to `server/config.local.php` on the server and fill in the real values. Without it the live site cannot reach the database or Cloudinary.
 **Who:** Suhad (server access)
 **Status:** Pending
@@ -74,12 +75,6 @@ Last updated: 2027-01-01
 **Status:** Pending
 
 ## Monitoring
-
-## 11. Verify partytheme.lk in Google Search Console
-**Added:** 2027-01-01
-**What:** In cPanel (Zone Editor) add a TXT record on `partytheme.lk` with the value `google-site-verification=Gol0nFewcOMJaZMQK2cMvrqek5W0OhI1iebWKlGvivg`, then press Verify in Search Console and submit `sitemap.xml` and `server/sitemap_products.php`.
-**Who:** Suhad (cPanel), then Claude in Chrome
-**Status:** Pending
 
 ## 12. Microsoft Clarity and key events
 **Added:** 2027-01-01
