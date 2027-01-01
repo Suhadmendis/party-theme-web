@@ -63,7 +63,11 @@ new Vue({
       }
 
       this.isSearching = true;
-      this.searchResults = await searchProducts(query);
+      try {
+        this.searchResults = await searchProducts(query, 100);
+      } catch (e) {
+        this.searchResults = [];
+      }
 
       const folderWithResults = this.folderNames.find(f =>
         this.searchResults.some(p => p.asset_folder === f.name)

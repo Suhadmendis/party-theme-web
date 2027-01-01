@@ -1,4 +1,15 @@
-new Vue({
+// Only pages of this site may be used as the after-login target, so a crafted
+// ?redirect= link cannot send the seller elsewhere or run script.
+function safeRedirectTarget(raw) {
+  var fallback = 'index.html';
+  if (typeof raw !== 'string') return fallback;
+  var value = raw.trim();
+  // A page name such as quotation.html, optionally with a query or hash.
+  if (/^[A-Za-z0-9_-]+(\.html)?([?#][^\s\\]*)?$/.test(value)) return value;
+  return fallback;
+}
+
+if (typeof Vue !== 'undefined' && document.getElementById('seller-login-app')) new Vue({
   el: '#seller-login-app',
   data: {
     email: '',
@@ -16,7 +27,7 @@ new Vue({
   methods: {
     redirectTarget() {
       var params = new URLSearchParams(window.location.search);
-      return params.get('redirect') || 'index.html';
+      return safeRedirectTarget(params.get('redirect'));
     },
     async login() {
       this.error = null;

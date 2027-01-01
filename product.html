@@ -209,7 +209,7 @@
   <footer id="footer-app" class="footer">
     <div class="footer-columns">
       <div class="footer-column footer-logo">
-        <img src="images/logo_result.webp" :alt="company.company_name + ' Logo'" />
+        <img src="images/logo_result.webp" alt="Chasing Dreams Events logo" />
         <p>{{ company.description }}</p>
       </div>
       <div class="footer-column footer-center">
@@ -224,18 +224,16 @@
       </div>
       <div class="footer-column">
         <h4>Contact</h4>
-        <div class="contact-info">
-          <i class="fa fa-envelope"></i>
-          <a v-if="company.email" :href="'mailto:' + company.email" class="footer-link">{{ company.email }}</a>
-          <span v-else class="footer-link">Email Us</span>
+        <div class="contact-info" v-if="company.email">
+          <i class="fa fa-envelope" aria-hidden="true"></i>
+          <a :href="'mailto:' + company.email" class="footer-link">{{ company.email }}</a>
         </div>
-        <div class="contact-info">
-          <i class="fa fa-phone"></i>
-          <a v-if="company.phone" :href="'tel:' + company.phone" class="footer-link">{{ company.phone }}</a>
-          <span v-else class="footer-link">Call or Text Us</span>
+        <div class="contact-info" v-if="company.phone">
+          <i class="fa fa-phone" aria-hidden="true"></i>
+          <a :href="'tel:' + company.phone" class="footer-link">{{ company.phone }}</a>
         </div>
-        <div class="contact-info">
-          <i class="fa fa-map-marker"></i> {{ displayAddress }}
+        <div class="contact-info" v-if="displayAddress">
+          <i class="fa fa-map-marker" aria-hidden="true"></i> {{ displayAddress }}
         </div>
         <br>
         <a href="#top" class="to-top-btn">To Top</a>

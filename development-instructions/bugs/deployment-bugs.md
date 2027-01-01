@@ -1,7 +1,7 @@
 # Deployment and Configuration Bugs
 Created: 2026-12-31
-Last updated: 2026-12-31
-**Active bugs: 7**
+Last updated: 2027-01-01
+**Active bugs: 4**
 
 ---
 
@@ -26,30 +26,9 @@ Last updated: 2026-12-31
 **Effect:** Backend cannot be rebuilt or run locally.
 **Status:** Open
 
-## 4. Local runs use the remote database
-**Found:** 2026-12-31
-**Where:** `server/config.php`
-**What:** One hardcoded host, no local setting. That it is production is inferred.
-**Effect:** Local tests can change real data.
-**Status:** Open
-
 ## 5. Authorization header may be dropped (unconfirmed)
 **Found:** 2026-12-31
 **Where:** `server/lib/auth.php`
 **What:** Some Apache CGI setups do not pass it to PHP.
 **Effect:** Every request after login returns 401.
-**Status:** Open
-
-## 6. Absolute /server paths
-**Found:** 2026-12-31
-**Where:** `_js/integrations/api.js`, `cloudinary.js`
-**What:** Paths assume the site is at the domain root.
-**Effect:** Breaks when served from a subfolder.
-**Status:** Open
-
-## 7. Company fallback has another country's address
-**Found:** 2026-12-31
-**Where:** `_js/integrations/api.js`
-**What:** Colombo address and Sri Lankan phone with state NY.
-**Effect:** Wrong contact details shown when the backend is unreachable.
 **Status:** Open

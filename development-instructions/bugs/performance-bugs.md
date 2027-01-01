@@ -1,23 +1,9 @@
 # Performance and Code Quality Bugs
 Created: 2026-12-31
-Last updated: 2026-12-31
-**Active bugs: 13**
+Last updated: 2027-01-01
+**Active bugs: 11**
 
 ---
-
-## 1. Home page loads every folder to show six products
-**Found:** 2026-12-31
-**Where:** `_js/pages/index.js`
-**What:** About 8 API calls; one failure replaces all with sample data.
-**Effect:** Slow offers and heavy API use.
-**Status:** Open
-
-## 2. No caching of catalogue or company data
-**Found:** 2026-12-31
-**Where:** `server/cloudinary_proxy.php`, `_js/integrations/`
-**What:** Every view repeats the calls.
-**Effect:** Slow pages, rate limit risk.
-**Status:** Open
 
 ## 3. Black loading screen can hang
 **Found:** 2026-12-31

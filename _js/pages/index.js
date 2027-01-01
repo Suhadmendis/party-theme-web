@@ -83,8 +83,7 @@ new Vue({
     },
     async fetchCloudinaryData() {
       const folders = await fetchFolders();
-      const products = await fetchAllProducts(folders);
-      this.fetchedData = products.slice(0, 6);
+      this.fetchedData = await fetchFirstProducts(folders, 6);
     },
     GoTo(navigate, asset_id) {
       if (navigate === "PRODUCT") {

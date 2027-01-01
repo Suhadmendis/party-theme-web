@@ -1,7 +1,7 @@
 # Quotation and Login Bugs
 Created: 2026-12-31
-Last updated: 2026-12-31
-**Active bugs: 27**
+Last updated: 2027-01-01
+**Active bugs: 17**
 
 ---
 
@@ -12,13 +12,6 @@ Last updated: 2026-12-31
 **Effect:** Price is never filled in; a quotation can be saved or sent at 0.00.
 **Status:** Open
 
-## 2. Server trusts totals from the browser
-**Found:** 2026-12-31
-**Where:** `server/quotations.php` (`create`)
-**What:** Totals are not recalculated; negative values and bad email addresses are accepted.
-**Effect:** Stored and emailed totals can disagree with the items.
-**Status:** Open
-
 ## 3. Quantity 0 saved as 1
 **Found:** 2026-12-31
 **Where:** `_js/pages/quotation.js`
@@ -26,25 +19,11 @@ Last updated: 2026-12-31
 **Effect:** Quotation shows quantity 1 with subtotal 0.
 **Status:** Open
 
-## 4. Email totals unformatted
-**Found:** 2026-12-31
-**Where:** `server/send_quotation.php`
-**What:** `subtotal` and `grand_total` are printed without `fmt()`.
-**Effect:** Totals look different from line values.
-**Status:** Open
-
 ## 5. Quotation email not configured
 **Found:** 2026-12-31
 **Where:** `server/config.php`, `server/send_quotation.php`
 **What:** Resend API key is empty.
 **Effect:** Every send fails, unless the deployed copy differs.
-**Status:** Open
-
-## 6. Failed session check logs the seller out
-**Found:** 2026-12-31
-**Where:** `_js/integrations/api.js` `getSellerSession`
-**What:** Network errors and 500s clear the session, not only 401.
-**Effect:** Seller is logged out and can lose unsaved work.
 **Status:** Open
 
 ## 7. Search has no debounce or stale-response guard
@@ -59,13 +38,6 @@ Last updated: 2026-12-31
 **Where:** `_js/pages/quotation.js`, `_js/pages/seller-login.js`
 **What:** A failed quotation load is silent; "account is inactive" is replaced by a generic message.
 **Effect:** Seller cannot tell what went wrong.
-**Status:** Open
-
-## 9. Internal error text returned to the browser
-**Found:** 2026-12-31
-**Where:** `server/quotations.php`, `server/send_quotation.php`, `server/config.php`
-**What:** Database and email service errors are passed through or uncaught; no request timeout.
-**Effect:** Possible leak of internals and unhelpful errors.
 **Status:** Open
 
 ## 10. "Sent successfully" can show on the wrong quotation
@@ -117,13 +89,6 @@ Last updated: 2026-12-31
 **Effect:** Two quotations for one job after a lost reply.
 **Status:** Open
 
-## 17. Date search does not match shown format
-**Found:** 2026-12-31
-**Where:** `server/quotations.php` `search`
-**What:** Page shows "Dec 31, 2026"; only `2026-12-31` matches.
-**Effect:** Date search returns nothing.
-**Status:** Open
-
 ## 18. Product list feedback and closing
 **Found:** 2026-12-31
 **Where:** `quotation.html`, `_js/pages/quotation.js`
@@ -136,13 +101,6 @@ Last updated: 2026-12-31
 **Where:** `_js/pages/quotation.js` `addManualItem`
 **What:** Empty name becomes "Unnamed Item" at price 0.
 **Effect:** Blank lines can be emailed.
-**Status:** Open
-
-## 20. Failed product search offers sample products
-**Found:** 2026-12-31
-**Where:** `_js/integrations/cloudinary.js` `searchProducts`
-**What:** Errors silently return sample data. Likely for two-word searches (unconfirmed).
-**Effect:** Demo items can be quoted as real.
 **Status:** Open
 
 ## 21. Amounts not rounded to cents
@@ -159,37 +117,9 @@ Last updated: 2026-12-31
 **Effect:** Customer cannot tell the currency.
 **Status:** Open
 
-## 23. Email has no working reply route
-**Found:** 2026-12-31
-**Where:** `server/send_quotation.php`
-**What:** Says "Reply to this email" but sets no reply-to; sender domain differs from the site. Mailbox not checked.
-**Effect:** Replies may be lost.
-**Status:** Open
-
-## 24. Email network failure gives no reason
-**Found:** 2026-12-31
-**Where:** `server/send_quotation.php`
-**What:** `curl_error` is not read.
-**Effect:** "Email delivery failed:" with nothing after it.
-**Status:** Open
-
 ## 25. Quotation dates may be off (unconfirmed)
 **Found:** 2026-12-31
 **Where:** `server/quotations.php`, `quotation.js` `formatDate`
 **What:** Database time is returned with no time zone.
 **Effect:** Created and sent dates can be wrong by a day.
-**Status:** Open
-
-## 26. Possible repeated reference number (unconfirmed)
-**Found:** 2026-12-31
-**Where:** `server/quotations.php`
-**What:** A NULL counter would give `QT-00000000` every time.
-**Effect:** Duplicate references.
-**Status:** Open
-
-## 27. Request value types not checked
-**Found:** 2026-12-31
-**Where:** `server/quotations.php`, `cloudinary_proxy.php`
-**What:** Arrays and strings in wrong places are stored or cause 500.
-**Effect:** Junk rows or non-JSON errors from crafted requests.
 **Status:** Open

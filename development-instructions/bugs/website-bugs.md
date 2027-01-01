@@ -1,7 +1,7 @@
 # Website Bugs
 Created: 2026-12-31
-Last updated: 2026-12-31
-**Active bugs: 25**
+Last updated: 2027-01-01
+**Active bugs: 18**
 
 ---
 
@@ -19,31 +19,10 @@ Last updated: 2026-12-31
 **Effect:** Description text cannot be seen (from code, not checked visually).
 **Status:** Open
 
-## 3. Unknown product shows a different one
-**Found:** 2026-12-31
-**Where:** `_js/integrations/cloudinary.js` `fetchProductById`
-**What:** Falls back to the first sample product.
-**Effect:** Visitor can press Book Now for the wrong item.
-**Status:** Open
-
-## 4. Upstream failure returns an empty success
-**Found:** 2026-12-31
-**Where:** `server/cloudinary_proxy.php`
-**What:** A cURL failure does not set an error status.
-**Effect:** Shop can show nothing instead of the fallback.
-**Status:** Open
-
-## 5. Only 50 products per folder
-**Found:** 2026-12-31
-**Where:** `server/cloudinary_proxy.php`
-**What:** `next_cursor` is not followed.
-**Effect:** Later products never appear.
-**Status:** Open
-
 ## 6. Single product request may be wrong (unconfirmed)
 **Found:** 2026-12-31
 **Where:** `server/cloudinary_proxy.php`
-**What:** Uses POST for `by_asset_ids` without metadata; folder listing may ignore `with_field`. Needs a live check.
+**What:** Changed on 2027-01-01 to GET with `metadata=true` for single products and folder listings. Needs a check against the live Cloudinary account that names and descriptions now come back.
 **Effect:** Missing names and descriptions, or the sample product.
 **Status:** Open
 
@@ -73,13 +52,6 @@ Last updated: 2026-12-31
 **Where:** `_js/pages/script.js`
 **What:** A slow earlier reply is not discarded.
 **Effect:** Products shown under the wrong category tab.
-**Status:** Open
-
-## 11. Brand assets not filtered outside the shop
-**Found:** 2026-12-31
-**Where:** `_js/pages/index.js`, quotation search
-**What:** The "My Brand" filter exists only in the shop.
-**Effect:** Logo files may show as products.
 **Status:** Open
 
 ## 12. Past event dates allowed
@@ -152,30 +124,9 @@ Last updated: 2026-12-31
 **Effect:** Blank or misleading grid.
 **Status:** Open
 
-## 22. Non-JSON reply breaks footer and empties shop
-**Found:** 2026-12-31
-**Where:** `_js/integrations/api.js`, `cloudinary.js`
-**What:** A 200 reply that is not JSON skips both fallbacks. Seen on the static server.
-**Effect:** Footer errors; shop shows only the search box.
-**Status:** Open
-
 ## 23. Related products repeated and slow to appear
 **Found:** 2026-12-31
 **Where:** `_js/pages/product.js` `maximizeProducts`, `_css/index.css`
 **What:** Items repeat to fill 20 slots; animation starts off screen (delay calculated, not timed).
 **Effect:** Duplicates and a blank strip.
-**Status:** Open
-
-## 24. "Email Us" does nothing
-**Found:** 2026-12-31
-**Where:** all footers, `_js/integrations/api.js`
-**What:** Fallback email is empty. Live value unknown.
-**Effect:** No way to email.
-**Status:** Open
-
-## 25. Fallback footer flashes on every load
-**Found:** 2026-12-31
-**Where:** `_js/pages/footer.js`
-**What:** Fallback company details are the initial data.
-**Effect:** Wrong address shows briefly.
 **Status:** Open

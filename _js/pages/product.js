@@ -38,7 +38,8 @@ new Vue({
       }, 1000);
     },
     async fetchCloudinaryData() {
-      const product = await fetchProductById(this.asset_id);
+      const product = this.asset_id ? await fetchProductById(this.asset_id) : null;
+      if (!product) { window.location.href = 'shop.html'; return; }
       this.PRODUCT = this.refactorProduct(product);
       this.updatePageMeta(product);
       setTimeout(() => { this.initCalendar(); }, 500);

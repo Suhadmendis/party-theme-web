@@ -136,8 +136,8 @@ Admin utility. Returns products from `m_products` where `name` or `description` 
 ## Cloudinary
 
 **Cloud name:** `dic13326d`  
-**API key:** `933634414754845`  
-**API secret:** `DunCWR1RWwNFH_hgfMaaPwl8rOs`  
+**API key:** set in `server/config.local.php` (not in git)  
+**API secret:** set in `server/config.local.php` (not in git)  
 **API base URL:** `https://api.cloudinary.com/v1_1/dic13326d/`  
 **Authentication:** HTTP Basic Auth — base64 encode `API_KEY:API_SECRET` and send as `Authorization: Basic <token>`
 
@@ -180,7 +180,7 @@ Run this script manually whenever Cloudinary content changes to keep the DB in s
 | MAMP local (`localhost:8888`) | localhost | root | root | party_theme_db |
 | XAMPP local (`localhost`) | localhost | root | *(empty)* | party_theme_db |
 | LAN (`192.168.1.70`) | localhost | root | *(empty)* | party_theme_db |
-| Production (`partytheme.lk`) | partytheme.lk | partythe_akila | SaGaRa4000 | partythe_me_db |
+| Production | set in `server/config.local.php` on the server (not in git) | | | |
 
 ---
 

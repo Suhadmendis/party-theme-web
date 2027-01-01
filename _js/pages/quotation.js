@@ -55,8 +55,11 @@ new Vue({
       this.fetchDBDataSearch();
     },
     fetchDBDataSearch: async function () {
-      const results = await searchProducts(this.SEARCH_QUERY);
-      this.filteredResults = results;
+      try {
+        this.filteredResults = await searchProducts(this.SEARCH_QUERY);
+      } catch (e) {
+        this.filteredResults = [];
+      }
     },
     getTruncatedDescription: function (description) {
       if (!description) return '';
