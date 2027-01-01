@@ -42,6 +42,52 @@ function todayIso() {
   return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 }
 
+function productTitle(name) {
+  return name + ' for Rent in Colombo | Party Theme';
+}
+
+function productDescription(product) {
+  const meta = product.metadata || {};
+  const name = meta.name || 'party decor';
+  const detail = (meta.description || '').trim();
+  const extra = detail && detail.toLowerCase() !== name.toLowerCase() ? ' ' + detail.replace(/\.?$/, '.') : '';
+  const text = 'Rent ' + name + ' in Colombo from Party Theme.' + extra + ' Check your date on WhatsApp.';
+  if (text.length <= 155) return text;
+  return text.slice(0, 154).replace(/\s+\S*$/, '').replace(/[,.;:]$/, '') + '…';
+}
+
+// Search engine data for one product. A price is only stated when the product has one.
+function productStructuredData(product) {
+  const meta = product.metadata || {};
+  const name = meta.name || 'Party decor item';
+  const url = productPageUrl(product.asset_id);
+  const item = { '@type': 'Product', name: name, description: productDescription(product), url: url,
+    brand: { '@type': 'Brand', name: 'Party Theme' } };
+  const image = product.large_url || product.secure_url;
+  if (image) item.image = image;
+  const category = (product.asset_folder || '').replace(/_/g, ' ');
+  if (category) item.category = category;
+  const amount = Number(meta.amount);
+  if (amount > 0) {
+    item.offers = { '@type': 'Offer', price: amount, priceCurrency: 'LKR', url: url,
+      businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut', availableAtOrFrom: { '@type': 'Place', name: 'Colombo, Sri Lanka' } };
+  }
+  const trail = [['Home', SITE_ORIGIN + '/'], ['Party items for rent', SITE_ORIGIN + '/shop.html'], [name, url]];
+  return { '@context': 'https://schema.org', '@graph': [item, { '@type': 'BreadcrumbList',
+    itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t[0], item: t[1] })) }] };
+}
+
+function setStructuredData(data) {
+  let tag = document.getElementById('product-data');
+  if (!tag) {
+    tag = document.createElement('script');
+    tag.type = 'application/ld+json';
+    tag.id = 'product-data';
+    document.head.appendChild(tag);
+  }
+  tag.textContent = JSON.stringify(data);
+}
+
 function setMeta(selector, attr, value) {
   const el = document.querySelector(selector);
   if (el && value) el.setAttribute(attr, value);
@@ -100,17 +146,18 @@ if (typeof Vue !== 'undefined' && typeof document !== 'undefined' && document.ge
     },
     updatePageMeta(product) {
       const name = (product.metadata && product.metadata.name) || 'Party Decor';
-      const desc = (product.metadata && product.metadata.description) || 'Party decor rental from Party Theme, Colombo.';
+      const desc = productDescription(product);
       const url = productPageUrl(product.asset_id);
-      const title = name + ' | Party Theme';
+      const title = productTitle(name);
       document.title = title;
-      setMeta('meta[name="description"]', 'content', desc.slice(0, 155));
+      setMeta('meta[name="description"]', 'content', desc);
       setMeta('link[rel="canonical"]', 'href', url);
       setMeta('meta[property="og:url"]', 'content', url);
       setMeta('meta[property="og:title"]', 'content', title);
       setMeta('meta[property="og:description"]', 'content', desc);
       setMeta('meta[name="twitter:title"]', 'content', title);
       setMeta('meta[name="twitter:description"]', 'content', desc);
+      setStructuredData(productStructuredData(product));
       if (product.secure_url) {
         setMeta('meta[property="og:image"]', 'content', product.large_url || product.secure_url);
         setMeta('meta[name="twitter:image"]', 'content', product.large_url || product.secure_url);
@@ -161,5 +208,5 @@ if (typeof Vue !== 'undefined' && typeof document !== 'undefined' && document.ge
 });
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { bookingMessage, bookingUrl, pickRelated, productPageUrl };
+  module.exports = { bookingMessage, bookingUrl, pickRelated, productPageUrl, productStructuredData };
 }

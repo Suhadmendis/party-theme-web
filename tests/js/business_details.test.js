@@ -29,6 +29,6 @@ test('seller pages do not load analytics', () => {
 
 test('home page structured data is valid JSON', () => {
   const blocks = [...read('index.html').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
-  assert.strictEqual(blocks.length, 2);
+  assert.strictEqual(blocks.length, 3);
   blocks.forEach((b) => JSON.parse(b[1]));
 });

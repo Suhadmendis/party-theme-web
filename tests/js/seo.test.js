@@ -31,7 +31,8 @@ test('fixed images on the home page declare their size', () => {
     }
 });
 
-const services = ['balloon-arches.html', 'backdrops.html', 'light-up-numbers.html'];
+const services = ['balloon-arches.html', 'backdrops.html', 'light-up-numbers.html',
+    'birthday-decorations.html', 'baby-shower-decorations.html', 'gender-reveal-decorations.html', 'bride-to-be-decorations.html'];
 
 test('each service page is in the sitemap, linked from the home page and self-canonical', () => {
     for (const page of services) {
@@ -43,4 +44,45 @@ test('each service page is in the sitemap, linked from the home page and self-ca
         assert.strictEqual(html.match(/<h1[\s>]/g).length, 1, page);
         JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     }
+});
+
+test('public pages are marked as Sri Lankan English and titles match local searches', () => {
+    for (const page of ['index.html', 'shop.html', 'packages.html', 'product.html', ...services]) {
+        assert.ok(read(page).includes('<html lang="en-LK">'), page);
+        assert.ok(read(page).includes('<meta property="og:locale" content="en_LK">'), page);
+    }
+    assert.match(read('shop.html'), /<title>Party Items for Rent in Colombo/);
+    assert.match(read('birthday-decorations.html'), /<title>Birthday Decorations in Colombo/);
+});
+
+const { loadScripts } = require('./load');
+
+test('product data states a price only when the product has one', () => {
+    const s = loadScripts(['_js/pages/product.js']);
+    const base = { asset_id: 'a1', asset_folder: 'Animals', secure_url: 'https://x/t.jpg', metadata: { name: 'Tiger' } };
+    const plain = s.productStructuredData(base)['@graph'];
+    assert.strictEqual(plain[0].name, 'Tiger');
+    assert.strictEqual(plain[0].offers, undefined);
+    assert.strictEqual(plain[1].itemListElement.length, 3);
+    const priced = s.productStructuredData({ ...base, metadata: { name: 'Tiger', amount: 1500 } })['@graph'][0];
+    assert.strictEqual(priced.offers.price, 1500);
+    assert.strictEqual(priced.offers.priceCurrency, 'LKR');
+});
+
+test('every structured data block on public pages is valid JSON and share images exist', () => {
+    for (const page of ['index.html', 'shop.html', 'product.html', 'packages.html', ...services]) {
+        const html = read(page);
+        for (const [, block] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(block);
+        assert.ok(html.includes('content="https://partytheme.lk/images/share.jpg"'), page);
+        assert.ok(html.includes('summary_large_image'), page);
+    }
+    assert.ok(fs.existsSync(path.join(root, 'images/share.jpg')));
+});
+
+test('a long product description is cut between words', () => {
+    const s = loadScripts(['_js/pages/product.js']);
+    const words = 'lavender '.repeat(40);
+    const text = s.productStructuredData({ asset_id: 'a', metadata: { name: 'Prop', description: words } })['@graph'][0].description;
+    assert.ok(text.length <= 155);
+    assert.match(text, /lavender…$/);
 });
