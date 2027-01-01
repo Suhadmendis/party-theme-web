@@ -100,6 +100,16 @@ function jsonRes(body: object, status = 200) {
   })
 }
 
+// Escapes text for HTML so customer or item values cannot add links or markup.
+function esc(val: unknown): string {
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 function fmt(val: number | string): string {
   const n = parseFloat(String(val)) || 0
   return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -110,8 +120,8 @@ function buildEmailHTML(q: any): string {
 
   const rows = items.map((item: any) => `
     <tr>
-      <td style="padding:10px 16px;border-bottom:1px solid #f1f3f5;font-size:14px;color:#333;">${item.item_name}</td>
-      <td style="padding:10px 16px;border-bottom:1px solid #f1f3f5;text-align:center;font-size:14px;color:#333;">${item.quantity}</td>
+      <td style="padding:10px 16px;border-bottom:1px solid #f1f3f5;font-size:14px;color:#333;">${esc(item.item_name)}</td>
+      <td style="padding:10px 16px;border-bottom:1px solid #f1f3f5;text-align:center;font-size:14px;color:#333;">${esc(item.quantity)}</td>
       <td style="padding:10px 16px;border-bottom:1px solid #f1f3f5;text-align:right;font-size:14px;color:#333;">${fmt(item.unit_price)}</td>
       <td style="padding:10px 16px;border-bottom:1px solid #f1f3f5;text-align:right;font-size:14px;font-weight:600;color:#1a1a2e;">${fmt(item.subtotal)}</td>
     </tr>
@@ -127,7 +137,7 @@ function buildEmailHTML(q: any): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <title>Quotation ${q.reference}</title>
+  <title>Quotation ${esc(q.reference)}</title>
 </head>
 <body style="margin:0;padding:0;background:#f8f9fa;font-family:Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8f9fa;padding:32px 0;">
@@ -146,11 +156,11 @@ function buildEmailHTML(q: any): string {
             <tr>
               <td>
                 <div style="font-size:11px;font-weight:600;color:#6c757d;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Quotation</div>
-                <div style="font-family:'Courier New',monospace;font-size:24px;font-weight:700;color:#1a1a2e;">${q.reference}</div>
+                <div style="font-family:'Courier New',monospace;font-size:24px;font-weight:700;color:#1a1a2e;">${esc(q.reference)}</div>
               </td>
               <td style="text-align:right;vertical-align:top;">
                 <div style="font-size:11px;font-weight:600;color:#6c757d;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Date</div>
-                <div style="font-size:14px;color:#1a1a2e;">${createdDate}</div>
+                <div style="font-size:14px;color:#1a1a2e;">${esc(createdDate)}</div>
               </td>
             </tr>
           </table>
@@ -159,8 +169,8 @@ function buildEmailHTML(q: any): string {
         <!-- Customer -->
         <tr><td style="padding:24px 40px 0;">
           <div style="font-size:11px;font-weight:600;color:#6c757d;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">Prepared for</div>
-          <div style="font-size:16px;font-weight:600;color:#1a1a2e;">${customerName}</div>
-          ${q.customer_email ? `<div style="font-size:14px;color:#6c757d;">${q.customer_email}</div>` : ''}
+          <div style="font-size:16px;font-weight:600;color:#1a1a2e;">${esc(customerName)}</div>
+          ${q.customer_email ? `<div style="font-size:14px;color:#6c757d;">${esc(q.customer_email)}</div>` : ''}
         </td></tr>
 
         <!-- Items table -->

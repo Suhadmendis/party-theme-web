@@ -13,8 +13,8 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shop Party Decor Rentals — Balloons, Backdrops &amp; More | Chasing Dreams Events</title>
-  <meta name="description" content="Browse our full collection of party decor rentals. Balloon arches, backdrops, light-up numbers, props, and table centerpieces available for events in Westchester County, NY.">
+  <title>Shop Party Decor Rentals | Chasing Dreams Events</title>
+  <meta name="description" content="Browse party decor rentals: balloon arches, backdrops, light-up numbers, props and centerpieces for events in Westchester County, NY.">
   <meta name="keywords" content="party decor shop, balloon arch rental Westchester, backdrop rental NY, light up numbers rental, party props rental, table centerpiece rental, birthday party rentals">
   <meta name="theme-color" content="black">
   <link rel="canonical" href="https://partytheme.lk/shop.html">
@@ -28,7 +28,7 @@
   <meta property="og:site_name" content="Chasing Dreams Events">
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Shop Party Decor Rentals — Balloons, Backdrops &amp; More | Chasing Dreams Events">
   <meta name="twitter:description" content="Browse balloon arches, backdrops, light-up numbers, props, and table centerpieces available for rental in Westchester County, NY.">
   <meta name="twitter:image" content="https://partytheme.lk/images/logo_result.webp">
@@ -36,15 +36,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="images/logo_result.webp">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/webp" href="images/logo_result.webp">
 
-  <script src="_js/vendor/slim.min.js"></script>
+  <script defer src="_js/vendor/slim.min.js"></script>
   <link rel="stylesheet" href="_css/bootstrap.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <script src="_js/vendor/axios.min.js"></script>
-  <script src="_js/vendor/vue.js"></script>
-  <script src="_js/data/static-data.js"></script>
+  <script defer src="_js/vendor/axios.min.js"></script>
+  <script defer src="_js/vendor/vue.js"></script>
+  <script defer src="_js/data/static-data.js"></script>
 
   <link rel="stylesheet" href="_css/test.css" />
   <link rel="stylesheet" href="_css/header.css" />
@@ -55,6 +56,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#app">Skip to main content</a>
 
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-light bg-light custom-navbar">
@@ -83,54 +85,58 @@
           <a class="nav-link" href="cloudinary-structure.html">Cloudinary Folder Structure</a>
         </li>
       </ul>
-      <form class="form-inline justify-content-end">
-        <input id="search-bar" class="form-control custom-width" type="search" placeholder="Search"
-          aria-label="Search" />
+      <form class="form-inline justify-content-end" action="shop.html" method="get" role="search">
+        <label for="search-bar" class="sr-only">Search products</label>
+        <input id="search-bar" name="q" class="form-control custom-width" type="search" placeholder="Search" />
       </form>
     </div>
   </nav>
 
   <!-- Promotion Section -->
-  <div id="app">
+  <main id="app" v-cloak tabindex="-1">
     <section class="promotion-section py-5 text-center">
 
-      <div class="fullscreen-div" id="fullscreenDiv" v-show="pageVisibilityLock">
-        <img id="logo-spalsh" src="images/logo_result.webp" alt="Party Theme Logo" />
+      <div class="fullscreen-div" id="fullscreenDiv" v-show="pageVisibilityLock" role="status">
+        <img id="logo-spalsh" src="images/logo_result.webp" alt="" />
+        <span class="sr-only">Loading the shop…</span>
       </div>
 
       <div class="container">
+        <h1 class="shop-heading">Party Decor Rentals</h1>
 
         <!-- Search Bar -->
-        <form class="form-inline">
-          <input id="search-bar-product" v-model="SEARCH_QUERY" @input="onSearchInput()" class="form-control"
-            type="search" placeholder="Search" aria-label="Search" />
+        <form class="shop-search-form" role="search" @submit.prevent="submitSearch">
+          <label for="shop-search" class="sr-only">Search products</label>
+          <input id="shop-search" v-model="SEARCH_QUERY" @input="onSearchInput()" class="form-control"
+            type="search" placeholder="Search products" />
         </form>
 
-        <div class="folder-name-area">
-          <div v-for="name in folderNames"
+        <div class="folder-name-area" role="tablist" aria-label="Product categories">
+          <button type="button" v-for="name in folderNames" :key="name.name" role="tab"
+            :aria-selected="selectedFolderName == name.name ? 'true' : 'false'"
             :class="selectedFolderName == name.name ? 'folder-name folder-name-active' : 'folder-name'"
             @click="selectFolder(name.name)">
-            <p :class="selectedFolderName == name.name ? 'folder-name-text folder-name-text-active' : 'folder-name-text'">
-              {{ name.name }} <template v-if="getProductCountByFolder(name.name) !== null">{{ getProductCountByFolder(name.name) }}</template></p>
-          </div>
+            <span :class="selectedFolderName == name.name ? 'folder-name-text folder-name-text-active' : 'folder-name-text'">
+              {{ name.name }} <template v-if="getProductCountByFolder(name.name) !== null">{{ getProductCountByFolder(name.name) }}</template></span>
+          </button>
         </div>
 
-        <br>
+        <p class="shop-status" v-if="!pageVisibilityLock && statusMessage" role="status" aria-live="polite">{{ statusMessage }}</p>
 
-        <div v-if="currentProducts.length" class="row">
-          <div v-for="(product, index) in currentProducts" :key="product.asset_id" class="col-md-3">
-            <div class="card border-0 shadow" id="productCard">
-              <img :src="product.url" class="card-img-top" :alt="product.name ? product.name + ' — party decor rental' : 'Party decor rental item'" loading="lazy" />
+        <div v-if="currentProducts.length" class="row shop-grid">
+          <div v-for="product in currentProducts" :key="product.asset_id" class="col-md-3">
+            <div class="card border-0 shadow product-card">
+              <a :href="productUrl(product.asset_id)" class="product-card-link">
+                <img :src="product.thumb_url || product.url" class="card-img-top" :alt="product.name || 'Party decor rental item'" loading="lazy" />
+              </a>
               <div class="card-body">
-                <h5 class="card-title" v-if="product.name">{{ product.name }}</h5>
-                <h5 class="card-title" v-else>no</h5>
-                <p class="card-text" v-if="product.metadata">
-                  {{ product.metadata.description.substring(0, 40) }}{{ product.metadata.description.length > 40 ? '...' : '' }}
-                </p>
-                <p class="card-text" v-else>On selected party decor items.</p>
+                <h2 class="card-title h5">
+                  <a :href="productUrl(product.asset_id)" class="product-card-title-link">{{ productTitle(product) }}</a>
+                </h2>
+                <p class="card-text">{{ shortDescription(product) }}</p>
                 <div class="product-view-button-area">
-                  <button class="product-view-button" @click="GoTo('PRODUCT', product.asset_id)"><i
-                      class="fa-solid fa-eye" id="product-view-button-icon"></i></button>
+                  <a class="product-view-button" :href="productUrl(product.asset_id)" :aria-label="'View ' + productTitle(product)"><i
+                      class="fa-solid fa-eye" aria-hidden="true"></i></a>
                 </div>
               </div>
             </div>
@@ -139,16 +145,16 @@
 
       </div>
     </section>
-  </div>
+  </main>
 
-  <script src="_js/integrations/cloudinary.js"></script>
-  <script src="_js/pages/script.js"></script>
+  <script defer src="_js/integrations/cloudinary.js"></script>
+  <script defer src="_js/pages/script.js"></script>
 
   <!-- Footer -->
-  <footer id="footer-app" class="footer">
+  <footer id="footer-app" class="footer" v-cloak>
     <div class="footer-columns">
       <div class="footer-column footer-logo">
-        <img src="images/logo_result.webp" :alt="company.company_name + ' Logo'" />
+        <img src="images/logo_result.webp" alt="Chasing Dreams Events logo" />
         <p>{{ company.description }}</p>
       </div>
       <div class="footer-column footer-center">
@@ -158,23 +164,20 @@
           <li><a href="index.html#about" class="footer-link">About</a></li>
           <li><a href="shop.html" class="footer-link">Shop</a></li>
           <li><a href="packages.html" class="footer-link">Packages</a></li>
-          <li><a href="quotation.html" class="footer-link">Quotation</a></li>
         </ul>
       </div>
       <div class="footer-column">
         <h4>Contact</h4>
-        <div class="contact-info">
-          <i class="fa fa-envelope"></i>
-          <a v-if="company.email" :href="'mailto:' + company.email" class="footer-link">{{ company.email }}</a>
-          <span v-else class="footer-link">Email Us</span>
+        <div class="contact-info" v-if="company.email">
+          <i class="fa fa-envelope" aria-hidden="true"></i>
+          <a :href="'mailto:' + company.email" class="footer-link">{{ company.email }}</a>
         </div>
-        <div class="contact-info">
-          <i class="fa fa-phone"></i>
-          <a v-if="company.phone" :href="'tel:' + company.phone" class="footer-link">{{ company.phone }}</a>
-          <span v-else class="footer-link">Call or Text Us</span>
+        <div class="contact-info" v-if="company.phone">
+          <i class="fa fa-phone" aria-hidden="true"></i>
+          <a :href="'tel:' + company.phone" class="footer-link">{{ company.phone }}</a>
         </div>
-        <div class="contact-info">
-          <i class="fa fa-map-marker"></i> {{ displayAddress }}
+        <div class="contact-info" v-if="displayAddress">
+          <i class="fa fa-map-marker" aria-hidden="true"></i> {{ displayAddress }}
         </div>
         <br>
         <a href="#top" class="to-top-btn">To Top</a>
@@ -190,13 +193,12 @@
     </div>
   </footer>
 
-  <script src="_js/integrations/api.js"></script>
-  <script src="_js/pages/footer.js"></script>
-  <script src="_js/pages/auth-guard.js"></script>
+  <script defer src="_js/integrations/api.js"></script>
+  <script defer src="_js/pages/footer.js"></script>
+  <script defer src="_js/pages/auth-guard.js"></script>
 
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <!-- Bootstrap 4 script with its matching Popper 1 built in (uses the jQuery loaded above). -->
+  <script defer src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

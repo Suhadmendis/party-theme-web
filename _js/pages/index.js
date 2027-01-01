@@ -1,7 +1,7 @@
 new Vue({
   el: "#app",
   data: {
-    offer_title: "Special Offers Just for You!",
+    offer_title: "Featured Decor",
     fetchedData: [],
     SELECTED_TESTIMONIALS: null,
     TESTIMONIALS: [
@@ -52,7 +52,7 @@ new Vue({
       {
         id: 3,
         question: "How do I book a balloon arch or event decor package?",
-        answer: "Browse our <a href=\"shop.html\">Shop</a> or <a href=\"packages.html\">Packages</a> page, select the items you want, and contact us via WhatsApp or our <a href=\"quotation.html\">Quotation</a> page to confirm your booking.",
+        answer: "Browse our <a href=\"shop.html\">Shop</a> or <a href=\"packages.html\">Packages</a> page, select the items you want, and contact us on WhatsApp to confirm your booking.",
         open: false
       },
       {
@@ -83,13 +83,14 @@ new Vue({
     },
     async fetchCloudinaryData() {
       const folders = await fetchFolders();
-      const products = await fetchAllProducts(folders);
-      this.fetchedData = products.slice(0, 6);
+      this.fetchedData = await fetchFirstProducts(folders, 6);
     },
-    GoTo(navigate, asset_id) {
-      if (navigate === "PRODUCT") {
-        window.location.href = `product.html?asset_id=${asset_id}`;
-      }
+    productUrl(asset_id) {
+      return 'product.html?asset_id=' + encodeURIComponent(asset_id);
+    },
+    shortDescription(product) {
+      const d = (product.metadata && product.metadata.description) || product.description || '';
+      return d.length > 60 ? d.substring(0, 60) + '…' : d;
     }
   }
 });

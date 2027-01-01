@@ -11,15 +11,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="images/logo_result.webp">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/webp" href="images/logo_result.webp">
 
-  <script src="_js/vendor/slim.min.js"></script>
+  <script defer src="_js/vendor/slim.min.js"></script>
   <link rel="stylesheet" href="_css/bootstrap.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <script src="_js/vendor/axios.min.js"></script>
-  <script src="_js/vendor/vue.js"></script>
-  <script src="_js/data/static-data.js"></script>
+  <script defer src="_js/vendor/vue.js"></script>
 
   <link rel="stylesheet" href="_css/test.css" />
   <link rel="stylesheet" href="_css/header.css" />
@@ -28,6 +27,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#seller-login-app">Skip to main content</a>
 
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-light bg-light custom-navbar">
@@ -60,13 +60,13 @@
   </nav>
 
   <!-- Login Card -->
-  <div id="seller-login-app" class="seller-login-page">
+  <div id="seller-login-app" class="seller-login-page" v-cloak role="main" tabindex="-1">
     <div class="seller-login-card">
       <img src="images/logo_result.webp" alt="Chasing Dreams Events" class="seller-login-logo" />
       <h1 class="seller-login-title">Seller Login</h1>
       <p class="seller-login-subtitle">Internal access only &mdash; credentials provided by the business</p>
 
-      <div class="seller-login-error" v-if="error">
+      <div class="seller-login-error" v-if="error" role="alert">
         <i class="fa-solid fa-circle-exclamation"></i>
         {{ error }}
       </div>
@@ -106,12 +106,11 @@
     </div>
   </div>
 
-  <script src="_js/integrations/api.js"></script>
-  <script src="_js/pages/seller-login.js"></script>
+  <script defer src="_js/integrations/api.js"></script>
+  <script defer src="_js/pages/seller-login.js"></script>
 
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <!-- Bootstrap 4 script with its matching Popper 1 built in (uses the jQuery loaded above). -->
+  <script defer src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

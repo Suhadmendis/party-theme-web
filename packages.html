@@ -13,8 +13,8 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Event Decor Packages — Balloon Arches &amp; Full Event Styling | Chasing Dreams Events</title>
-  <meta name="description" content="Choose from our curated event decor packages. Balloon arches, full event styling, and customizable add-ons for birthdays, weddings, baby showers, and corporate events in Westchester County, NY.">
+  <title>Event Decor Packages | Chasing Dreams Events</title>
+  <meta name="description" content="Curated event decor packages with balloon arches, styling and add-ons for birthdays, weddings, baby showers and corporate events in Westchester, NY.">
   <meta name="keywords" content="event decor packages, balloon arch packages Westchester, birthday party packages NY, wedding decor package, baby shower decor package, corporate event decor">
   <meta name="theme-color" content="black">
   <link rel="canonical" href="https://partytheme.lk/packages.html">
@@ -28,7 +28,7 @@
   <meta property="og:site_name" content="Chasing Dreams Events">
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Event Decor Packages — Balloon Arches &amp; Full Event Styling | Chasing Dreams Events">
   <meta name="twitter:description" content="Curated event decor packages with balloon arches, full event styling, and customizable add-ons for Westchester County, NY events.">
   <meta name="twitter:image" content="https://partytheme.lk/images/logo_result.webp">
@@ -36,15 +36,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="images/logo_result.webp">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/webp" href="images/logo_result.webp">
 
-  <script src="_js/vendor/slim.min.js"></script>
+  <script defer src="_js/vendor/slim.min.js"></script>
   <link rel="stylesheet" href="_css/bootstrap.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <script src="_js/vendor/axios.min.js"></script>
-  <script src="_js/vendor/vue.js"></script>
-  <script src="_js/data/static-data.js"></script>
+  <script defer src="_js/vendor/vue.js"></script>
 
   <link rel="stylesheet" href="_css/test.css" />
   <link rel="stylesheet" href="_css/header.css" />
@@ -55,6 +54,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#package-section">Skip to main content</a>
 
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-light bg-light custom-navbar">
@@ -83,19 +83,18 @@
           <a class="nav-link" href="cloudinary-structure.html">Cloudinary Folder Structure</a>
         </li>
       </ul>
-      <form class="form-inline justify-content-end">
-        <input id="search-bar" class="form-control custom-width" type="search" placeholder="Search"
-          aria-label="Search" />
+      <form class="form-inline justify-content-end" action="shop.html" method="get" role="search">
+        <label for="search-bar" class="sr-only">Search products</label>
+        <input id="search-bar" name="q" class="form-control custom-width" type="search" placeholder="Search" />
       </form>
     </div>
   </nav>
 
   
-  <div id="package-section">
-    <br><br>
-    <div class="container text-white" v-for="package in PACKAGES">
-      <br><br>
-      <div class="premium-title">{{ package.packageName }}</div>
+  <div id="package-section" role="main" tabindex="-1">
+    <h1 class="packages-heading">Event Decor Packages</h1>
+    <div class="container package-card" v-for="package in PACKAGES" :key="package.packageName">
+      <h2 class="premium-title">{{ package.packageName }}</h2>
 
       <div class="row">
         <div class="col-lg-7 order-lg-1 order-2">
@@ -111,23 +110,24 @@
         </div>
         <div class="offset-lg-1 col-lg-4 order-lg-2 order-1 position-relative">
           <div class="balloon-arch">
-            <img id="package-image" :src="package.imageUrl" :alt="package.packageName ? package.packageName + ' — event decor package' : 'Balloon arch event decor package'" loading="lazy">
+            <img class="package-image" :src="package.imageUrl" :alt="package.packageName ? package.packageName + ' — event decor package' : 'Balloon arch event decor package'" loading="lazy">
           </div>
         </div>
       </div>
       <div class="product-price">LKR {{ package.amount }}.00</div>
-      <br>
+      <a class="package-enquire-btn" :href="enquiryUrl(package)" target="_blank" rel="noopener">
+        Enquire on WhatsApp <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      </a>
     </div>
   </div>
 
-  <script src="_js/integrations/cloudinary.js"></script>
-  <script src="_js/pages/package.js"></script>
+  <script defer src="_js/pages/package.js"></script>
 
   <!-- Footer -->
-  <footer id="footer-app" class="footer">
+  <footer id="footer-app" class="footer" v-cloak>
     <div class="footer-columns">
       <div class="footer-column footer-logo">
-        <img src="images/logo_result.webp" :alt="company.company_name + ' Logo'" />
+        <img src="images/logo_result.webp" alt="Chasing Dreams Events logo" />
         <p>{{ company.description }}</p>
       </div>
       <div class="footer-column footer-center">
@@ -137,23 +137,20 @@
           <li><a href="index.html#about" class="footer-link">About</a></li>
           <li><a href="shop.html" class="footer-link">Shop</a></li>
           <li><a href="packages.html" class="footer-link">Packages</a></li>
-          <li><a href="quotation.html" class="footer-link">Quotation</a></li>
         </ul>
       </div>
       <div class="footer-column">
         <h4>Contact</h4>
-        <div class="contact-info">
-          <i class="fa fa-envelope"></i>
-          <a v-if="company.email" :href="'mailto:' + company.email" class="footer-link">{{ company.email }}</a>
-          <span v-else class="footer-link">Email Us</span>
+        <div class="contact-info" v-if="company.email">
+          <i class="fa fa-envelope" aria-hidden="true"></i>
+          <a :href="'mailto:' + company.email" class="footer-link">{{ company.email }}</a>
         </div>
-        <div class="contact-info">
-          <i class="fa fa-phone"></i>
-          <a v-if="company.phone" :href="'tel:' + company.phone" class="footer-link">{{ company.phone }}</a>
-          <span v-else class="footer-link">Call or Text Us</span>
+        <div class="contact-info" v-if="company.phone">
+          <i class="fa fa-phone" aria-hidden="true"></i>
+          <a :href="'tel:' + company.phone" class="footer-link">{{ company.phone }}</a>
         </div>
-        <div class="contact-info">
-          <i class="fa fa-map-marker"></i> {{ displayAddress }}
+        <div class="contact-info" v-if="displayAddress">
+          <i class="fa fa-map-marker" aria-hidden="true"></i> {{ displayAddress }}
         </div>
         <br>
         <a href="#top" class="to-top-btn">To Top</a>
@@ -169,13 +166,12 @@
     </div>
   </footer>
 
-  <script src="_js/integrations/api.js"></script>
-  <script src="_js/pages/footer.js"></script>
-  <script src="_js/pages/auth-guard.js"></script>
+  <script defer src="_js/integrations/api.js"></script>
+  <script defer src="_js/pages/footer.js"></script>
+  <script defer src="_js/pages/auth-guard.js"></script>
 
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <!-- Bootstrap 4 script with its matching Popper 1 built in (uses the jQuery loaded above). -->
+  <script defer src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

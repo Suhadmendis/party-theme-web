@@ -1,10 +1,13 @@
 new Vue({
   el: '#footer-app',
+  // Starts empty and fills in once loaded, so fallback details never flash.
   data: {
-    company: { ...COMPANY_FALLBACK }
+    company: {},
+    loaded: false
   },
   async created() {
     this.company = await fetchCompanyInfo();
+    this.loaded = true;
   },
   computed: {
     displayAddress() {

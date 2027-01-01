@@ -2,3 +2,6 @@
 images/.DS_Store
 .DS_Store
 .DS_Store
+
+# Per-server settings with passwords and keys (see server/config.local.example.php)
+server/config.local.php

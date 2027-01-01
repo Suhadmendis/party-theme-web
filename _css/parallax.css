@@ -1,5 +1,7 @@
 .parallax {
   background-image: url("../images/hero-bg.jpg");
+  background-image: image-set(url("../images/hero-bg_result5.webp") type("image/webp"), url("../images/hero-bg.jpg") type("image/jpeg"));
+  background-image: -webkit-image-set(url("../images/hero-bg_result5.webp") 1x);
   height: 420px;
   background-attachment: fixed;
   background-position: center;
@@ -71,3 +73,7 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+
+/* Added 2027-01-01: the button is a link; keep it looking like a button. */
+.parallax-button, .parallax-button:hover, .parallax-button:focus { text-decoration: none; color: #fff; }
+.parallax-button-text { display: block; }

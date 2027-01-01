@@ -43,13 +43,31 @@
     if (navbarCollapse) {
       var info = document.createElement('div');
       info.id = 'seller-nav-info';
-      info.innerHTML =
-        '<span class="seller-nav-name"><i class="fa-solid fa-circle-user"></i> ' + sellerName + '</span>' +
-        '<button class="seller-nav-logout" id="seller-logout-btn">Logout</button>';
+      // Build with textContent so a seller name can never add markup to the page.
+      var nameSpan = document.createElement('span');
+      nameSpan.className = 'seller-nav-name';
+      var icon = document.createElement('i');
+      icon.className = 'fa-solid fa-circle-user';
+      icon.setAttribute('aria-hidden', 'true');
+      nameSpan.appendChild(icon);
+      nameSpan.appendChild(document.createTextNode(' ' + sellerName));
+      var logoutBtn = document.createElement('button');
+      logoutBtn.type = 'button';
+      logoutBtn.className = 'seller-nav-logout';
+      logoutBtn.id = 'seller-logout-btn';
+      logoutBtn.textContent = 'Logout';
+      info.appendChild(nameSpan);
+      info.appendChild(logoutBtn);
       navbarCollapse.appendChild(info);
 
       document.getElementById('seller-logout-btn').addEventListener('click', async function () {
-        await signOutSeller();
+        logoutBtn.disabled = true;
+        logoutBtn.textContent = 'Logging out…';
+        var serverEnded = await signOutSeller();
+        if (!serverEnded) {
+          // This browser is logged out either way; say that the server did not confirm.
+          alert('You are logged out on this device, but the server could not be reached to end the session. If this is a shared computer, log in and out again later.');
+        }
         window.location.href = 'index.html';
       });
     }

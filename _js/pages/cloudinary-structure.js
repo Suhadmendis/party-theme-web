@@ -10,7 +10,7 @@ new Vue({
   },
   async created() {
     try {
-      this.folders = await fetchFolders();
+      this.folders = await fetchFolders({ includeHidden: true });
     } catch (e) {
       this.error = 'Failed to load folders. Please try refreshing the page.';
     }
