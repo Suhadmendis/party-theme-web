@@ -31,6 +31,7 @@ Add tests for every change. Adding a package manager or build step needs the own
 | `shop.html` | `_js/pages/script.js` | Category tabs, product grid, search (`?q=` from the navbar search) |
 | `product.html` | `_js/pages/product.js` | One product (`?asset_id=`), event date, WhatsApp booking, share, related items |
 | `packages.html` | `_js/pages/package.js` | Fixed package list with WhatsApp enquiry |
+| `balloon-arches.html`, `backdrops.html`, `light-up-numbers.html` | footer only | Static service pages for search |
 | `quotation.html` | `_js/pages/quotation.js` | Seller only: build, save, find, send and clone quotations |
 | `seller-login.html` | `_js/pages/seller-login.js` | Seller login |
 | `cloudinary-structure.html` | `_js/pages/cloudinary-structure.js` | Seller only: raw Cloudinary folder listing |

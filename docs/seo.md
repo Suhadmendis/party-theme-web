@@ -7,9 +7,12 @@ Each page has a unique title and meta description optimized for party decor / ba
 | Page | Title Focus | Keywords |
 |------|-------------|----------|
 | index.html | Balloon Decor & Party Rentals, Colombo | balloon arch rental, balloon decor Colombo, party rentals Sri Lanka |
-| shop.html | Shop Party Decor Rentals | balloon arch rental, backdrop rental NY, light up numbers, props |
+| shop.html | Shop Party Decor Rentals | balloon arch rental, backdrop rental Sri Lanka, light up numbers, props |
 | packages.html | Event Decor Packages | balloon arch packages, birthday/wedding/baby shower decor |
-| quotation.html | Request a Quote | party decor quote, event rental quote Colombo |
+| balloon-arches.html | Balloon Arches & Garlands in Colombo | balloon arch and garland rental |
+| backdrops.html | Backdrop Rental in Colombo | backdrop rental |
+| light-up-numbers.html | Light-Up Number Rental in Colombo | light-up number rental |
+| quotation.html | noindex — seller tool | — |
 | product.html | Dynamic per product (updated via Vue) | set from product name + description |
 | cloudinary-structure.html | noindex — internal tool | — |
 
@@ -50,7 +53,7 @@ Footer navigation on all pages links to: Home, About (index.html#about), Shop, P
 
 ## Sitemap & robots.txt
 
-- `sitemap.xml` — lists all 5 indexable pages with priority and changefreq
+- `sitemap.xml` — lists the 6 public pages (home, shop, packages and the three service pages); product pages are in `server/sitemap_products.php`
 - `robots.txt` — allows all crawlers, disallows `/cloudinary-structure.html` and `/docs/`, points to sitemap
 
 ## Dynamic SEO (product.html)
@@ -69,3 +72,7 @@ Footer navigation on all pages links to: Home, About (index.html#about), Shop, P
 - Add Review/AggregateRating schema once real reviews are collected
 - Consider adding a dedicated `/blog` or `/services` page with location-specific content
 - Monitor Core Web Vitals via Google Search Console after deployment
+
+## Service pages
+
+`balloon-arches.html`, `backdrops.html` and `light-up-numbers.html` are static HTML, each with Service and BreadcrumbList JSON-LD. They are linked from every footer. They have no prices yet.
