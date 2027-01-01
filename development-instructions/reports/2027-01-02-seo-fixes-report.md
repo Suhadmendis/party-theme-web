@@ -14,3 +14,9 @@ Google was asked to re-read the three indexed pages, `whatsapp_click` is now a k
 - Tests: 52 frontend and 17 backend pass.
 - Not measured: PageSpeed after the change (needs a deploy).
 - Not done: product sitemap (still needs the live settings file).
+
+## After deploy
+- `main` (df65ab7) deployed. `http` and `www` redirect to `https://partytheme.lk`.
+- The three service pages load; indexing requested for each. `sitemap.xml` resubmitted: 6 pages found.
+- PageSpeed mobile: Performance 77 (was 74), LCP 4.5 s, FCP 2.9 s, Speed Index 4.5 s, SEO 100.
+- Catalogue, search and product sitemap still returned 503.
