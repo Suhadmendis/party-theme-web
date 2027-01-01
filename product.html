@@ -66,7 +66,7 @@
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-light bg-light custom-navbar">
     <a id="logo-area" class="navbar-brand" href="index.html">
-      <img id="logo" src="images/logo_result.webp" width="30" height="30" alt="Party Theme Logo" />
+      <img id="logo" src="images/logo_small.webp" width="30" height="30" alt="Party Theme Logo" />
     </a>
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
       aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -100,7 +100,7 @@
   <div id="product" v-cloak role="main" tabindex="-1">
 
     <div class="fullscreen-div" id="fullscreenDiv" v-show="!PRODUCT" role="status" aria-live="polite">
-      <img id="logo-spalsh" src="images/logo_result.webp" alt="" />
+      <img id="logo-spalsh" src="images/logo_small.webp" alt="" />
       <span class="sr-only">Loading product…</span>
     </div>
     <div class="product-top-space"></div>
@@ -136,6 +136,7 @@
                   <br>
 
                   <div class="price" v-if="PRODUCT.data.amount">LKR {{ isNaN(PRODUCT.data.amount) ? PRODUCT.data.amount : Number(PRODUCT.data.amount).toLocaleString('en-US') }}.00</div>
+                  <div class="price" v-else>Price on request</div>
 
                   <p class="date-text">Communicate with the team</p>
 
@@ -192,7 +193,7 @@
   <footer id="footer-app" class="footer" v-cloak>
     <div class="footer-columns">
       <div class="footer-column footer-logo">
-        <img src="images/logo_result.webp" alt="Party Theme logo" />
+        <img src="images/logo_small.webp" alt="Party Theme logo" />
         <p>{{ company.description }}</p>
       </div>
       <div class="footer-column footer-center">

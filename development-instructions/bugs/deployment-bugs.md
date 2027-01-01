@@ -15,6 +15,6 @@ Last updated: 2027-01-01
 ## 2. http:// is not redirected to https://
 **Found:** 2027-01-01
 **Where:** `.htaccess`
-**What:** `http://partytheme.lk/` answers 200.
+**What:** `http://partytheme.lk/` and `www` answer 200 although `.htaccess` had a redirect rule. The rule was split into two on 2027-01-02; check after deploy.
 **Effect:** Visitors can browse without encryption.
-**Status:** Open
+**Status:** In progress

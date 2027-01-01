@@ -1,6 +1,6 @@
 # Suhad Steps Development
 Created: 2027-01-01
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 **Active items: 11**
 
 > Steps Claude cannot do alone. Grouped by what is needed. Owner decisions of 2027-01-01 are in `../reports/2027-01-01-bug-fix-report.md`.
@@ -76,8 +76,8 @@ Last updated: 2027-01-01
 
 ## Monitoring
 
-## 12. Microsoft Clarity and key events
+## 12. Microsoft Clarity
 **Added:** 2027-01-01
-**What:** Sign in to Clarity and create a project; its ID goes in `CLARITY_PROJECT_ID` in `_js/integrations/tracking.js`. Add a short privacy page first, as Clarity records visits. After deploy, mark `whatsapp_click` as a key event in Analytics (property `party-theme`, `G-9GWWDEJLHQ`).
+**What:** Sign in to Clarity and create a project; its ID goes in `CLARITY_PROJECT_ID` in `_js/integrations/tracking.js`. Add a short privacy page first, as Clarity records visits. `whatsapp_click` was marked as a key event on 2027-01-02.
 **Who:** Suhad (sign-in), then Claude
 **Status:** Pending

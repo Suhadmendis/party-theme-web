@@ -63,7 +63,7 @@
   <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-light bg-light custom-navbar">
     <a id="logo-area" class="navbar-brand" href="index.html">
-      <img id="logo" src="images/logo_result.webp" width="30" height="30" alt="Party Theme Logo" />
+      <img id="logo" src="images/logo_small.webp" width="30" height="30" alt="Party Theme Logo" />
     </a>
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
       aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -87,10 +87,6 @@
           <a class="nav-link" href="cloudinary-structure.html">Cloudinary Folder Structure</a>
         </li>
       </ul>
-      <form class="form-inline justify-content-end" action="shop.html" method="get" role="search">
-        <label for="search-bar" class="sr-only">Search products</label>
-        <input id="search-bar" name="q" class="form-control custom-width" type="search" placeholder="Search" />
-      </form>
     </div>
   </nav>
 
@@ -99,7 +95,7 @@
     <section class="promotion-section py-5 text-center">
 
       <div class="fullscreen-div" id="fullscreenDiv" v-show="pageVisibilityLock" role="status">
-        <img id="logo-spalsh" src="images/logo_result.webp" alt="" />
+        <img id="logo-spalsh" src="images/logo_small.webp" alt="" />
         <span class="sr-only">Loading the shop…</span>
       </div>
 
@@ -113,8 +109,10 @@
             type="search" placeholder="Search products" />
         </form>
 
+        <p class="shop-status" v-if="missingItem" role="status">That item is not available right now. Here is what we have.</p>
+
         <div class="folder-name-area" role="tablist" aria-label="Product categories">
-          <button type="button" v-for="name in folderNames" :key="name.name" role="tab"
+          <button type="button" v-for="name in visibleFolders" :key="name.name" role="tab"
             :aria-selected="selectedFolderName == name.name ? 'true' : 'false'"
             :class="selectedFolderName == name.name ? 'folder-name folder-name-active' : 'folder-name'"
             @click="chooseCategory(name.name)">
@@ -156,7 +154,7 @@
   <footer id="footer-app" class="footer" v-cloak>
     <div class="footer-columns">
       <div class="footer-column footer-logo">
-        <img src="images/logo_result.webp" alt="Party Theme logo" />
+        <img src="images/logo_small.webp" alt="Party Theme logo" />
         <p>{{ company.description }}</p>
       </div>
       <div class="footer-column footer-center">

@@ -1,7 +1,7 @@
 # Content and Data Bugs
 Created: 2027-01-02
 Last updated: 2027-01-02
-**Active bugs: 3**
+**Active bugs: 4**
 
 ---
 
@@ -24,4 +24,11 @@ Last updated: 2027-01-02
 **Where:** local `company` table, footer
 **What:** The footer shows "Westchester County", "NY" after the Colombo address, "Chasing Dreams Events" in the copyright, and "Havlock" for Havelock. `database/update-company-2027-01-01.sql` fixes it but also removes the street address; owner to confirm whether to keep the address.
 **Effect:** Wrong details wherever this database is used.
+**Status:** Open
+
+## 4. Most products have no price
+**Found:** 2027-01-02
+**Where:** Cloudinary `amount` metadata
+**What:** 152 of 219 products have none (all Animals, Props, Cake Stands). The page now says "Price on request".
+**Effect:** Visitors must ask for the price.
 **Status:** Open

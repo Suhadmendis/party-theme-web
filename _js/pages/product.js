@@ -88,7 +88,7 @@ if (typeof Vue !== 'undefined' && typeof document !== 'undefined' && document.ge
     },
     async fetchCloudinaryData() {
       const product = this.asset_id ? await fetchProductById(this.asset_id) : null;
-      if (!product) { window.location.replace('shop.html'); return; }
+      if (!product) { window.location.replace('shop.html?missing=1'); return; }
       this.PRODUCT = this.refactorProduct(product);
       this.loading = false;
       if (typeof trackEvent === 'function') trackEvent('view_item', {
