@@ -1,17 +1,11 @@
 # SEO Development
 Created: 2027-01-01
 Last updated: 2027-01-02
-**Active items: 5**
+**Active items: 4**
 
 Findings are in `../reports/2027-01-01-seo-analysis-report.md`. The missing live settings file is step 1 in `suhad-steps-development.md`.
 
 ---
-
-## 2. Redirect to one address
-**Added:** 2027-01-01
-**What:** Add `.htaccess` rules sending `http://` and `www` to `https://partytheme.lk/`, with tests; then deploy.
-**Why:** Four addresses serve the same pages.
-**Status:** Rule and test written 2027-01-02; waiting for deploy, then check all four addresses
 
 ## 3. Submit the product sitemap
 **Added:** 2027-01-01
