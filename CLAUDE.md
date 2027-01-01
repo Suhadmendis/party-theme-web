@@ -29,7 +29,7 @@ Add tests for every change. Adding a package manager or build step needs the own
 
 | Page | Script | Notes |
 |------|--------|-------|
-| `index.html` | `_js/pages/index.js` | Hero, featured products (first 6), reviews, FAQ; `_js/seasonal/seasonal.js` adds December snow |
+| `index.html` | `_js/pages/index.js` | Hero, featured products (first 6), FAQ; `_js/seasonal/seasonal.js` adds December snow |
 | `shop.html` | `_js/pages/script.js` | Category tabs, product grid, search (`?q=` from the navbar search) |
 | `product.html` | `_js/pages/product.js` | One product (`?asset_id=`), event date, WhatsApp booking, share, related items |
 | `packages.html` | `_js/pages/package.js` | Fixed package list with WhatsApp enquiry |

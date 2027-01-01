@@ -3,39 +3,6 @@ new Vue({
   data: {
     offer_title: "Featured Decor",
     fetchedData: [],
-    SELECTED_TESTIMONIALS: null,
-    TESTIMONIALS: [
-      {
-        id: 1,
-        rating: 5,
-        testimonial: "Party Theme made our daughter's birthday unforgettable! The balloon arch was stunning and exactly what we envisioned. Setup was seamless and the team was so professional.",
-        name: "Client One"
-      },
-      {
-        id: 2,
-        rating: 5,
-        testimonial: "The service was exceptional! Every interaction was delightful, and the products exceeded my expectations. I can't recommend this enough!",
-        name: "Client Two"
-      },
-      {
-        id: 3,
-        rating: 4,
-        testimonial: "Great quality and fast shipping! The team was very helpful in answering my questions. Will definitely order again.",
-        name: "Client Three"
-      },
-      {
-        id: 4,
-        rating: 5,
-        testimonial: "Absolutely love the variety of options available! Each item is crafted with care, making every purchase a joy.",
-        name: "Client Four"
-      },
-      {
-        id: 5,
-        rating: 5,
-        testimonial: "A fantastic experience from start to finish. The attention to detail is remarkable, and I appreciate the personalized service.",
-        name: "Client Five"
-      }
-    ],
     faqItems: [
       {
         id: 1,
@@ -59,16 +26,8 @@ new Vue({
   },
   created() {
     this.fetchCloudinaryData();
-    this.select_testimonial(1);
   },
   methods: {
-    select_testimonial(id) {
-      this.SELECTED_TESTIMONIALS = this.TESTIMONIALS.find(t => t.id === id);
-    },
-    navigate_testimonial(direction, id) {
-      if (direction === "P") this.select_testimonial(id - 1);
-      if (direction === "N") this.select_testimonial(id + 1);
-    },
     toggleFaq(id) {
       this.faqItems.forEach(item => {
         if (item.id === id) item.open = !item.open;

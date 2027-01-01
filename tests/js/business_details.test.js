@@ -32,3 +32,7 @@ test('home page structured data is valid JSON', () => {
   assert.strictEqual(blocks.length, 3);
   blocks.forEach((b) => JSON.parse(b[1]));
 });
+
+test('the home page shows no placeholder reviews', () => {
+  for (const f of ['index.html', '_js/pages/index.js']) assert.doesNotMatch(read(f), /testimonial|Client One/i, f);
+});

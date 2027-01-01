@@ -132,7 +132,6 @@
   <link rel="stylesheet" href="_css/about.css?v=ac5a2cb0" />
   <link rel="stylesheet" href="_css/stripe-information.css?v=f200ffa2" />
   <link rel="stylesheet" href="_css/parallax.css?v=6ad271e7" />
-  <link rel="stylesheet" href="_css/testimonial.css?v=847543bb" />
   <link rel="stylesheet" href="_css/explore-options.css?v=fc077d0f" />
   <script type="application/ld+json">
 {
@@ -290,30 +289,6 @@
       </div>
     </section>
 
-    <!-- Testimonials -->
-    <section class="testimonial-section">
-      <div class="testimonial-area">
-        <h2>Kind Words From Clients</h2>
-        <div class="stars" role="img" :aria-label="SELECTED_TESTIMONIALS.rating + ' out of 5 stars'">
-          <span v-for="star in SELECTED_TESTIMONIALS.rating" aria-hidden="true">&#9733;</span>
-        </div>
-        <p class="testimonial-text" aria-live="polite">
-          "{{ SELECTED_TESTIMONIALS.testimonial }}"
-        </p>
-        <p class="client-name">- {{ SELECTED_TESTIMONIALS.name }}</p>
-        <div class="arrow-area">
-          <button type="button" class="arrow" @click="navigate_testimonial('P', SELECTED_TESTIMONIALS.id)"
-            v-if="SELECTED_TESTIMONIALS.id != 1" aria-label="Previous review">
-            <span aria-hidden="true">&#8592;</span>
-          </button>
-          <button type="button" class="arrow" @click="navigate_testimonial('N', SELECTED_TESTIMONIALS.id)"
-            v-if="SELECTED_TESTIMONIALS.id != TESTIMONIALS.length" aria-label="Next review">
-            <span aria-hidden="true">&#8594;</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
     <!-- Parallax CTA -->
     <div class="parallax">
       <div class="container content">
@@ -403,7 +378,7 @@
 
   <script defer src="_js/seasonal/seasonal.js?v=6a47be26"></script>
   <script defer src="_js/integrations/cloudinary.js?v=6d0a3b46"></script>
-  <script defer src="_js/pages/index.js?v=4ae492e2"></script>
+  <script defer src="_js/pages/index.js?v=5834a686"></script>
 
   <!-- Footer -->
   <footer id="footer-app" class="footer" v-cloak>
