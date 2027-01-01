@@ -57,7 +57,7 @@ Last updated: 2027-01-02
 
 ## 9. Send real customer reviews (website bug 14)
 **Added:** 2027-01-01
-**What:** Send real customer messages and the names they allow. Claude puts them in place of the "Client One" to "Client Five" entries.
+**What:** Send real customer messages and the names they allow. The placeholder review section was removed on 2027-01-02; Claude adds a new one with the real messages.
 **Who:** Suhad
 **Status:** Pending
 
