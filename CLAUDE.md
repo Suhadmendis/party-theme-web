@@ -19,6 +19,8 @@ No password, key or secret may be written into tracked files: the GitHub reposit
 - Backend: `php tests/php/run.php` (plain PHP, no extra tools).
 - Frontend: `node --test tests/js/*.test.js` (Node's built-in runner). This also compiles every page's Vue markup.
 
+After changing a file in `_js/` or `_css/`, run `node tools/version-assets.js`: pages address these files with a `?v=` fingerprint so browsers do not mix old scripts with new pages.
+
 Add tests for every change. Adding a package manager or build step needs the owner's approval.
 
 ## Architecture
