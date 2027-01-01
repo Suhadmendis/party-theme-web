@@ -76,3 +76,15 @@ Footer navigation on all pages links to: Home, About (index.html#about), Shop, P
 ## Service pages
 
 `balloon-arches.html`, `backdrops.html` and `light-up-numbers.html` are static HTML, each with Service and BreadcrumbList JSON-LD. They are linked from every footer. They have no prices yet.
+
+## Keyword pages (2027-01-02)
+
+`birthday-decorations.html`, `baby-shower-decorations.html`, `gender-reveal-decorations.html` and `bride-to-be-decorations.html` follow the service page layout. Searches and the plan are in `seo-keywords.md`.
+
+## Rich data (2027-01-02)
+
+- Product pages add Product and BreadcrumbList data from `_js/pages/product.js`; a price is stated only when the product has one.
+- Keyword pages carry visible questions with matching FAQPage data. Google shows FAQ results for few sites, so the visible answers matter more than the markup.
+- `images/share.jpg` (1200x630) is the sharing preview for public pages.
+- Font stylesheets load without blocking the page.
+- Review stars are left out on purpose: the home page testimonials are placeholders.

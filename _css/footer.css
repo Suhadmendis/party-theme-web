@@ -22,7 +22,7 @@
   padding: 20px;
 }
 
-.footer .footer-column h4 {
+.footer .footer-column .footer-heading {
   font-size: 16px;
   text-transform: uppercase;
   color: #dbdbdb;

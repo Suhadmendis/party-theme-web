@@ -15,7 +15,7 @@ test('WhatsApp, phone and share links become events', () => {
 });
 
 test('public pages load tracking and skip local visits; seller pages do not track', () => {
-  for (const f of ['index.html', 'shop.html', 'product.html', 'packages.html', 'balloon-arches.html', 'backdrops.html', 'light-up-numbers.html']) {
+  for (const f of ['index.html', 'shop.html', 'product.html', 'packages.html', 'balloon-arches.html', 'backdrops.html', 'light-up-numbers.html', 'birthday-decorations.html', 'baby-shower-decorations.html', 'gender-reveal-decorations.html', 'bride-to-be-decorations.html']) {
     assert.match(read(f), /_js\/integrations\/tracking\.js/, f);
     assert.match(read(f), /ga-disable-G-9GWWDEJLHQ/, f);
   }

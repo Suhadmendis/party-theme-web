@@ -1,17 +1,11 @@
 # SEO Development
 Created: 2027-01-01
 Last updated: 2027-01-02
-**Active items: 4**
+**Active items: 3**
 
 Findings are in `../reports/2027-01-01-seo-analysis-report.md`. The missing live settings file is step 1 in `suhad-steps-development.md`.
 
 ---
-
-## 3. Submit the product sitemap
-**Added:** 2027-01-01
-**What:** Once it returns 200, submit `https://partytheme.lk/server/sitemap_products.php` in Search Console.
-**Why:** Product pages are not offered to Google.
-**Status:** Pending
 
 ## 4. Build up the Google Business Profile
 **Added:** 2027-01-01
