@@ -75,7 +75,8 @@ test('every public page is in sitemap.xml, and no hidden page is', () => {
 
 test('service pages link to each other, and shop, packages and product link to them', () => {
   const services = ['birthday-decorations.html', 'baby-shower-decorations.html', 'gender-reveal-decorations.html',
-    'bride-to-be-decorations.html', 'balloon-arches.html', 'backdrops.html', 'light-up-numbers.html'];
+    'bride-to-be-decorations.html', 'balloon-arches.html', 'backdrops.html', 'light-up-numbers.html',
+    'engagement-decorations.html', 'wedding-decorations.html', 'kids-party-themes.html'];
   for (const f of services.concat(['shop.html', 'packages.html', 'product.html'])) {
     const main = read(f).split('<footer')[0];
     for (const other of services.filter((s) => s !== f)) assert.ok(main.includes(`href="${other}"`), f + ' -> ' + other);
@@ -84,7 +85,8 @@ test('service pages link to each other, and shop, packages and product link to t
 
 test('each service page has a WhatsApp button near the top and at the end', () => {
   for (const f of ['birthday-decorations.html', 'balloon-arches.html', 'backdrops.html', 'light-up-numbers.html',
-    'baby-shower-decorations.html', 'gender-reveal-decorations.html', 'bride-to-be-decorations.html']) {
+    'baby-shower-decorations.html', 'gender-reveal-decorations.html', 'bride-to-be-decorations.html',
+    'engagement-decorations.html', 'wedding-decorations.html', 'kids-party-themes.html']) {
     assert.strictEqual((read(f).match(/class="package-enquire-btn"[^>]*href="https:\/\/wa\.me\/94763755585/g) || []).length, 2, f);
   }
 });

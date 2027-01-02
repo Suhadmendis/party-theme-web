@@ -74,3 +74,13 @@ function product_page_html(string $html, array $meta): string
     }
     return $html;
 }
+
+// What the catalogue's reply says: the resources, an empty list for an ID it does
+// not have (it answers 400 "Illegal ids"), or null when it could not be asked.
+function product_page_lookup(int $status, $reply): ?array
+{
+    if (!is_array($reply)) return null;
+    if ($status >= 200 && $status < 300) return $reply;
+    $error = (string)($reply['error']['message'] ?? '');
+    return $status === 400 && stripos($error, 'Illegal ids') !== false ? ['resources' => []] : null;
+}

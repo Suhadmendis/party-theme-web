@@ -41,3 +41,11 @@ test('htaccess sends product pages through the server', function () {
     $ht = file_get_contents(dirname(__DIR__, 2) . '/.htaccess');
     assert_true(str_contains($ht, 'RewriteRule ^product\.html$ server/product_page.php [L]'), 'rule missing');
 });
+
+test('an ID the catalogue does not have counts as missing, other failures do not', function () {
+    assert_same(['resources' => []], product_page_lookup(400, ['error' => ['message' => 'Illegal ids given']]));
+    assert_same(['resources' => []], product_page_lookup(200, ['resources' => []]));
+    assert_same(null, product_page_lookup(400, ['error' => ['message' => 'Something else']]));
+    assert_same(null, product_page_lookup(401, ['error' => ['message' => 'Invalid credentials']]));
+    assert_same(null, product_page_lookup(0, null));
+});

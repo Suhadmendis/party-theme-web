@@ -23,9 +23,8 @@ if ($data === null && CLOUDINARY_CLOUD_NAME !== '' && CLOUDINARY_API_KEY !== '' 
     $base = 'https://api.cloudinary.com/v1_1/' . rawurlencode(CLOUDINARY_CLOUD_NAME);
     $params = http_build_query(['asset_ids' => [$assetId], 'metadata' => 'true']);
     [$body, $status] = http_request("$base/resources/by_asset_ids?$params", [CURLOPT_HTTPHEADER => ["Authorization: $auth"]]);
-    $reply = json_decode($body, true);
-    if ($status >= 200 && $status < 300 && is_array($reply)) {
-        $data = $reply;
+    $data = product_page_lookup((int)$status, json_decode($body, true));
+    if ($data !== null) {
         cache_put('product|' . $assetId, $data);
     }
 }

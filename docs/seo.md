@@ -40,7 +40,7 @@ Each indexable page has `<link rel="canonical" href="https://partytheme.lk/[page
 
 ## Heading Hierarchy
 
-- index.html: H1 (sr-only, SEO-facing) → H2 (section headings) → H3 (sub-headings)
+- index.html: H1 is the line above the slogan ("Party Decorations & Rentals in Colombo"), then H2 and H3 headings
 - Other pages follow Bootstrap card `h5` patterns; H1 is the page-level title where present.
 
 ## Image Optimization
@@ -92,6 +92,10 @@ Each indexable page has `<link rel="canonical" href="https://partytheme.lk/[page
 
 `birthday-decorations.html`, `baby-shower-decorations.html`, `gender-reveal-decorations.html` and `bride-to-be-decorations.html` follow the service page layout. Searches and the plan are in `seo-keywords.md`.
 
+## Rental and occasion pages (2027-01-02)
+
+The business both decorates events and rents out decor items, so occasion pages target both. `engagement-decorations.html`, `wedding-decorations.html` and `kids-party-themes.html` were added, and the birthday, baby shower, gender reveal and bride to be pages gained an "Items you can rent" list. Items named on these pages must exist in the catalogue.
+
 ## Rich data (2027-01-02)
 
 - Product pages add BreadcrumbList data from `_js/pages/product.js`, and Product data only when the product has a price in Cloudinary. Google reports Product data without a price, review or rating as a critical error (Search Console mail, 2027-01-02), and there are no real reviews yet.
@@ -99,3 +103,7 @@ Each indexable page has `<link rel="canonical" href="https://partytheme.lk/[page
 - `images/share.jpg` (1200x630) is the sharing preview for public pages.
 - Font stylesheets load without blocking the page.
 - Review stars are left out on purpose: the home page testimonials are placeholders.
+
+## Missing products and home links (2027-01-02)
+
+An ID the catalogue does not have gets HTTP 404 and noindex (Cloudinary answers 400 "Illegal ids" for it). Links to the home page use `./`, matching its canonical `https://partytheme.lk/`.
