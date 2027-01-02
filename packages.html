@@ -132,19 +132,19 @@
   <div id="package-section" role="main" tabindex="-1">
     <h1 class="packages-heading">Event Decor Packages</h1>
     <div class="container package-card" v-for="package in PACKAGES" :key="package.packageName">
-      <h2 class="premium-title">{{ package.packageName }}</h2>
+      <h2 class="premium-title" v-text="package.packageName"></h2>
 
       <div class="row">
         <div class="col-lg-7 order-lg-1 order-2">
           <ul class="product-details list-unstyled">
             <li><strong>Design:</strong> Features a vibrant, enchanted garden scene with flowers, butterflies,
               and fairy lights</li>
-            <li><strong>Material:</strong> {{ package.material }}</li>
+            <li><strong>Material:</strong> <span v-text="package.material"></span></li>
             <li><strong>Dimensions:</strong> 7 feet by 5 feet</li>
             <li><strong>Available AddOns:</strong> </li>
-            <li style="margin-left: 20px; margin-bottom: 2px" v-for="addOn in package.availableAddOns">{{ addOn }}</li>
+            <li style="margin-left: 20px; margin-bottom: 2px" v-for="addOn in package.availableAddOns" v-text="addOn"></li>
           </ul>
-          <p>{{ package.description }}</p>
+          <p v-text="package.description"></p>
         </div>
         <div class="offset-lg-1 col-lg-4 order-lg-2 order-1 position-relative">
           <div class="balloon-arch">
@@ -152,7 +152,7 @@
           </div>
         </div>
       </div>
-      <div class="product-price">LKR {{ isNaN(package.amount) ? package.amount : Number(package.amount).toLocaleString('en-US') }}.00</div>
+      <div class="product-price" v-text="'LKR ' + (isNaN(package.amount) ? package.amount : Number(package.amount).toLocaleString('en-US')) + '.00'"></div>
       <a data-track="package" :data-track-item="package.packageName" class="package-enquire-btn" :href="enquiryUrl(package)" target="_blank" rel="noopener">
         Enquire on WhatsApp <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
       </a>
@@ -162,11 +162,11 @@
   <script defer src="_js/pages/package.js?v=7d5f0d30"></script>
 
   <!-- Footer -->
-  <footer id="footer-app" class="footer" v-cloak>
+  <footer id="footer-app" class="footer">
     <div class="footer-columns">
       <div class="footer-column footer-logo">
         <img src="images/logo_small.webp" alt="Party Theme logo" />
-        <p>{{ company.description }}</p>
+        <p v-text="company.description">We provide luxury balloon decor for birthdays, bridal and baby showers, gender reveals, corporate events, and more. Serving Colombo and surrounding areas.</p>
       </div>
       <div class="footer-column footer-center">
         <h2 class="footer-heading">Navigate</h2>
@@ -186,16 +186,18 @@
       </div>
       <div class="footer-column">
         <h2 class="footer-heading">Contact</h2>
-        <div class="contact-info" v-if="company.email">
-          <i class="fa fa-envelope" aria-hidden="true"></i>
-          <a :href="'mailto:' + company.email" class="footer-link">{{ company.email }}</a>
-        </div>
+        <template v-if="company.email">
+          <div class="contact-info">
+            <i class="fa fa-envelope" aria-hidden="true"></i>
+            <a :href="'mailto:' + company.email" class="footer-link" v-text="company.email"></a>
+          </div>
+        </template>
         <div class="contact-info" v-if="company.phone">
           <i class="fa fa-phone" aria-hidden="true"></i>
-          <a :href="'tel:' + company.phone" class="footer-link">{{ company.phone }}</a>
+          <a :href="'tel:' + company.phone" class="footer-link" v-text="company.phone">076 3755 585</a>
         </div>
         <div class="contact-info" v-if="displayAddress">
-          <i class="fa fa-map-marker" aria-hidden="true"></i> {{ displayAddress }}
+          <i class="fa fa-map-marker" aria-hidden="true"></i> <span v-text="displayAddress">Havelock Town, Colombo</span>
         </div>
         <br>
         <a href="#top" class="to-top-btn">To Top</a>
@@ -207,13 +209,13 @@
       <span class="footer-seller-sep">·</span>
       <a href="seller-login.html" class="footer-seller-login">Seller Login</a>
       <br />
-      &copy; {{ company.company_name }}
+      &copy; <span v-text="company.company_name">Party Theme</span>
     </div>
   </footer>
 
   <script defer src="_js/integrations/api.js?v=ea0056d9"></script>
   <script defer src="_js/integrations/tracking.js?v=d55499e2"></script>
-  <script defer src="_js/pages/footer.js?v=9f948de8"></script>
+  <script defer src="_js/pages/footer.js?v=483ed056"></script>
   <script defer src="_js/pages/auth-guard.js?v=c9482414"></script>
 
   <!-- Bootstrap 4 script with its matching Popper 1 built in (uses the jQuery loaded above). -->

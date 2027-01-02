@@ -303,8 +303,9 @@
     <!-- Special Offers (max 6 items) -->
     <section class="promotion-section promotion-section-auto py-5 text-center">
       <div class="container">
-        <h2 class="mb-4">{{ offer_title }}</h2>
-        <div v-if="fetchedData.length" class="row">
+        <h2 class="mb-4" v-text="offer_title">Featured Decor</h2>
+        <template v-if="fetchedData.length">
+        <div class="row">
           <div v-for="product in fetchedData" :key="product.asset_id" class="col-md-4 mb-4">
             <div class="card border-0 shadow product-card">
               <a :href="productUrl(product.asset_id)" class="product-card-link">
@@ -312,9 +313,9 @@
               </a>
               <div class="card-body">
                 <h3 class="card-title h5">
-                  <a :href="productUrl(product.asset_id)" class="product-card-title-link">{{ product.name || 'Party Decor Item' }}</a>
+                  <a :href="productUrl(product.asset_id)" class="product-card-title-link" v-text="product.name || 'Party Decor Item'"></a>
                 </h3>
-                <p class="card-text">{{ shortDescription(product) }}</p>
+                <p class="card-text" v-text="shortDescription(product)"></p>
                 <div class="product-view-button-area">
                   <a class="product-view-button" :href="productUrl(product.asset_id)" :aria-label="'View ' + (product.name || 'this item')">
                     <i class="fa-solid fa-eye" aria-hidden="true"></i>
@@ -324,6 +325,7 @@
             </div>
           </div>
         </div>
+        </template>
       </div>
     </section>
 
@@ -331,30 +333,31 @@
     <section id="faq" class="container my-5">
       <h2 class="text-center mb-4">Frequently Asked Questions</h2>
       <div class="faq-list">
-        <div
-          v-for="item in faqItems"
-          :key="item.id"
-          class="faq-item"
-          :class="{ 'faq-item--open': item.open }"
-        >
-          <button
-            class="faq-question"
-            :id="'faq-btn-' + item.id"
-            @click="toggleFaq(item.id)"
-            :aria-expanded="item.open.toString()"
-            :aria-controls="'faq-panel-' + item.id"
-          >
-            <span>{{ item.question }}</span>
-            <i class="fa-solid fa-chevron-down faq-chevron"></i>
+        <div class="faq-item" :class="{ 'faq-item--open': faqItems[0].open }">
+          <button class="faq-question" id="faq-btn-1" @click="toggleFaq(1)" :aria-expanded="faqItems[0].open.toString()" aria-controls="faq-panel-1">
+            <span>What areas do you serve for balloon decor and party rentals?</span>
+            <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
           </button>
-          <div
-            class="faq-answer"
-            v-show="item.open"
-            :id="'faq-panel-' + item.id"
-            role="region"
-            :aria-labelledby="'faq-btn-' + item.id"
-          >
-            <div class="faq-answer-inner" v-html="item.answer"></div>
+          <div class="faq-answer" v-show="faqItems[0].open" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+            <div class="faq-answer-inner">We are based in Havelock Town, Colombo and serve Colombo and surrounding areas. Contact us to confirm availability for your specific location.</div>
+          </div>
+        </div>
+        <div class="faq-item" :class="{ 'faq-item--open': faqItems[1].open }">
+          <button class="faq-question" id="faq-btn-2" @click="toggleFaq(2)" :aria-expanded="faqItems[1].open.toString()" aria-controls="faq-panel-2">
+            <span>What types of events do you provide decor for?</span>
+            <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="faq-answer" v-show="faqItems[1].open" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+            <div class="faq-answer-inner">We provide balloon decor and party rentals for birthdays, bridal showers, baby showers, gender reveals, weddings, corporate events, and more.</div>
+          </div>
+        </div>
+        <div class="faq-item" :class="{ 'faq-item--open': faqItems[2].open }">
+          <button class="faq-question" id="faq-btn-3" @click="toggleFaq(3)" :aria-expanded="faqItems[2].open.toString()" aria-controls="faq-panel-3">
+            <span>How do I book a balloon arch or event decor package?</span>
+            <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="faq-answer" v-show="faqItems[2].open" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+            <div class="faq-answer-inner">Browse our <a href="shop.html">Shop</a> or <a href="packages.html">Packages</a> page, select the items you want, and contact us on WhatsApp to confirm your booking.</div>
           </div>
         </div>
       </div>
@@ -378,14 +381,14 @@
 
   <script defer src="_js/seasonal/seasonal.js?v=6a47be26"></script>
   <script defer src="_js/integrations/cloudinary.js?v=6d0a3b46"></script>
-  <script defer src="_js/pages/index.js?v=5834a686"></script>
+  <script defer src="_js/pages/index.js?v=00064c8a"></script>
 
   <!-- Footer -->
-  <footer id="footer-app" class="footer" v-cloak>
+  <footer id="footer-app" class="footer">
     <div class="footer-columns">
       <div class="footer-column footer-logo">
         <img src="images/logo_small.webp" alt="Party Theme logo" width="300" height="300" />
-        <p>{{ company.description }}</p>
+        <p v-text="company.description">We provide luxury balloon decor for birthdays, bridal and baby showers, gender reveals, corporate events, and more. Serving Colombo and surrounding areas.</p>
       </div>
       <div class="footer-column footer-center">
         <h2 class="footer-heading">Navigate</h2>
@@ -405,16 +408,18 @@
       </div>
       <div class="footer-column">
         <h2 class="footer-heading">Contact</h2>
-        <div class="contact-info" v-if="company.email">
-          <i class="fa fa-envelope" aria-hidden="true"></i>
-          <a :href="'mailto:' + company.email" class="footer-link">{{ company.email }}</a>
-        </div>
+        <template v-if="company.email">
+          <div class="contact-info">
+            <i class="fa fa-envelope" aria-hidden="true"></i>
+            <a :href="'mailto:' + company.email" class="footer-link" v-text="company.email"></a>
+          </div>
+        </template>
         <div class="contact-info" v-if="company.phone">
           <i class="fa fa-phone" aria-hidden="true"></i>
-          <a :href="'tel:' + company.phone" class="footer-link">{{ company.phone }}</a>
+          <a :href="'tel:' + company.phone" class="footer-link" v-text="company.phone">076 3755 585</a>
         </div>
         <div class="contact-info" v-if="displayAddress">
-          <i class="fa fa-map-marker" aria-hidden="true"></i> {{ displayAddress }}
+          <i class="fa fa-map-marker" aria-hidden="true"></i> <span v-text="displayAddress">Havelock Town, Colombo</span>
         </div>
         <br>
         <a href="#top" class="to-top-btn">To Top</a>
@@ -426,13 +431,13 @@
       <span class="footer-seller-sep">·</span>
       <a href="seller-login.html" class="footer-seller-login">Seller Login</a>
       <br />
-      &copy; {{ company.company_name }}
+      &copy; <span v-text="company.company_name">Party Theme</span>
     </div>
   </footer>
 
   <script defer src="_js/integrations/api.js?v=ea0056d9"></script>
   <script defer src="_js/integrations/tracking.js?v=d55499e2"></script>
-  <script defer src="_js/pages/footer.js?v=9f948de8"></script>
+  <script defer src="_js/pages/footer.js?v=483ed056"></script>
   <script defer src="_js/pages/auth-guard.js?v=c9482414"></script>
 
   <!-- Bootstrap 4 script with its matching Popper 1 built in (uses the jQuery loaded above). -->
