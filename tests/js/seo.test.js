@@ -32,7 +32,8 @@ test('fixed images on the home page declare their size', () => {
 });
 
 const services = ['balloon-arches.html', 'backdrops.html', 'light-up-numbers.html',
-    'birthday-decorations.html', 'baby-shower-decorations.html', 'gender-reveal-decorations.html', 'bride-to-be-decorations.html'];
+    'birthday-decorations.html', 'baby-shower-decorations.html', 'gender-reveal-decorations.html', 'bride-to-be-decorations.html',
+    'engagement-decorations.html', 'wedding-decorations.html', 'kids-party-themes.html'];
 
 test('each service page is in the sitemap, linked from the home page and self-canonical', () => {
     for (const page of services) {
@@ -88,4 +89,33 @@ test('a long product description is cut between words', () => {
     const text = s.productStructuredData({ asset_id: 'a', metadata: { name: 'Prop', description: words, amount: 900 } })['@graph'][0].description;
     assert.ok(text.length <= 155);
     assert.match(text, /lavender…$/);
+});
+
+test('occasion pages say the items can be rented', () => {
+    for (const page of services.slice(3)) {
+        const main = read(page).split('<footer')[0];
+        assert.match(main, /<title>[^<]*Rent/, page);
+        assert.match(main, /<a href="shop\.html">rental shop<\/a>/, page);
+    }
+});
+
+test('the home page heading says what is offered and where', () => {
+    const html = read('index.html');
+    assert.strictEqual(html.match(/<h1[\s>]/g).length, 1);
+    assert.match(html, /<h1[^>]*>Party Decorations &amp; Rentals in Colombo<\/h1>/);
+});
+
+test('home links use the canonical address', () => {
+    for (const page of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
+        assert.doesNotMatch(read(page), /href="index\.html/, page);
+    }
+});
+
+test('occasion links are styled cards, each with an icon', () => {
+    assert.match(read('_css/test.css'), /\.occasion-grid\s*\{[^}]*display:\s*grid/);
+    for (const page of ['index.html', 'shop.html', 'packages.html', 'product.html']) {
+        const grid = read(page).match(/<ul class="occasion-grid">[\s\S]*?<\/ul>/)[0];
+        const links = grid.match(/<a class="occasion-link" href="[a-z-]+\.html"><i class="fa-solid fa-[a-z-]+" aria-hidden="true"><\/i><span>/g);
+        assert.strictEqual(links.length, 10, page);
+    }
 });

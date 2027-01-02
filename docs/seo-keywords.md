@@ -37,6 +37,18 @@ Collected 2027-01-02 from Google search suggestions set to Sri Lanka (`gl=lk`). 
 - "kids party frock / dress" searches are about clothes: not our customers.
 - The Sinhala phrase tried returned no suggestions; Tamil returned two. This does not show that nobody searches in those languages.
 
+## Second pass (2027-01-02)
+
+The business decorates events **and rents out decor items**. Target both; not items for sale.
+
+Google Trends, Sri Lanka, past 12 months (relative interest only): backdrop, birthday decoration and bride to be were highest; baby shower low; party, balloon, balloon arch, gender reveal and surprise decoration very low. "backdrop" and "bride to be" are broad words. Rising birthday themes over 5 years: cricket, space, pink, Cocomelon.
+
+A wider suggestion sweep also showed engagement decorations (Sri Lanka, Colombo, Kandy, Kurunegala), wedding decoration packages and price lists, and "party items" with town names (Nugegoda, Maharagama, Malabe, Dehiwala, Mount Lavinia, Moratuwa, Wattala, Kiribathgoda).
+
+| Done (not deployed) | Waiting for the owner |
+|---------------------|-----------------------|
+| Engagement, wedding and kids theme pages; rental lists on occasion pages | LKR prices; delivery areas by town; cricket, space or Cocomelon props, if any |
+
 ## Raw suggestions
 
 ### balloon decoration
