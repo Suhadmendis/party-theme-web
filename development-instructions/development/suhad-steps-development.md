@@ -1,7 +1,7 @@
 # Suhad Steps Development
 Created: 2027-01-01
 Last updated: 2027-01-02
-**Active items: 10**
+**Active items: 15**
 
 > Steps Claude cannot do alone. Grouped by what is needed. Owner decisions of 2027-01-01 are in `../reports/2027-01-01-bug-fix-report.md`.
 
@@ -73,4 +73,37 @@ Last updated: 2027-01-02
 **Added:** 2027-01-01
 **What:** Sign in to Clarity and create a project; its ID goes in `CLARITY_PROJECT_ID` in `_js/integrations/tracking.js`. Add a short privacy page first, as Clarity records visits. `whatsapp_click` was marked as a key event on 2027-01-02.
 **Who:** Suhad (sign-in), then Claude
+**Status:** Pending
+
+## SEO (from `docs/seo-master-plan.md`, added 2027-01-02)
+
+## 13. Build up the Google Business Profile
+**Added:** 2027-01-01 (moved from `seo-development.md` item 4 on 2027-01-02)
+**What:** Fill in the business name, service area, phone, website, hours, category and services exactly as the site shows them; add photos of real setups and regular updates; decide whether to show the street address. After each event, send the customer the review link, so reviews build up over time. Never buy reviews. Plan section 9.
+**Why:** Map results come above web results for local searches.
+**Who:** Suhad (Google account)
+**Status:** Pending
+
+## 14. Check Search Console each month
+**Added:** 2027-01-02
+**What:** Look at page indexing errors, Core Web Vitals, manual actions and security issues, and export the queries and pages report. Send Claude the queries at positions 4 to 20 and those with many impressions but few clicks; Claude then improves those pages' titles, descriptions and content. Plan sections 1.2 and 15.
+**Who:** Suhad (Google account), then Claude
+**Status:** Pending
+
+## 15. Send real photos of past work
+**Added:** 2027-01-02
+**What:** Original photos of setups for each service (birthday, balloon arches, backdrops, light-up numbers, baby shower, gender reveal, bride to be, events), each with a line on the theme, colours and place. Claude names, sizes and places them. Plan sections 8 and 14.
+**Who:** Suhad
+**Status:** Pending
+
+## 16. Send prices, inclusions and service areas for the service pages
+**Added:** 2027-01-02
+**What:** For each service: starting price or range in LKR (or say prices stay off the site), what is included, areas served and any delivery charge, how far ahead to book. Claude writes these into the pages. Plan sections 4 and 14.
+**Who:** Suhad
+**Status:** Pending
+
+## 17. Build local partnerships and links
+**Added:** 2027-01-02
+**What:** Reach out to event and wedding planners, photographers, venues and Sri Lankan event directories with real editorial value, and ask to be listed or linked. Avoid paid link schemes and mass directory submissions. Claude can draft the messages. Plan sections 9 and 10.
+**Who:** Suhad
 **Status:** Pending
