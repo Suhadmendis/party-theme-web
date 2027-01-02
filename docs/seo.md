@@ -94,7 +94,7 @@ Each indexable page has `<link rel="canonical" href="https://partytheme.lk/[page
 
 ## Rich data (2027-01-02)
 
-- Product pages add Product and BreadcrumbList data from `_js/pages/product.js`; a price is stated only when the product has one.
+- Product pages add BreadcrumbList data from `_js/pages/product.js`, and Product data only when the product has a price in Cloudinary. Google reports Product data without a price, review or rating as a critical error (Search Console mail, 2027-01-02), and there are no real reviews yet.
 - Keyword pages carry visible questions with matching FAQPage data. Google shows FAQ results for few sites, so the visible answers matter more than the markup.
 - `images/share.jpg` (1200x630) is the sharing preview for public pages.
 - Font stylesheets load without blocking the page.

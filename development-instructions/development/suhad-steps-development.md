@@ -63,7 +63,7 @@ Last updated: 2027-01-02
 
 ## 10. Check package and product prices are in rupees
 **Added:** 2027-01-01
-**What:** Confirm the package prices in `_js/pages/package.js` and the Cloudinary `amount` values are correct LKR amounts.
+**What:** Confirm the package prices in `_js/pages/package.js` and the Cloudinary `amount` values are correct LKR amounts. Since 2027-01-02 only products with an `amount` get Product data, so only those can show a price in Google; add an `amount` to each product that has a fixed rental price.
 **Who:** Suhad
 **Status:** Pending
 

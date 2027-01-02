@@ -57,16 +57,19 @@ test('public pages are marked as Sri Lankan English and titles match local searc
 
 const { loadScripts } = require('./load');
 
-test('product data states a price only when the product has one', () => {
+test('Product data is only given for a product with a price (Search Console needs offers)', () => {
     const s = loadScripts(['_js/pages/product.js']);
     const base = { asset_id: 'a1', asset_folder: 'Animals', secure_url: 'https://x/t.jpg', metadata: { name: 'Tiger' } };
-    const plain = s.productStructuredData(base)['@graph'];
-    assert.strictEqual(plain[0].name, 'Tiger');
-    assert.strictEqual(plain[0].offers, undefined);
-    assert.strictEqual(plain[1].itemListElement.length, 3);
-    const priced = s.productStructuredData({ ...base, metadata: { name: 'Tiger', amount: 1500 } })['@graph'][0];
-    assert.strictEqual(priced.offers.price, 1500);
-    assert.strictEqual(priced.offers.priceCurrency, 'LKR');
+    for (const meta of [{ name: 'Tiger' }, { name: 'Tiger', amount: '' }, { name: 'Tiger', amount: 'on request' }, { name: 'Tiger', amount: 0 }]) {
+        const plain = s.productStructuredData({ ...base, metadata: meta })['@graph'];
+        assert.strictEqual(plain.map((n) => n['@type']).join(), 'BreadcrumbList', JSON.stringify(meta));
+        assert.strictEqual(plain[0].itemListElement.length, 3);
+    }
+    const priced = s.productStructuredData({ ...base, metadata: { name: 'Tiger', amount: 1500 } })['@graph'];
+    assert.strictEqual(priced.map((n) => n['@type']).join(), 'Product,BreadcrumbList');
+    assert.strictEqual(priced[0].name, 'Tiger');
+    assert.strictEqual(priced[0].offers.price, 1500);
+    assert.strictEqual(priced[0].offers.priceCurrency, 'LKR');
 });
 
 test('every structured data block on public pages is valid JSON and share images exist', () => {
@@ -82,7 +85,7 @@ test('every structured data block on public pages is valid JSON and share images
 test('a long product description is cut between words', () => {
     const s = loadScripts(['_js/pages/product.js']);
     const words = 'lavender '.repeat(40);
-    const text = s.productStructuredData({ asset_id: 'a', metadata: { name: 'Prop', description: words } })['@graph'][0].description;
+    const text = s.productStructuredData({ asset_id: 'a', metadata: { name: 'Prop', description: words, amount: 900 } })['@graph'][0].description;
     assert.ok(text.length <= 155);
     assert.match(text, /lavender…$/);
 });
