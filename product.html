@@ -125,10 +125,10 @@
               <div class="info-pallet-box">
                 <div class="container-box">
 
-                  <h6 class="category-text">{{ PRODUCT.categoryName }}</h6>
-                  <h1 class="title-text">{{ PRODUCT.data.name || PRODUCT.categoryName || 'Party decor item' }}</h1>
+                  <h6 class="category-text" v-text="PRODUCT.categoryName"></h6>
+                  <h1 class="title-text" v-text="PRODUCT.data.name || PRODUCT.categoryName || 'Party decor item'"></h1>
 
-                  <p class="description-text">{{ PRODUCT.data.description }}</p>
+                  <p class="description-text" v-text="PRODUCT.data.description"></p>
 
                   <br>
 
@@ -137,11 +137,11 @@
                   <div class="calendar-wrap">
                     <input type="text" id="calendar" v-model="selectedDate" placeholder="Select Date" aria-labelledby="event-date-label" hidden>
                   </div>
-                  <p class="selected-date-text" v-if="selectedDate" aria-live="polite">Selected: {{ selectedDate }}</p>
+                  <p class="selected-date-text" v-if="selectedDate" aria-live="polite" v-text="'Selected: ' + selectedDate"></p>
 
                   <br>
 
-                  <div class="price" v-if="PRODUCT.data.amount">LKR {{ isNaN(PRODUCT.data.amount) ? PRODUCT.data.amount : Number(PRODUCT.data.amount).toLocaleString('en-US') }}.00</div>
+                  <div class="price" v-if="PRODUCT.data.amount" v-text="'LKR ' + (isNaN(PRODUCT.data.amount) ? PRODUCT.data.amount : Number(PRODUCT.data.amount).toLocaleString('en-US')) + '.00'"></div>
                   <div class="price" v-else>Price on request</div>
 
                   <p class="date-text">Communicate with the team</p>
@@ -165,7 +165,7 @@
                       Copy Link <i class="fa-regular fa-clipboard" aria-hidden="true"></i>
                     </button>
                   </div>
-                  <p class="copy-status" v-if="copyStatus" role="status">{{ copyStatus }}</p>
+                  <p class="copy-status" v-if="copyStatus" role="status" v-text="copyStatus"></p>
                 </div>
               </div>
             </div>
@@ -178,7 +178,7 @@
 
     <!-- Related products: each shown once, scrolls sideways, no auto motion -->
     <section class="related-products py-4" v-if="relatedProducts.length" aria-labelledby="related-heading">
-      <h2 id="related-heading" class="related-heading">More from {{ PRODUCT.categoryName }}</h2>
+      <h2 id="related-heading" class="related-heading" v-text="'More from ' + PRODUCT.categoryName"></h2>
       <ul class="related-strip">
         <li v-for="element in relatedProducts" :key="element.asset_id">
           <a :href="'product.html?asset_id=' + encodeURIComponent(element.asset_id)" class="related-item">
@@ -193,14 +193,26 @@
   </div>
 
   <script defer src="_js/integrations/cloudinary.js?v=6d0a3b46"></script>
-  <script defer src="_js/pages/product.js?v=77e10a94"></script>
+  <script defer src="_js/pages/product.js?v=f64a4638"></script>
+
+  <!-- Decorations by occasion: links to the service pages -->
+  <section class="container my-5 text-center" aria-labelledby="occasions-heading">
+    <h2 id="occasions-heading" class="h4 mb-3">Decorations by occasion</h2>
+    <a class="btn btn-light border m-1" href="birthday-decorations.html">Birthday decorations</a>
+    <a class="btn btn-light border m-1" href="baby-shower-decorations.html">Baby shower decorations</a>
+    <a class="btn btn-light border m-1" href="gender-reveal-decorations.html">Gender reveal decorations</a>
+    <a class="btn btn-light border m-1" href="bride-to-be-decorations.html">Bride to be decorations</a>
+    <a class="btn btn-light border m-1" href="balloon-arches.html">Balloon arches</a>
+    <a class="btn btn-light border m-1" href="backdrops.html">Backdrops for rent</a>
+    <a class="btn btn-light border m-1" href="light-up-numbers.html">Light-up numbers</a>
+  </section>
 
   <!-- Footer -->
-  <footer id="footer-app" class="footer" v-cloak>
+  <footer id="footer-app" class="footer">
     <div class="footer-columns">
       <div class="footer-column footer-logo">
         <img src="images/logo_small.webp" alt="Party Theme logo" />
-        <p>{{ company.description }}</p>
+        <p v-text="company.description">We provide luxury balloon decor for birthdays, bridal and baby showers, gender reveals, corporate events, and more. Serving Colombo and surrounding areas.</p>
       </div>
       <div class="footer-column footer-center">
         <h2 class="footer-heading">Navigate</h2>
@@ -220,16 +232,18 @@
       </div>
       <div class="footer-column">
         <h2 class="footer-heading">Contact</h2>
-        <div class="contact-info" v-if="company.email">
-          <i class="fa fa-envelope" aria-hidden="true"></i>
-          <a :href="'mailto:' + company.email" class="footer-link">{{ company.email }}</a>
-        </div>
+        <template v-if="company.email">
+          <div class="contact-info">
+            <i class="fa fa-envelope" aria-hidden="true"></i>
+            <a :href="'mailto:' + company.email" class="footer-link" v-text="company.email"></a>
+          </div>
+        </template>
         <div class="contact-info" v-if="company.phone">
           <i class="fa fa-phone" aria-hidden="true"></i>
-          <a :href="'tel:' + company.phone" class="footer-link">{{ company.phone }}</a>
+          <a :href="'tel:' + company.phone" class="footer-link" v-text="company.phone">076 3755 585</a>
         </div>
         <div class="contact-info" v-if="displayAddress">
-          <i class="fa fa-map-marker" aria-hidden="true"></i> {{ displayAddress }}
+          <i class="fa fa-map-marker" aria-hidden="true"></i> <span v-text="displayAddress">Havelock Town, Colombo</span>
         </div>
         <br>
         <a href="#top" class="to-top-btn">To Top</a>
@@ -241,13 +255,13 @@
       <span class="footer-seller-sep">·</span>
       <a href="seller-login.html" class="footer-seller-login">Seller Login</a>
       <br />
-      &copy; {{ company.company_name }}
+      &copy; <span v-text="company.company_name">Party Theme</span>
     </div>
   </footer>
 
   <script defer src="_js/integrations/api.js?v=ea0056d9"></script>
   <script defer src="_js/integrations/tracking.js?v=d55499e2"></script>
-  <script defer src="_js/pages/footer.js?v=9f948de8"></script>
+  <script defer src="_js/pages/footer.js?v=483ed056"></script>
   <script defer src="_js/pages/auth-guard.js?v=c9482414"></script>
 
   <!-- Bootstrap 4 script with its matching Popper 1 built in (uses the jQuery loaded above). -->

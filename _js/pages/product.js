@@ -56,7 +56,10 @@ function productDescription(product) {
   return text.slice(0, 154).replace(/\s+\S*$/, '').replace(/[,.;:]$/, '') + '…';
 }
 
-// Search engine data for one product. A price is only stated when the product has one.
+// Search engine data for one product. Google treats Product data without a
+// price (offers), review or rating as an error (Search Console, 2027-01-02),
+// and there are no real reviews yet, so the Product item is only added when
+// the product has a price. Every product gets its BreadcrumbList.
 function productStructuredData(product) {
   const meta = product.metadata || {};
   const name = meta.name || 'Party decor item';
@@ -73,8 +76,9 @@ function productStructuredData(product) {
       businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut', availableAtOrFrom: { '@type': 'Place', name: 'Colombo, Sri Lanka' } };
   }
   const trail = [['Home', SITE_ORIGIN + '/'], ['Party items for rent', SITE_ORIGIN + '/shop.html'], [name, url]];
-  return { '@context': 'https://schema.org', '@graph': [item, { '@type': 'BreadcrumbList',
-    itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t[0], item: t[1] })) }] };
+  const breadcrumbs = { '@type': 'BreadcrumbList',
+    itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t[0], item: t[1] })) };
+  return { '@context': 'https://schema.org', '@graph': item.offers ? [item, breadcrumbs] : [breadcrumbs] };
 }
 
 function setStructuredData(data) {

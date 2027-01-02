@@ -1,5 +1,7 @@
 # SEO Implementation Notes
 
+The owner's SEO master plan (2027-01-02) is `seo-master-plan.md`. Open work from it is in `development-instructions/` (`bugs/`, `development/seo-development.md`, `development/suhad-steps-development.md`).
+
 ## Page Titles & Meta Descriptions
 
 Each page has a unique title and meta description optimized for party decor / balloon rental search terms:
@@ -9,11 +11,12 @@ Each page has a unique title and meta description optimized for party decor / ba
 | index.html | Balloon Decor & Party Rentals, Colombo | balloon arch rental, balloon decor Colombo, party rentals Sri Lanka |
 | shop.html | Shop Party Decor Rentals | balloon arch rental, backdrop rental Sri Lanka, light up numbers, props |
 | packages.html | Event Decor Packages | balloon arch packages, birthday/wedding/baby shower decor |
-| balloon-arches.html | Balloon Arches & Garlands in Colombo | balloon arch and garland rental |
-| backdrops.html | Backdrop Rental in Colombo | backdrop rental |
+| balloon-arches.html | Balloon Decoration & Balloon Arches in Colombo | balloon decoration, balloon arch and garland |
+| backdrops.html | Backdrops for Rent in Colombo | backdrop rental |
 | light-up-numbers.html | Light-Up Number Rental in Colombo | light-up number rental |
+| birthday-, baby-shower-, gender-reveal-, bride-to-be-decorations.html | [Occasion] Decorations in Colombo / Sri Lanka | see `seo-keywords.md` |
 | quotation.html | noindex — seller tool | — |
-| product.html | Dynamic per product (updated via Vue) | set from product name + description |
+| product.html | Per product, set on the server and again by Vue | product name + description |
 | cloudinary-structure.html | noindex — internal tool | — |
 
 ## Open Graph & Twitter Cards
@@ -49,12 +52,20 @@ Each indexable page has `<link rel="canonical" href="https://partytheme.lk/[page
 
 ## Internal Linking
 
-Footer navigation on all pages links to: Home, About (index.html#about), Shop, Packages, Quotation.
+- The footer on every page links to Home, About, Shop, Packages and all seven service pages.
+- Each service page links to the other six, packages and the shop, in its text and in its "More from Party Theme" list. Link wording varies between pages.
+- The home page, shop, packages and product pages have a "Decorations by occasion" row linking to the service pages.
+- Each service page has a WhatsApp price button under its photo and again at the end.
 
 ## Sitemap & robots.txt
 
-- `sitemap.xml` — lists the 6 public pages (home, shop, packages and the three service pages); product pages are in `server/sitemap_products.php`
-- `robots.txt` — allows all crawlers, disallows `/cloudinary-structure.html` and `/docs/`, points to sitemap
+- `sitemap.xml` is written by `node tools/build-sitemap.js`: every page without a noindex tag, with the date of its last commit. Run it after adding or changing a public page; a test fails if it is out of date. Product pages are in `server/sitemap_products.php`.
+- `robots.txt` allows all crawlers, disallows `/docs/`, `/development-instructions/` and `/tests/`, and lists both sitemaps. Seller pages are kept out with noindex instead.
+
+## What search engines see before scripts run
+
+- Public pages hold no raw `{{ }}` text: values use `v-text` with real text in the HTML where there is any. The footer shows the business details from `COMPANY_FALLBACK` in the HTML and is not hidden while Vue starts. The home page questions are written out in the HTML and match its FAQPage data (a test checks this).
+- `product.html?asset_id=...` is served through `server/product_page.php` (rule in `.htaccess`), which puts the product's title, description, canonical and share image in the page from the Cloudinary catalogue (cached 5 minutes). A product that does not exist gets HTTP 404 and noindex. If the catalogue cannot be reached, the page is sent with its own canonical and Vue fills in the rest. This needs Apache; `php -S` serves the plain page.
 
 ## Dynamic SEO (product.html)
 
@@ -83,7 +94,7 @@ Footer navigation on all pages links to: Home, About (index.html#about), Shop, P
 
 ## Rich data (2027-01-02)
 
-- Product pages add Product and BreadcrumbList data from `_js/pages/product.js`; a price is stated only when the product has one.
+- Product pages add BreadcrumbList data from `_js/pages/product.js`, and Product data only when the product has a price in Cloudinary. Google reports Product data without a price, review or rating as a critical error (Search Console mail, 2027-01-02), and there are no real reviews yet.
 - Keyword pages carry visible questions with matching FAQPage data. Google shows FAQ results for few sites, so the visible answers matter more than the markup.
 - `images/share.jpg` (1200x630) is the sharing preview for public pages.
 - Font stylesheets load without blocking the page.

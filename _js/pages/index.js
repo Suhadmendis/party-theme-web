@@ -3,25 +3,12 @@ new Vue({
   data: {
     offer_title: "Featured Decor",
     fetchedData: [],
+    // The questions and answers are written out in index.html (and match the
+    // FAQPage data there); Vue only opens and closes them.
     faqItems: [
-      {
-        id: 1,
-        question: "What areas do you serve for balloon decor and party rentals?",
-        answer: "We are based in Havelock Town, Colombo and serve Colombo and surrounding areas. Contact us to confirm availability for your specific location.",
-        open: true
-      },
-      {
-        id: 2,
-        question: "What types of events do you provide decor for?",
-        answer: "We provide balloon decor and party rentals for birthdays, bridal showers, baby showers, gender reveals, weddings, corporate events, and more.",
-        open: false
-      },
-      {
-        id: 3,
-        question: "How do I book a balloon arch or event decor package?",
-        answer: "Browse our <a href=\"shop.html\">Shop</a> or <a href=\"packages.html\">Packages</a> page, select the items you want, and contact us on WhatsApp to confirm your booking.",
-        open: false
-      }
+      { id: 1, open: true },
+      { id: 2, open: false },
+      { id: 3, open: false }
     ]
   },
   created() {

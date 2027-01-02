@@ -249,11 +249,11 @@
   </div>
 
   <!-- Footer -->
-  <footer id="footer-app" class="footer" v-cloak>
+  <footer id="footer-app" class="footer">
     <div class="footer-columns">
       <div class="footer-column footer-logo">
         <img src="images/logo_small.webp" alt="Party Theme logo" />
-        <p>{{ company.description }}</p>
+        <p v-text="company.description">We provide luxury balloon decor for birthdays, bridal and baby showers, gender reveals, corporate events, and more. Serving Colombo and surrounding areas.</p>
       </div>
       <div class="footer-column footer-center">
         <h2 class="footer-heading">Navigate</h2>
@@ -273,16 +273,18 @@
       </div>
       <div class="footer-column">
         <h2 class="footer-heading">Contact</h2>
-        <div class="contact-info" v-if="company.email">
-          <i class="fa fa-envelope" aria-hidden="true"></i>
-          <a :href="'mailto:' + company.email" class="footer-link">{{ company.email }}</a>
-        </div>
+        <template v-if="company.email">
+          <div class="contact-info">
+            <i class="fa fa-envelope" aria-hidden="true"></i>
+            <a :href="'mailto:' + company.email" class="footer-link" v-text="company.email"></a>
+          </div>
+        </template>
         <div class="contact-info" v-if="company.phone">
           <i class="fa fa-phone" aria-hidden="true"></i>
-          <a :href="'tel:' + company.phone" class="footer-link">{{ company.phone }}</a>
+          <a :href="'tel:' + company.phone" class="footer-link" v-text="company.phone">076 3755 585</a>
         </div>
         <div class="contact-info" v-if="displayAddress">
-          <i class="fa fa-map-marker" aria-hidden="true"></i> {{ displayAddress }}
+          <i class="fa fa-map-marker" aria-hidden="true"></i> <span v-text="displayAddress">Havelock Town, Colombo</span>
         </div>
         <br>
         <a href="#top" class="to-top-btn">To Top</a>
@@ -294,7 +296,7 @@
       <span class="footer-seller-sep">·</span>
       <a href="seller-login.html" class="footer-seller-login">Seller Login</a>
       <br />
-      &copy; {{ company.company_name }}
+      &copy; <span v-text="company.company_name">Party Theme</span>
     </div>
   </footer>
 
@@ -302,7 +304,7 @@
   <script defer src="_js/pages/cloudinary-structure.js?v=971ef9d9"></script>
 
   <script defer src="_js/integrations/api.js?v=ea0056d9"></script>
-  <script defer src="_js/pages/footer.js?v=9f948de8"></script>
+  <script defer src="_js/pages/footer.js?v=483ed056"></script>
   <script defer src="_js/pages/auth-guard.js?v=c9482414"></script>
 
   <!-- Bootstrap 4 script with its matching Popper 1 built in (uses the jQuery loaded above). -->

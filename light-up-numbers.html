@@ -69,6 +69,7 @@
       "url": "https://partytheme.lk/light-up-numbers.html",
       "provider": {
         "@type": "LocalBusiness",
+        "@id": "https://partytheme.lk/#business",
         "name": "Party Theme",
         "telephone": "+94763755585",
         "url": "https://partytheme.lk/",
@@ -169,10 +170,11 @@
     <h1 class="packages-heading">Light-Up Number Rental in Colombo</h1>
     <div class="container">
       <img src="images/hero-bg_result5.webp" alt="A light-up number five beside balloon arches" width="1450" height="1000" class="img-fluid d-block mx-auto" style="max-height:26rem;width:auto;height:auto">
+      <p class="text-center mt-3"><a class="package-enquire-btn" data-track="service" data-track-item="Light-up number rental" href="https://wa.me/94763755585?text=Hello%2C%20I%20would%20like%20a%20price%20for%20light-up%20number%20rental." target="_blank" rel="noopener">Ask for a price on WhatsApp</a></p>
       <h2 class="h4 mt-4">What we do</h2>
       <p>We rent light-up numbers to mark an age or an anniversary. We are based in Havelock Town, Colombo, and serve Colombo and surrounding areas.</p>
       <h2 class="h4 mt-4">Pair it with</h2>
-      <p>Numbers stand well beside a balloon arch or in front of a backdrop.</p>
+      <p>Numbers stand well beside a <a href="balloon-arches.html">balloon arch</a> or in front of a <a href="backdrops.html">backdrop</a>, and are a favourite for <a href="birthday-decorations.html">birthday decorations</a>.</p>
       <h2 class="h4 mt-4">To get a price</h2>
       <p>Send us the number you need, your event date and location. We reply with what is available and what it costs.</p>
       <h2 class="h4 mt-4">Common questions</h2>
@@ -182,16 +184,16 @@
       <p>Message us on WhatsApp with your event date and location. We reply with what is available and what it costs.</p>
       <p><a class="package-enquire-btn" data-track="service" data-track-item="Light-up number rental" href="https://wa.me/94763755585?text=Hello%2C%20I%20would%20like%20a%20price%20for%20light-up%20number%20rental." target="_blank" rel="noopener">Ask for a price on WhatsApp</a></p>
       <h2 class="h4 mt-4">More from Party Theme</h2>
-      <ul><li><a href="balloon-arches.html">Balloon Arches and Garlands in Colombo</a></li><li><a href="backdrops.html">Backdrop Rental in Colombo</a></li><li><a href="packages.html">Event decor packages</a></li><li><a href="shop.html">All decor rentals</a></li></ul>
+      <ul><li><a href="birthday-decorations.html">Birthday decorations in Colombo</a></li><li><a href="baby-shower-decorations.html">Baby shower decorations</a></li><li><a href="gender-reveal-decorations.html">Gender reveal decorations</a></li><li><a href="bride-to-be-decorations.html">Bride to be decorations</a></li><li><a href="balloon-arches.html">Balloon arches and garlands</a></li><li><a href="backdrops.html">Backdrop rental in Colombo</a></li><li><a href="packages.html">Event decor packages</a></li><li><a href="shop.html">All party items for rent</a></li></ul>
     </div>
   </div>
 
   <!-- Footer -->
-  <footer id="footer-app" class="footer" v-cloak>
+  <footer id="footer-app" class="footer">
     <div class="footer-columns">
       <div class="footer-column footer-logo">
         <img src="images/logo_small.webp" alt="Party Theme logo" />
-        <p>{{ company.description }}</p>
+        <p v-text="company.description">We provide luxury balloon decor for birthdays, bridal and baby showers, gender reveals, corporate events, and more. Serving Colombo and surrounding areas.</p>
       </div>
       <div class="footer-column footer-center">
         <h2 class="footer-heading">Navigate</h2>
@@ -211,16 +213,18 @@
       </div>
       <div class="footer-column">
         <h2 class="footer-heading">Contact</h2>
-        <div class="contact-info" v-if="company.email">
-          <i class="fa fa-envelope" aria-hidden="true"></i>
-          <a :href="'mailto:' + company.email" class="footer-link">{{ company.email }}</a>
-        </div>
+        <template v-if="company.email">
+          <div class="contact-info">
+            <i class="fa fa-envelope" aria-hidden="true"></i>
+            <a :href="'mailto:' + company.email" class="footer-link" v-text="company.email"></a>
+          </div>
+        </template>
         <div class="contact-info" v-if="company.phone">
           <i class="fa fa-phone" aria-hidden="true"></i>
-          <a :href="'tel:' + company.phone" class="footer-link">{{ company.phone }}</a>
+          <a :href="'tel:' + company.phone" class="footer-link" v-text="company.phone">076 3755 585</a>
         </div>
         <div class="contact-info" v-if="displayAddress">
-          <i class="fa fa-map-marker" aria-hidden="true"></i> {{ displayAddress }}
+          <i class="fa fa-map-marker" aria-hidden="true"></i> <span v-text="displayAddress">Havelock Town, Colombo</span>
         </div>
         <br>
         <a href="#top" class="to-top-btn">To Top</a>
@@ -232,13 +236,13 @@
       <span class="footer-seller-sep">·</span>
       <a href="seller-login.html" class="footer-seller-login">Seller Login</a>
       <br />
-      &copy; {{ company.company_name }}
+      &copy; <span v-text="company.company_name">Party Theme</span>
     </div>
   </footer>
 
   <script defer src="_js/integrations/api.js?v=ea0056d9"></script>
   <script defer src="_js/integrations/tracking.js?v=d55499e2"></script>
-  <script defer src="_js/pages/footer.js?v=9f948de8"></script>
+  <script defer src="_js/pages/footer.js?v=483ed056"></script>
   <script defer src="_js/pages/auth-guard.js?v=c9482414"></script>
 
   <!-- Bootstrap 4 script with its matching Popper 1 built in (uses the jQuery loaded above). -->

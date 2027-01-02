@@ -1,8 +1,9 @@
 new Vue({
   el: '#footer-app',
-  // Starts empty and fills in once loaded, so fallback details never flash.
+  // Starts with the same details the page's HTML shows, then takes the
+  // saved ones once loaded. The HTML has real text, so nothing flashes.
   data: {
-    company: {},
+    company: Object.assign({}, typeof COMPANY_FALLBACK !== 'undefined' ? COMPANY_FALLBACK : {}),
     loaded: false
   },
   async created() {

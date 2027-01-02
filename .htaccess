@@ -25,6 +25,11 @@ ErrorDocument 404 /404.html
   RewriteRule ^(\.git|\.netlify|database|docs|development-instructions|supabase|tests|tools)(/|$) - [R=404,L]
   RewriteRule (^|/)[^/]+\.md$ - [R=404,L]
   RewriteRule ^server/(config\.local(\.example)?\.php|lib/|tools/) - [R=404,L]
+
+  # Product pages get their own title, description and canonical from the
+  # server, so search engines see them before any script runs.
+  RewriteCond %{QUERY_STRING} (^|&)asset_id=[A-Za-z0-9]+(&|$)
+  RewriteRule ^product\.html$ server/product_page.php [L]
 </IfModule>
 
 <IfModule mod_headers.c>

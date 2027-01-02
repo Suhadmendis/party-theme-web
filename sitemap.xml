@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Main pages. Product pages are listed in /server/sitemap_products.php. -->
+<!-- Main pages, written by tools/build-sitemap.js. Product pages are listed in /server/sitemap_products.php. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://partytheme.lk/</loc>
@@ -20,7 +20,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://partytheme.lk/balloon-arches.html</loc>
+    <loc>https://partytheme.lk/baby-shower-decorations.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -32,7 +32,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://partytheme.lk/light-up-numbers.html</loc>
+    <loc>https://partytheme.lk/balloon-arches.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -44,7 +44,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://partytheme.lk/baby-shower-decorations.html</loc>
+    <loc>https://partytheme.lk/bride-to-be-decorations.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -56,7 +56,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://partytheme.lk/bride-to-be-decorations.html</loc>
+    <loc>https://partytheme.lk/light-up-numbers.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
