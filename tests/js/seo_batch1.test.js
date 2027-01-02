@@ -42,3 +42,49 @@ test('home page questions are in the HTML and match the FAQPage data', () => {
     .map((m) => [m[1].trim(), text(m[2])]);
   assert.deepStrictEqual(shown, data.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]));
 });
+
+test('business details in the structured data match on every page and in the footer', () => {
+  const nodes = [];
+  const walk = (n) => {
+    if (Array.isArray(n)) return n.forEach(walk);
+    if (n && typeof n === 'object') {
+      if (n['@type'] === 'LocalBusiness') nodes.push(n);
+      Object.values(n).forEach(walk);
+    }
+  };
+  for (const f of publicPages) {
+    for (const m of read(f).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) walk(JSON.parse(m[1]));
+  }
+  assert.ok(nodes.length >= 8);
+  for (const n of nodes) {
+    assert.strictEqual(n['@id'], 'https://partytheme.lk/#business');
+    assert.strictEqual(n.name, 'Party Theme');
+    assert.strictEqual(n.address.addressLocality, 'Havelock Town, Colombo');
+    if (n.telephone) assert.strictEqual(n.telephone, '+94763755585');
+  }
+});
+
+test('every public page is in sitemap.xml, and no hidden page is', () => {
+  const { publicPages: listed } = require('../../tools/build-sitemap.js');
+  const sitemap = read('sitemap.xml');
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const expected = listed().map((p) => p === 'index.html' ? 'https://partytheme.lk/' : 'https://partytheme.lk/' + p);
+  assert.deepStrictEqual(locs, expected, 'run: node tools/build-sitemap.js');
+  for (const f of pages.filter((p) => !isPublic(read(p)))) assert.ok(!sitemap.includes('/' + f), f);
+});
+
+test('service pages link to each other, and shop, packages and product link to them', () => {
+  const services = ['birthday-decorations.html', 'baby-shower-decorations.html', 'gender-reveal-decorations.html',
+    'bride-to-be-decorations.html', 'balloon-arches.html', 'backdrops.html', 'light-up-numbers.html'];
+  for (const f of services.concat(['shop.html', 'packages.html', 'product.html'])) {
+    const main = read(f).split('<footer')[0];
+    for (const other of services.filter((s) => s !== f)) assert.ok(main.includes(`href="${other}"`), f + ' -> ' + other);
+  }
+});
+
+test('each service page has a WhatsApp button near the top and at the end', () => {
+  for (const f of ['birthday-decorations.html', 'balloon-arches.html', 'backdrops.html', 'light-up-numbers.html',
+    'baby-shower-decorations.html', 'gender-reveal-decorations.html', 'bride-to-be-decorations.html']) {
+    assert.strictEqual((read(f).match(/class="package-enquire-btn"[^>]*href="https:\/\/wa\.me\/94763755585/g) || []).length, 2, f);
+  }
+});

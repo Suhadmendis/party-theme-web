@@ -1,11 +1,11 @@
 # SEO Development
 Created: 2027-01-01
 Last updated: 2027-01-02
-**Active items: 13**
+**Active items: 10**
 
 Findings are in `../reports/2027-01-01-seo-analysis-report.md`. The SEO master plan of 2027-01-02 is `docs/seo-master-plan.md`; section numbers below point to it. Steps only Suhad can do are in `suhad-steps-development.md` (Google Business Profile, Search Console, photos, prices, reviews, partners). Decisions are in `suhad-questions-development.md`.
 
-Already on dev on 2027-01-02, so not listed: titles, meta descriptions and one H1 per public page; canonicals on public pages; LocalBusiness, Service, FAQPage, BreadcrumbList and Product data; `sitemap.xml` and the product sitemap; `robots.txt`; `http` and `www` 301 to `https://partytheme.lk`; custom 404 page; image alt text and lazy-loading; seller pages set to noindex.
+Already done, so not listed: raw template text removed from public pages, product pages get their title and canonical from the server, links between service pages, `tools/build-sitemap.js` (seo branch, 2027-01-02); titles, meta descriptions and one H1 per public page; canonicals on public pages; LocalBusiness, Service, FAQPage, BreadcrumbList and Product data; `sitemap.xml` and the product sitemap; `robots.txt`; `http` and `www` 301 to `https://partytheme.lk`; custom 404 page; image alt text and lazy-loading; seller pages set to noindex.
 
 ---
 
@@ -51,13 +51,6 @@ Already on dev on 2027-01-02, so not listed: titles, meta descriptions and one H
 **Who:** Claude, after question 4
 **Status:** Pending
 
-## 11. Internal links between pages
-**Added:** 2027-01-02
-**What:** Each service page links to related services, the matching packages, a few matching shop items and guides, with varied descriptive link text. Packages and shop link back to the service pages. Plan section 7.
-**Why:** Today most links between these pages are in the footer and the home page buttons.
-**Who:** Claude
-**Status:** Pending
-
 ## 12. Image file names and sizes
 **Added:** 2027-01-02
 **What:** Use descriptive file names for site images (for example `pink-white-balloon-arch-birthday-colombo.webp`) and Cloudinary assets, serve WebP or AVIF in responsive sizes through Cloudinary, and set width and height on product card images. Plan section 8.
@@ -70,14 +63,7 @@ Already on dev on 2027-01-02, so not listed: titles, meta descriptions and one H
 **What:** Check every commercial page at phone width for one clear call to action (WhatsApp, Get a quote, View packages), the service area and booking steps, and tap sizes. Test the path search result, service page, WhatsApp. Plan sections 13 and 14.
 **Why:** Search visits help only if they turn into enquiries.
 **Who:** Claude
-**Status:** Pending
-
-## 14. Keep the sitemap dates current
-**Added:** 2027-01-02
-**What:** `sitemap.xml` is written by hand with fixed `lastmod` dates. Add a script in `tools/` (like `version-assets.js`) that rebuilds it from the public pages and their last git change, and a test that every public page is listed and no noindex page is. Plan section 1.3.
-**Why:** The plan asks for a sitemap that stays correct as pages change.
-**Who:** Claude
-**Status:** Pending
+**Status:** In progress: a second WhatsApp button under the photo on each service page (2027-01-02). Still to do: look at each commercial page at phone width on the live site after deploying.
 
 ## 15. Project and case study pages
 **Added:** 2027-01-02
@@ -86,16 +72,10 @@ Already on dev on 2027-01-02, so not listed: titles, meta descriptions and one H
 **Who:** Suhad (photos and details, Suhad step 15), then Claude
 **Status:** Pending
 
-## 16. Brand details in structured data match the site
+## 16. Business details match the Google Business Profile
 **Added:** 2027-01-02
-**What:** Check that name, phone, address and service area in the LocalBusiness data on every page match the footer and the Google Business Profile, and add Organization data with the logo. Plan sections 9 and 11.
+**What:** The LocalBusiness data on every page now shares one `@id`, and a test checks that name, phone and locality match the footer details (2027-01-02). Once the Business Profile is filled in (Suhad step 13), check that its name, phone, area and hours match the site, and add hours and the profile link to the LocalBusiness data. Plan sections 9 and 11.
 **Why:** Google checks that business details agree everywhere.
 **Who:** Claude, after Suhad step 13
-**Status:** Pending
+**Status:** Waiting on Suhad step 13
 
-## 17. Bring docs/seo.md up to date
-**Added:** 2027-01-02
-**What:** `docs/seo.md` still says `robots.txt` blocks `cloudinary-structure.html` and lists only six pages in places. Update it to the current pages and point to `docs/seo-master-plan.md`.
-**Why:** Out of date notes mislead later work.
-**Who:** Claude
-**Status:** Pending

@@ -21,6 +21,10 @@ No password, key or secret may be written into tracked files: the GitHub reposit
 
 After changing a file in `_js/` or `_css/`, run `node tools/version-assets.js`: pages address these files with a `?v=` fingerprint so browsers do not mix old scripts with new pages.
 
+After adding, removing or changing a public page, run `node tools/build-sitemap.js` to rewrite `sitemap.xml`.
+
+Public pages must not hold raw `{{ }}` text (search engines read the HTML before Vue runs): use `v-text`, with real text in the HTML where there is any. A test checks this.
+
 Add tests for every change. Adding a package manager or build step needs the owner's approval.
 
 ## Architecture
@@ -56,6 +60,7 @@ Every page also loads `_js/integrations/api.js`, `_js/pages/footer.js` and `_js/
 | `company.php` | public company details (allow-listed fields) | public |
 | `cloudinary_proxy.php` | `folders`, `products`, `product`, `search` (cached 5 min); `raw_assets` | public / seller |
 | `sitemap_products.php` | XML sitemap of product pages | public |
+| `product_page.php` | serves `product.html?asset_id=` with the product's title, description and canonical (see `.htaccess`) | public |
 | `tools/anonymise_customer.php` | removes a customer's name and email (command line only) | n/a |
 
 Shared code is in `server/config.php` (settings, JSON helpers, CORS allow-list) and `server/lib/` (auth, rate limit, Cloudinary, quotation helpers). Session tokens are stored as SHA-256 hashes. The server works out all quotation amounts itself.
